@@ -1,0 +1,55 @@
+---
+title:
+  en: "Restaurant POS Fiscal Integration"
+  pt: "Integração Fiscal de PDV"
+type:
+  en: "Client project"
+  pt: "Projeto de cliente"
+summary:
+  en: "Fiscal note emission (NFC-e via SEFAZ/FocusNFe) integrated into an existing restaurant point-of-sale system."
+  pt: "Emissão de nota fiscal (NFC-e via SEFAZ/FocusNFe) integrada a um PDV de restaurante já existente."
+periodStart: "07.2026"
+status: "private"
+stack: ["FocusNFe", "SEFAZ/NFC-e", "Supabase", "Cloudflare Workers"]
+draft: true
+contentEn: |
+  ## Context
+
+  A restaurant needed to start issuing fiscal notes to comply with a legal deadline. I integrated fiscal note emission into the point-of-sale system the restaurant already used.
+
+  ## What I built
+
+  - Full order-to-fiscal flow (table, counter, and delivery) through payment and NFC-e emission via FocusNFe, validated end to end in SEFAZ's test environment
+  - Fiscal classification (NCM, CFOP, CSOSN, origin) reviewed and approved by the client's accountant, not guessed
+  - Real DANFE display for the customer after payment, with access key and QR code
+  - NFC-e cancellation flow respecting the legal 30-minute window, with its own panel and pending-status tracking
+  - Account creation adjusted with no impact on real users
+
+  ## Focus
+
+  Getting the fiscal side right in a system already in use, on a real legal deadline and with the accountant's sign-off.
+
+  ## Note
+
+  In active development. Repository is private and belongs to the client.
+contentPt: |
+  ## Contexto
+
+  Um restaurante precisava começar a emitir nota fiscal pra cumprir um prazo legal. Integrei a emissão fiscal ao PDV que o restaurante já usava.
+
+  ## O que construí
+
+  - Fluxo completo de pedido até nota fiscal (mesa, balcão e delivery), passando por pagamento e emissão de NFC-e via FocusNFe, validado de ponta a ponta no ambiente de testes da SEFAZ
+  - Classificação fiscal (NCM, CFOP, CSOSN, origem) revisada e aprovada pelo contador do cliente, não chutada
+  - DANFE real exibido pro cliente após o pagamento, com chave de acesso e QR code
+  - Fluxo de cancelamento de NFC-e respeitando a janela legal de 30 minutos, com painel próprio e acompanhamento de pendência
+  - Ajuste na criação de contas, sem impacto em usuário real
+
+  ## Foco
+
+  Acertar a parte fiscal em um sistema já em uso, com prazo legal real e aprovação do contador.
+
+  ## Nota
+
+  Em desenvolvimento ativo. Repositório é privado e pertence ao cliente.
+---

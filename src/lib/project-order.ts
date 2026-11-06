@@ -5,17 +5,20 @@
  */
 export const projectOrder: string[] = [
 	"REDACTED",
+	"pdv-fiscal",
+	"bdk-hub",
 	"eloo-pericias-site",
 	"eloo-offices",
 	"nutri-adelaine",
+	"anthro-lab",
 	"medidas-pessoais",
 	"mvp-honorarios",
 	"bazarz",
-	"spotify-widget",
 	"saldin",
+	"spotify-widget",
+	"transcritor",
 	"REDACTED-cli",
 	"payroll-extractor",
 	"bdk-paddock",
-	"pdv-fiscal",
 	"amigopet",
 ];

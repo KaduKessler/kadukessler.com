@@ -54,6 +54,19 @@ export function Projects() {
 						</StaggerItem>
 					))}
 				</Stagger>
+
+				{hasMore && (
+					<div className="flex justify-end border-t border-border pt-2">
+						<Link
+							id="all-projects"
+							to="/projects"
+							className="group inline-flex min-h-11 scroll-mt-6 items-center gap-2 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+						>
+							<LanguageReveal inline>{t("projects.viewAll")}</LanguageReveal>
+							<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+						</Link>
+					</div>
+				)}
 			</section>
 		</SectionReveal>
 	);

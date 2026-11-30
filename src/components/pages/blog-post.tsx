@@ -11,7 +11,7 @@ import {
 	Tag,
 	X,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -405,7 +405,7 @@ const MdxImage = ({ src, alt, onOpen }: MdxImageProps) => {
 	);
 };
 
-export function BlogPost() {
+function BlogPostInner() {
 	const { t, i18n } = useTranslation();
 	const { slug } = useParams();
 	const navigate = useNavigate();
@@ -800,5 +800,14 @@ export function BlogPost() {
 				</button>
 			)}
 		</div>
+	);
+}
+
+/** Motion drops transforms (keeps opacity) when the visitor prefers less motion. */
+export function BlogPost() {
+	return (
+		<MotionConfig reducedMotion="user">
+			<BlogPostInner />
+		</MotionConfig>
 	);
 }

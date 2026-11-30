@@ -30,7 +30,10 @@ export function ThemeToggle() {
 	const toggleTheme = () => {
 		triggerTap?.();
 
-		if (!document.startViewTransition) {
+		const reduced = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		if (!document.startViewTransition || reduced) {
 			setTheme(theme === "dark" ? "light" : "dark");
 			return;
 		}

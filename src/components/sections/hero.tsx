@@ -16,6 +16,14 @@ import { useToast } from "@/components/ui/toast";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
+const SANTA_MARIA_CLOCK = new Intl.DateTimeFormat("pt-BR", {
+	timeZone: "America/Sao_Paulo",
+	hour: "2-digit",
+	minute: "2-digit",
+	hour12: false,
+});
+const offsetFormatters = new Map<string, Intl.DateTimeFormat>();
+
 /** rAF-throttled scroll progress (0..1) over `distance` px, no motion lib. */
 function useScrollProgress(distance: number) {
 	const [progress, setProgress] = useState(0);
@@ -108,18 +116,17 @@ export function Hero() {
 		return () => window.clearInterval(timerId);
 	}, []);
 
-	const santaMariaTime = new Intl.DateTimeFormat("pt-BR", {
-		timeZone: "America/Sao_Paulo",
-		hour: "2-digit",
-		minute: "2-digit",
-		hour12: false,
-	}).format(now);
+	const santaMariaTime = SANTA_MARIA_CLOCK.format(now);
 
 	const getUtcOffsetMinutes = (timeZone: string, date: Date) => {
-		const formatter = new Intl.DateTimeFormat("en-US", {
-			timeZone,
-			timeZoneName: "shortOffset",
-		});
+		let formatter = offsetFormatters.get(timeZone);
+		if (!formatter) {
+			formatter = new Intl.DateTimeFormat("en-US", {
+				timeZone,
+				timeZoneName: "shortOffset",
+			});
+			offsetFormatters.set(timeZone, formatter);
+		}
 		const offsetToken = formatter
 			.formatToParts(date)
 			.find((part) => part.type === "timeZoneName")?.value;

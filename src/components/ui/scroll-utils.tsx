@@ -50,6 +50,18 @@ export function BackToTop() {
 	const { triggerTap } = useTouchHaptics();
 	const [isVisible, setIsVisible] = useState(false);
 	const mounted = useDelayedUnmount(isVisible, 200);
+	// The node mounts hidden, then flips on the next frame so the entrance
+	// transition actually plays instead of the button popping in.
+	const [entered, setEntered] = useState(false);
+
+	useEffect(() => {
+		if (!isVisible) {
+			setEntered(false);
+			return;
+		}
+		const id = requestAnimationFrame(() => setEntered(true));
+		return () => cancelAnimationFrame(id);
+	}, [isVisible]);
 
 	useEffect(() => {
 		const onScroll = () => setIsVisible(window.scrollY > 400);
@@ -72,8 +84,8 @@ export function BackToTop() {
 		<div
 			className="fixed right-6 bottom-6 z-40 [transition:opacity_0.2s_ease-out,transform_0.2s_ease-out]"
 			style={{
-				opacity: isVisible ? 1 : 0,
-				transform: isVisible
+				opacity: entered ? 1 : 0,
+				transform: entered
 					? "translateY(0) scale(1)"
 					: "translateY(20px) scale(0.9)",
 			}}

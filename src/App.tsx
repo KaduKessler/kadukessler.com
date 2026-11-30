@@ -45,6 +45,11 @@ const DataToggle = import.meta.env.DEV
 		)
 	: null;
 
+// Dev-only motion playground at /lab; stripped from production builds.
+const Lab = import.meta.env.DEV
+	? lazy(() => import("@/components/dev/lab").then((m) => ({ default: m.Lab })))
+	: null;
+
 /** Fades each new page in; the first (prerendered) page is left alone. */
 function RouteFade({ children }: { children: ReactNode }) {
 	const { pathname } = useLocation();
@@ -115,6 +120,16 @@ export default function App({
 								)
 							}
 						/>
+						{Lab && (
+							<Route
+								path="/lab"
+								element={
+									<Suspense fallback={null}>
+										<Lab />
+									</Suspense>
+								}
+							/>
+						)}
 						{BLOG_ENABLED && (
 							<>
 								<Route

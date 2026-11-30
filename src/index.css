@@ -363,3 +363,20 @@ body {
 	}
 	/* biome-ignore-end lint/complexity/noImportantStyles: must beat inline transition styles */
 }
+
+/* Theme switch variants (see lib/theme-transition.ts). The clip-path variants
+   animate the new snapshot from script and need the browser's own cross-fade
+   off; "fade" keeps it but shortens it. */
+html.vt-circle::view-transition-old(root),
+html.vt-circle::view-transition-new(root),
+html.vt-diagonal::view-transition-old(root),
+html.vt-diagonal::view-transition-new(root),
+html.vt-vertical::view-transition-old(root),
+html.vt-vertical::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+html.vt-fade::view-transition-group(root) {
+	animation-duration: 0.2s;
+	animation-timing-function: ease-out;
+}

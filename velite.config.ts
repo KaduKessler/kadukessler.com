@@ -15,10 +15,10 @@ export default defineConfig({
 					cardSummary: s
 						.object({ en: s.string(), pt: s.string() })
 						.optional(),
-					periodStart: s.string(),
-					periodEnd: s.string().optional(),
+					periodStart: s.string().min(1),
+					periodEnd: s.string().min(1).optional(),
 					status: s.enum(["public", "private"]),
-					stack: s.array(s.string()),
+					stack: s.array(s.string().max(40)).max(20),
 					repo: s.string().optional(),
 					demo: s.string().optional(),
 					cover: s.string().optional(),

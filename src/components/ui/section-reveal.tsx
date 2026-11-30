@@ -90,8 +90,8 @@ export function SectionReveal({
 
 	const style: RevealStyle = {
 		"--reveal-opacity": inView ? 1 : 0,
-		"--reveal-transform": inView ? "scale(1)" : "scale(0.985)",
-		"--reveal-filter": inView ? "blur(0px)" : "blur(6px)",
+		"--reveal-transform": inView ? "none" : "scale(0.985)",
+		"--reveal-filter": inView ? "none" : "blur(6px)",
 		transitionDelay: `${delay}s`,
 	};
 
@@ -161,7 +161,7 @@ export function StaggerItem({
 	const totalDelay = ctx.baseDelay + index * ctx.stagger;
 	const style: RevealStyle = {
 		"--reveal-opacity": ctx.inView ? 1 : 0,
-		"--reveal-transform": ctx.inView ? "scale(1)" : "scale(0.99)",
+		"--reveal-transform": ctx.inView ? "none" : "scale(0.99)",
 		"--reveal-filter": "none",
 		transitionDelay: `${totalDelay}s`,
 	};

@@ -25,6 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useToast } from "@/components/ui/toast";
 import { getPostBySlug } from "@/lib/blog";
+import { scrollBehavior } from "@/lib/scroll";
 
 // Import standard GitHub Dark theme for code
 import "highlight.js/styles/github-dark.css";
@@ -173,7 +174,7 @@ const ImageCarousel = ({
 			{images.map((img, idx) => (
 				<div
 					key={img.src}
-					className={`absolute inset-0 transition-all duration-700 ease-out-expo ${
+					className={`absolute inset-0 transition-all duration-500 ease-out-expo ${
 						idx === currentIndex
 							? "opacity-100 z-10 scale-100"
 							: "opacity-0 z-0 scale-105 pointer-events-none"
@@ -790,7 +791,9 @@ export function BlogPost() {
 			{showScrollTop && (
 				<button
 					type="button"
-					onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+					onClick={() =>
+						window.scrollTo({ top: 0, behavior: scrollBehavior() })
+					}
 					className="fixed bottom-10 right-10 p-3.5 rounded-full bg-primary text-primary-foreground shadow-2xl z-50 hover:scale-110 active:scale-95 transition-all animate-in fade-in zoom-in slide-in-from-bottom-4 duration-300"
 				>
 					<ArrowUp className="size-5" />

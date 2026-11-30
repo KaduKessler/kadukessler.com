@@ -34,7 +34,7 @@ function MoreTech({ count }: { count: number }) {
 	if (count <= 0) return null;
 	return (
 		<span className="rounded-md border border-dashed border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">
-			+{count}
+			{`+${count}`}
 		</span>
 	);
 }
@@ -74,7 +74,10 @@ function ProjectThumbnail({
 	// A missing file would otherwise leave an empty skeleton box; fall through
 	// to the next option (cover, then logo, then the placeholder).
 	const [coverFailed, setCoverFailed] = useState(false);
-	const [logoFailed, setLogoFailed] = useState(false);
+	const [lightLogoFailed, setLightLogoFailed] = useState(false);
+	const [darkLogoFailed, setDarkLogoFailed] = useState(false);
+	// Both variants must fail before the placeholder takes over.
+	const logoFailed = lightLogoFailed && (!project.logoDark || darkLogoFailed);
 
 	return (
 		<div
@@ -106,15 +109,15 @@ function ProjectThumbnail({
 							project.logoDark && "dark:hidden",
 						)}
 						imgClassName="mx-auto block max-h-16 w-auto object-contain"
-						onError={() => setLogoFailed(true)}
+						onError={() => setLightLogoFailed(true)}
 					/>
-					{project.logoDark && (
+					{project.logoDark && !darkLogoFailed && (
 						<FadeInImage
 							src={project.logoDark}
 							alt={project.logoAlt ?? project.title}
 							containerClassName="hidden min-h-[60px] dark:block"
 							imgClassName="mx-auto block max-h-16 w-auto object-contain"
-							onError={() => setLogoFailed(true)}
+							onError={() => setDarkLogoFailed(true)}
 						/>
 					)}
 				</div>

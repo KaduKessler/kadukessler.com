@@ -30,7 +30,7 @@ export function ThemeToggle() {
 	const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
 		triggerTap?.();
 		const rect = event.currentTarget.getBoundingClientRect();
-		const next = theme === "dark" ? "light" : "dark";
+		const next = readTheme() === "dark" ? "light" : "dark";
 		runThemeTransition(() => applyTheme(next), {
 			x: rect.left + rect.width / 2,
 			y: rect.top + rect.height / 2,

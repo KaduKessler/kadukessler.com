@@ -67,6 +67,7 @@ export function runThemeTransition(
 
 	transition.ready
 		.then(() => {
+			if (fx === "fade") return;
 			const { innerWidth: w, innerHeight: h } = window;
 			const keyframes: Record<
 				Exclude<ThemeFx, "fade" | "instant">,
@@ -91,7 +92,6 @@ export function runThemeTransition(
 					duration: 500,
 				},
 			};
-			if (fx === "fade") return;
 			const k = keyframes[fx as keyof typeof keyframes];
 			root.animate(
 				{ clipPath: k.clipPath },

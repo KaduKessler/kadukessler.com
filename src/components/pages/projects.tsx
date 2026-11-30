@@ -7,11 +7,7 @@ import { Background } from "@/components/ui/background";
 import { LanguageReveal } from "@/components/ui/language-reveal";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { PageMetadata } from "@/components/ui/page-metadata";
-import {
-	SectionReveal,
-	Stagger,
-	StaggerItem,
-} from "@/components/ui/section-reveal";
+import { SectionReveal } from "@/components/ui/section-reveal";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { getAllProjects } from "@/lib/projects";
 
@@ -159,18 +155,16 @@ export function ProjectsPage() {
 				)}
 
 				{filtered.length > 0 ? (
-					<Stagger
+					// One short fade per filter change; the full cascade on every
+					// keystroke was too much motion for a frequent action.
+					<div
 						key={`${selectedType ?? "all"}-${query}`}
-						className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-						delay={0.05}
-						stagger={0.05}
+						className="fade-quick grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
 					>
 						{filtered.map((project) => (
-							<StaggerItem key={project.slug}>
-								<GalleryCard project={project} />
-							</StaggerItem>
+							<GalleryCard key={project.slug} project={project} />
 						))}
-					</Stagger>
+					</div>
 				) : (
 					<SectionReveal delay={0.1}>
 						<p className="text-sm text-muted-foreground">

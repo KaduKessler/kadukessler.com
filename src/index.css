@@ -338,6 +338,9 @@ body {
 		opacity: 0;
 	}
 }
+.fade-quick {
+	animation: route-in 0.15s ease-out both;
+}
 .route-fade {
 	animation: route-in 0.22s var(--ease-out) both;
 }

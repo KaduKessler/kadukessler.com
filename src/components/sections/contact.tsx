@@ -9,7 +9,7 @@ export function Contact() {
 	const { triggerTap, triggerPrimaryAction } = useTouchHaptics();
 
 	return (
-		<SectionReveal delay={0.25}>
+		<SectionReveal delay={0.1}>
 			<section className="flex flex-col gap-5">
 				<h2 className="text-2xl font-semibold tracking-tight">
 					<LanguageReveal inline>{t("contact.title")}</LanguageReveal>

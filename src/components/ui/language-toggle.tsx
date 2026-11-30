@@ -1,5 +1,5 @@
 import { Languages } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
@@ -10,12 +10,25 @@ export function LanguageToggle() {
 	const [entered, setEntered] = useState(true);
 	const prevLang = useRef(currentLang);
 
-	useEffect(() => {
+	const [instant, setInstant] = useState(false);
+
+	// Hide the new label instantly (before paint), then slide it in.
+	useLayoutEffect(() => {
 		if (prevLang.current === currentLang) return;
 		prevLang.current = currentLang;
+		setInstant(true);
 		setEntered(false);
-		const id = requestAnimationFrame(() => setEntered(true));
-		return () => cancelAnimationFrame(id);
+		let second = 0;
+		const first = requestAnimationFrame(() => {
+			second = requestAnimationFrame(() => {
+				setInstant(false);
+				setEntered(true);
+			});
+		});
+		return () => {
+			cancelAnimationFrame(first);
+			cancelAnimationFrame(second);
+		};
 	}, [currentLang]);
 
 	const toggleLanguage = () => {
@@ -38,6 +51,7 @@ export function LanguageToggle() {
 			<div className="relative h-4 w-6 overflow-hidden">
 				<span
 					style={{
+						transition: instant ? "none" : undefined,
 						transform: `translateY(${entered ? 0 : 10}px)`,
 						opacity: entered ? 1 : 0,
 					}}

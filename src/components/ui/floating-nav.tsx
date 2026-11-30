@@ -251,6 +251,27 @@ function MobileNav({
 	const { triggerTap } = useTouchHaptics();
 	const [isOpen, setIsOpen] = useState(false);
 	const menuMounted = useDelayedUnmount(isOpen, 220);
+	// Mount hidden, then show on the next frame so the entrance plays.
+	const [menuEntered, setMenuEntered] = useState(false);
+	const toggleRef = useRef<HTMLButtonElement>(null);
+
+	useEffect(() => {
+		if (!isOpen) {
+			setMenuEntered(false);
+			return;
+		}
+		const id = requestAnimationFrame(() => setMenuEntered(true));
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key !== "Escape") return;
+			setIsOpen(false);
+			toggleRef.current?.focus();
+		};
+		document.addEventListener("keydown", onKey);
+		return () => {
+			cancelAnimationFrame(id);
+			document.removeEventListener("keydown", onKey);
+		};
+	}, [isOpen]);
 
 	const handleScroll = (
 		e: React.MouseEvent<HTMLAnchorElement>,
@@ -273,10 +294,11 @@ function MobileNav({
 
 	const menuStyle: CSSProperties = {
 		transformOrigin: "top",
-		opacity: isOpen ? 1 : 0,
-		transform: isOpen
-			? "translateY(0) scale(1)"
-			: "translateY(-10px) scale(0.95)",
+		opacity: isOpen && menuEntered ? 1 : 0,
+		transform:
+			isOpen && menuEntered
+				? "translateY(0) scale(1)"
+				: "translateY(-10px) scale(0.95)",
 	};
 
 	return (
@@ -319,6 +341,7 @@ function MobileNav({
 					</div>
 
 					<button
+						ref={toggleRef}
 						type="button"
 						onClick={() => {
 							triggerTap?.();

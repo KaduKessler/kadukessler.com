@@ -108,6 +108,7 @@ export function ProjectsPage() {
 								<Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground/50" />
 								<input
 									type="text"
+									maxLength={80}
 									value={query}
 									onChange={(e) => setQuery(e.target.value)}
 									placeholder={t("projects.searchPlaceholder")}
@@ -141,8 +142,9 @@ export function ProjectsPage() {
 									<button
 										type="button"
 										key={type}
+										title={type}
 										onClick={() => setSelectedSlug(slug)}
-										className={`relative rounded-full border px-3 py-1 font-mono text-[11px] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] ${
+										className={`relative max-w-full truncate rounded-full border px-3 py-1 font-mono text-[11px] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] ${
 											selectedType === type
 												? "border-foreground/30 bg-muted text-foreground"
 												: "border-border text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground"

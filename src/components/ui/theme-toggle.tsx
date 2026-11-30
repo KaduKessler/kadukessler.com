@@ -44,7 +44,7 @@ export function ThemeToggle() {
 		<button
 			type="button"
 			onClick={toggleTheme}
-			className="relative flex size-8 cursor-pointer after:absolute after:-inset-1.5 after:content-[''] items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-90"
+			className="relative flex size-8 cursor-pointer after:absolute after:-inset-1.5 after:content-[''] items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,scale] hover:bg-muted hover:text-foreground active:scale-95"
 			aria-label={t("common.toggleTheme")}
 		>
 			{/* suppressHydrationWarning: theme reads the live <html> class, which
@@ -54,7 +54,7 @@ export function ThemeToggle() {
 			<div
 				suppressHydrationWarning
 				style={{
-					transform: `rotate(${theme === "dark" ? 0 : 90}deg) scale(${theme === "dark" ? 1 : 0})`,
+					transform: `rotate(${theme === "dark" ? 0 : 90}deg) scale(${theme === "dark" ? 1 : 0.9})`,
 					opacity: theme === "dark" ? 1 : 0,
 				}}
 				className="absolute [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"
@@ -64,7 +64,7 @@ export function ThemeToggle() {
 			<div
 				suppressHydrationWarning
 				style={{
-					transform: `rotate(${theme === "light" ? 0 : -90}deg) scale(${theme === "light" ? 1 : 0})`,
+					transform: `rotate(${theme === "light" ? 0 : -90}deg) scale(${theme === "light" ? 1 : 0.9})`,
 					opacity: theme === "light" ? 1 : 0,
 				}}
 				className="absolute [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"

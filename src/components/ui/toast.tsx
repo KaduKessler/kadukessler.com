@@ -4,6 +4,7 @@ import {
 	type ReactNode,
 	useContext,
 	useEffect,
+	useRef,
 	useState,
 } from "react";
 import { useDelayedUnmount } from "@/lib/use-delayed-unmount";
@@ -17,6 +18,10 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 export function ToastProvider({ children }: { children: ReactNode }) {
 	const [toast, setToast] = useState<string | null>(null);
 	const isOpen = toast !== null;
+	// Keep the last message on screen while the pill fades out.
+	const lastMessage = useRef("");
+	if (toast !== null) lastMessage.current = toast;
+	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 	const mounted = useDelayedUnmount(isOpen, 200);
 	const [entered, setEntered] = useState(false);
 
@@ -31,7 +36,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
 	const showToast = (message: string) => {
 		setToast(message);
-		setTimeout(() => setToast(null), 3000);
+		clearTimeout(timer.current);
+		timer.current = setTimeout(() => setToast(null), 3000);
 	};
 
 	return (
@@ -49,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 						className="flex items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-2 text-sm font-medium text-foreground shadow-lg backdrop-blur-md [transition:opacity_0.2s_ease-out,transform_0.2s_ease-out]"
 					>
 						<CheckCircle2 className="size-4 text-emerald-500" />
-						{toast}
+						{lastMessage.current}
 					</div>
 				</div>
 			)}

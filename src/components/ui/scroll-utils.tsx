@@ -1,6 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { scrollBehavior } from "@/lib/scroll";
 import { useDelayedUnmount } from "@/lib/use-delayed-unmount";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
@@ -61,7 +62,7 @@ export function BackToTop() {
 		triggerTap?.();
 		window.scrollTo({
 			top: 0,
-			behavior: "smooth",
+			behavior: scrollBehavior(),
 		});
 	};
 
@@ -74,13 +75,13 @@ export function BackToTop() {
 				opacity: isVisible ? 1 : 0,
 				transform: isVisible
 					? "translateY(0) scale(1)"
-					: "translateY(20px) scale(0.8)",
+					: "translateY(20px) scale(0.9)",
 			}}
 		>
 			<button
 				type="button"
 				onClick={scrollToTop}
-				className="flex size-10 items-center justify-center rounded-full border border-border bg-background/60 text-muted-foreground backdrop-blur-md transition-[color,border-color,transform] hover:border-foreground/20 hover:text-foreground active:scale-95"
+				className="flex size-10 items-center justify-center rounded-full border border-border bg-background/60 text-muted-foreground backdrop-blur-md transition-[color,border-color,scale] hover:border-foreground/20 hover:text-foreground active:scale-95"
 				aria-label={t("common.backToTop")}
 			>
 				<ArrowUp className="size-4" />

@@ -12,6 +12,7 @@ import { Background } from "@/components/ui/background";
 import { FloatingNav } from "@/components/ui/floating-nav";
 import { PageMetadata } from "@/components/ui/page-metadata";
 import { BackToTop, ScrollProgress } from "@/components/ui/scroll-utils";
+import { scrollBehavior } from "@/lib/scroll";
 
 const personJsonLd = {
 	"@context": "https://schema.org",
@@ -45,7 +46,7 @@ export function Home() {
 	useEffect(() => {
 		if (!hash) return;
 		const el = document.getElementById(hash.replace("#", ""));
-		el?.scrollIntoView({ behavior: "smooth" });
+		el?.scrollIntoView({ behavior: scrollBehavior() });
 	}, [hash]);
 
 	return (

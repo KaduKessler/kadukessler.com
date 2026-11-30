@@ -36,7 +36,10 @@ function useInView(amount: number) {
 					observer.disconnect();
 				}
 			},
-			{ threshold: amount },
+			// A ratio threshold never fires for an element taller than ~10x the
+			// viewport (a long list), so the content would stay invisible. Trigger
+			// when the top edge has entered the viewport by `amount` instead.
+			{ threshold: 0, rootMargin: `0px 0px -${amount * 100}% 0px` },
 		);
 		observer.observe(el);
 		return () => observer.disconnect();
@@ -158,7 +161,8 @@ export function StaggerItem({
 		return <div className={className}>{children}</div>;
 	}
 
-	const totalDelay = ctx.baseDelay + index * ctx.stagger;
+	// Cap the cascade so item 500 of a long list does not wait 20 seconds.
+	const totalDelay = ctx.baseDelay + Math.min(index, 10) * ctx.stagger;
 	const style: RevealStyle = {
 		"--reveal-opacity": ctx.inView ? 1 : 0,
 		"--reveal-transform": ctx.inView ? "none" : "scale(0.99)",

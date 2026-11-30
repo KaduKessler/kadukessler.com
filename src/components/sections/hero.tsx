@@ -274,11 +274,22 @@ export function Hero() {
 								title={t("common.copyEmailAction")}
 								aria-label={t("common.copyEmailAction")}
 							>
-								{copied ? (
-									<Check className="size-3 text-emerald-500" />
-								) : (
-									<Copy className="size-3" />
-								)}
+								<span className="relative size-3">
+									<Copy
+										className="absolute inset-0 size-3 [transition:opacity_0.15s_ease-out,transform_0.15s_ease-out]"
+										style={{
+											opacity: copied ? 0 : 1,
+											transform: copied ? "scale(0.6)" : "scale(1)",
+										}}
+									/>
+									<Check
+										className="absolute inset-0 size-3 text-emerald-500 [transition:opacity_0.15s_ease-out,transform_0.15s_ease-out]"
+										style={{
+											opacity: copied ? 1 : 0,
+											transform: copied ? "scale(1)" : "scale(0.6)",
+										}}
+									/>
+								</span>
 							</button>
 						</div>
 

@@ -29,6 +29,15 @@ const ProjectsPage = lazy(() =>
 	})),
 );
 
+// Dev-only data switcher; the DEV guard removes it from production builds.
+const DataToggle = import.meta.env.DEV
+	? lazy(() =>
+			import("@/components/dev/data-toggle").then((m) => ({
+				default: m.DataToggle,
+			})),
+		)
+	: null;
+
 export default function App({
 	initialHome: InitialHome,
 	initialProjectsPage: InitialProjectsPage,
@@ -114,6 +123,11 @@ export default function App({
 					/>
 				</Routes>
 			</BrowserRouter>
+			{DataToggle && (
+				<Suspense fallback={null}>
+					<DataToggle />
+				</Suspense>
+			)}
 		</ToastProvider>
 	);
 }

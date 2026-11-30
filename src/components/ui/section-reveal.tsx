@@ -39,7 +39,12 @@ function useInView(amount: number) {
 			// A ratio threshold never fires for an element taller than ~10x the
 			// viewport (a long list), so the content would stay invisible. Trigger
 			// when the top edge has entered the viewport by `amount` instead.
-			{ threshold: 0, rootMargin: `0px 0px -${amount * 100}% 0px` },
+			// Pixels, not %, and capped so a short element at the very end of
+			// the page (the footer) can still reach the observed area.
+			{
+				threshold: 0,
+				rootMargin: `0px 0px -${Math.min(window.innerHeight * amount, 48)}px 0px`,
+			},
 		);
 		observer.observe(el);
 		return () => observer.disconnect();

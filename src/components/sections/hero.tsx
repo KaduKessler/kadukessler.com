@@ -7,7 +7,7 @@ import {
 	Mail,
 	MapPin,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LanguageReveal } from "@/components/ui/language-reveal";
@@ -73,6 +73,9 @@ export function Hero() {
 	// tool for "this will legitimately differ by a few seconds."
 	const [now, setNow] = useState(() => new Date());
 	const [copied, setCopied] = useState(false);
+	const copiedTimer = useRef<number | undefined>(undefined);
+
+	useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
 	const handleCopyEmail = (e: React.MouseEvent) => {
 		e.preventDefault();
@@ -83,7 +86,8 @@ export function Hero() {
 				setCopied(true);
 				triggerTap?.();
 				showToast(t("common.copyEmail"));
-				setTimeout(() => setCopied(false), 2000);
+				window.clearTimeout(copiedTimer.current);
+				copiedTimer.current = window.setTimeout(() => setCopied(false), 2000);
 			})
 			.catch(() => {
 				triggerTap?.();

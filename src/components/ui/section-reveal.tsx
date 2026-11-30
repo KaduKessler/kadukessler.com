@@ -36,7 +36,15 @@ function useInView(amount: number) {
 					observer.disconnect();
 				}
 			},
-			{ threshold: amount },
+			// A ratio threshold never fires for an element taller than ~10x the
+			// viewport (a long list), so the content would stay invisible. Trigger
+			// when the top edge has entered the viewport by `amount` instead.
+			// Pixels, not %, and capped so a short element at the very end of
+			// the page (the footer) can still reach the observed area.
+			{
+				threshold: 0,
+				rootMargin: `0px 0px -${Math.min(window.innerHeight * amount, 48)}px 0px`,
+			},
 		);
 		observer.observe(el);
 		return () => observer.disconnect();
@@ -90,8 +98,8 @@ export function SectionReveal({
 
 	const style: RevealStyle = {
 		"--reveal-opacity": inView ? 1 : 0,
-		"--reveal-transform": inView ? "scale(1)" : "scale(0.985)",
-		"--reveal-filter": inView ? "blur(0px)" : "blur(6px)",
+		"--reveal-transform": inView ? "none" : "scale(0.985)",
+		"--reveal-filter": inView ? "none" : "blur(4px)",
 		transitionDelay: `${delay}s`,
 	};
 
@@ -101,7 +109,7 @@ export function SectionReveal({
 			className={cn(
 				className,
 				"prerender-reveal",
-				"[transition:opacity_0.45s_ease-out,transform_0.45s_ease-out,filter_0.45s_ease-out]",
+				"[transition:opacity_0.3s_ease-out,transform_0.3s_ease-out,filter_0.3s_ease-out]",
 			)}
 			style={style}
 		>
@@ -158,10 +166,11 @@ export function StaggerItem({
 		return <div className={className}>{children}</div>;
 	}
 
-	const totalDelay = ctx.baseDelay + index * ctx.stagger;
+	// Cap the cascade so item 500 of a long list does not wait 20 seconds.
+	const totalDelay = ctx.baseDelay + Math.min(index, 10) * ctx.stagger;
 	const style: RevealStyle = {
 		"--reveal-opacity": ctx.inView ? 1 : 0,
-		"--reveal-transform": ctx.inView ? "scale(1)" : "scale(0.99)",
+		"--reveal-transform": ctx.inView ? "none" : "scale(0.99)",
 		"--reveal-filter": "none",
 		transitionDelay: `${totalDelay}s`,
 	};
@@ -171,7 +180,7 @@ export function StaggerItem({
 			className={cn(
 				className,
 				"prerender-reveal",
-				"[transition:opacity_0.4s_ease-out,transform_0.4s_ease-out]",
+				"[transition:opacity_0.3s_ease-out,transform_0.3s_ease-out]",
 			)}
 			style={style}
 		>

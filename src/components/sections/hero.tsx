@@ -7,7 +7,7 @@ import {
 	Mail,
 	MapPin,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LanguageReveal } from "@/components/ui/language-reveal";
@@ -15,6 +15,14 @@ import { SectionReveal } from "@/components/ui/section-reveal";
 import { useToast } from "@/components/ui/toast";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
+
+const SANTA_MARIA_CLOCK = new Intl.DateTimeFormat("pt-BR", {
+	timeZone: "America/Sao_Paulo",
+	hour: "2-digit",
+	minute: "2-digit",
+	hour12: false,
+});
+const offsetFormatters = new Map<string, Intl.DateTimeFormat>();
 
 /** rAF-throttled scroll progress (0..1) over `distance` px, no motion lib. */
 function useScrollProgress(distance: number) {
@@ -65,6 +73,9 @@ export function Hero() {
 	// tool for "this will legitimately differ by a few seconds."
 	const [now, setNow] = useState(() => new Date());
 	const [copied, setCopied] = useState(false);
+	const copiedTimer = useRef<number | undefined>(undefined);
+
+	useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
 	const handleCopyEmail = (e: React.MouseEvent) => {
 		e.preventDefault();
@@ -75,7 +86,8 @@ export function Hero() {
 				setCopied(true);
 				triggerTap?.();
 				showToast(t("common.copyEmail"));
-				setTimeout(() => setCopied(false), 2000);
+				window.clearTimeout(copiedTimer.current);
+				copiedTimer.current = window.setTimeout(() => setCopied(false), 2000);
 			})
 			.catch(() => {
 				triggerTap?.();
@@ -108,18 +120,17 @@ export function Hero() {
 		return () => window.clearInterval(timerId);
 	}, []);
 
-	const santaMariaTime = new Intl.DateTimeFormat("pt-BR", {
-		timeZone: "America/Sao_Paulo",
-		hour: "2-digit",
-		minute: "2-digit",
-		hour12: false,
-	}).format(now);
+	const santaMariaTime = SANTA_MARIA_CLOCK.format(now);
 
 	const getUtcOffsetMinutes = (timeZone: string, date: Date) => {
-		const formatter = new Intl.DateTimeFormat("en-US", {
-			timeZone,
-			timeZoneName: "shortOffset",
-		});
+		let formatter = offsetFormatters.get(timeZone);
+		if (!formatter) {
+			formatter = new Intl.DateTimeFormat("en-US", {
+				timeZone,
+				timeZoneName: "shortOffset",
+			});
+			offsetFormatters.set(timeZone, formatter);
+		}
 		const offsetToken = formatter
 			.formatToParts(date)
 			.find((part) => part.type === "timeZoneName")?.value;
@@ -156,6 +167,8 @@ export function Hero() {
 							style={{
 								opacity: logoOpacity,
 								transform: `scale(${logoScale})`,
+								// Scroll-driven: only the shadow may ease, the scale must track 1:1.
+								transition: "box-shadow 0.3s ease-out",
 							}}
 							className="card-elevated relative mt-0.5 flex size-15 shrink-0 items-center justify-center rounded-2xl border border-border bg-card p-3 sm:size-16"
 						>
@@ -261,15 +274,26 @@ export function Hero() {
 							<button
 								type="button"
 								onClick={handleCopyEmail}
-								className="relative ml-auto flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-[color,background-color,border-color,opacity,transform] hover:border-foreground/20 hover:bg-background hover:text-foreground after:absolute after:-inset-2 after:content-[''] active:scale-95 md:translate-x-1 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100"
+								className="relative ml-auto flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-[color,background-color,border-color,opacity,translate,scale] hover:border-foreground/20 hover:bg-background hover:text-foreground after:absolute after:-inset-2 after:content-[''] active:scale-95 md:translate-x-1 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100"
 								title={t("common.copyEmailAction")}
 								aria-label={t("common.copyEmailAction")}
 							>
-								{copied ? (
-									<Check className="size-3 text-emerald-500" />
-								) : (
-									<Copy className="size-3" />
-								)}
+								<span className="relative size-3">
+									<Copy
+										className="absolute inset-0 size-3 [transition:opacity_0.15s_ease-out,transform_0.15s_ease-out]"
+										style={{
+											opacity: copied ? 0 : 1,
+											transform: copied ? "scale(0.6)" : "scale(1)",
+										}}
+									/>
+									<Check
+										className="absolute inset-0 size-3 text-emerald-500 [transition:opacity_0.15s_ease-out,transform_0.15s_ease-out]"
+										style={{
+											opacity: copied ? 1 : 0,
+											transform: copied ? "scale(1)" : "scale(0.6)",
+										}}
+									/>
+								</span>
 							</button>
 						</div>
 

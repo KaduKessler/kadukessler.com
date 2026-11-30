@@ -5,6 +5,7 @@ import {
 	Lock,
 	SquareArrowOutUpRight,
 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { FadeInImage } from "@/components/ui/fade-in-image";
@@ -19,8 +20,21 @@ export function formatPeriod(project: ProjectMeta, present: string) {
 
 export function TechPill({ name }: { name: string }) {
 	return (
-		<span className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground/70 transition-colors duration-150 group-hover:border-muted-foreground/40 group-hover:text-foreground">
+		<span
+			title={name}
+			className="max-w-full truncate rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground/70 transition-colors duration-150 group-hover:border-muted-foreground/40 group-hover:text-foreground"
+		>
 			{name}
+		</span>
+	);
+}
+
+/** "+N" pill for the technologies a compact card does not list. */
+function MoreTech({ count }: { count: number }) {
+	if (count <= 0) return null;
+	return (
+		<span className="rounded-md border border-dashed border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">
+			{`+${count}`}
 		</span>
 	);
 }
@@ -57,6 +71,13 @@ function ProjectThumbnail({
 	logoPadding?: string;
 }) {
 	const { t } = useTranslation();
+	// A missing file would otherwise leave an empty skeleton box; fall through
+	// to the next option (cover, then logo, then the placeholder).
+	const [coverFailed, setCoverFailed] = useState(false);
+	const [lightLogoFailed, setLightLogoFailed] = useState(false);
+	const [darkLogoFailed, setDarkLogoFailed] = useState(false);
+	// Both variants must fail before the placeholder takes over.
+	const logoFailed = lightLogoFailed && (!project.logoDark || darkLogoFailed);
 
 	return (
 		<div
@@ -65,14 +86,15 @@ function ProjectThumbnail({
 				aspectClassName,
 			)}
 		>
-			{project.cover ? (
+			{project.cover && !coverFailed ? (
 				<FadeInImage
 					src={project.cover}
 					alt={project.coverAlt ?? project.title}
 					containerClassName="h-full"
 					imgClassName="h-full w-full object-cover object-top"
+					onError={() => setCoverFailed(true)}
 				/>
-			) : project.logo ? (
+			) : project.logo && !logoFailed ? (
 				<div
 					className={cn(
 						"flex h-full w-full items-center justify-center",
@@ -87,13 +109,15 @@ function ProjectThumbnail({
 							project.logoDark && "dark:hidden",
 						)}
 						imgClassName="mx-auto block max-h-16 w-auto object-contain"
+						onError={() => setLightLogoFailed(true)}
 					/>
-					{project.logoDark && (
+					{project.logoDark && !darkLogoFailed && (
 						<FadeInImage
 							src={project.logoDark}
 							alt={project.logoAlt ?? project.title}
 							containerClassName="hidden min-h-[60px] dark:block"
 							imgClassName="mx-auto block max-h-16 w-auto object-contain"
+							onError={() => setDarkLogoFailed(true)}
 						/>
 					)}
 				</div>
@@ -133,11 +157,14 @@ export function FeaturedCard({ project }: { project: ProjectMeta }) {
 			<div className="flex flex-col gap-4 p-5 sm:p-6">
 				<div className="flex items-start justify-between gap-3">
 					<div className="flex min-w-0 flex-col gap-1">
-						<span className="truncate font-medium text-foreground">
+						<span
+							title={project.title}
+							className="line-clamp-2 break-words font-medium text-foreground"
+						>
 							{project.title}
 						</span>
-						<span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground/70">
-							<span>{project.type}</span>
+						<span className="flex flex-wrap items-center gap-x-1.5 font-mono text-xs text-muted-foreground/70">
+							<span className="break-words">{project.type}</span>
 							<span className="text-muted-foreground/30">·</span>
 							{formatPeriod(project, t("projects.present"))}
 						</span>
@@ -217,10 +244,16 @@ export function CompactCard({ project }: { project: ProjectMeta }) {
 			<div className="flex flex-1 flex-col gap-2 p-4">
 				<div className="flex items-start justify-between gap-2">
 					<div className="flex min-w-0 flex-col gap-0.5">
-						<span className="truncate text-[13.5px] font-semibold text-foreground">
+						<span
+							title={project.title}
+							className="line-clamp-2 break-words text-[13.5px] font-semibold text-foreground"
+						>
 							{project.title}
 						</span>
-						<span className="font-mono text-[11px] text-muted-foreground">
+						<span
+							title={project.type}
+							className="line-clamp-1 break-words font-mono text-[11px] text-muted-foreground"
+						>
 							{project.type}
 						</span>
 					</div>
@@ -245,6 +278,7 @@ export function CompactCard({ project }: { project: ProjectMeta }) {
 					{project.stack.slice(0, 3).map((tech) => (
 						<TechPill key={tech} name={tech} />
 					))}
+					<MoreTech count={project.stack.length - 3} />
 				</div>
 				<span className="sr-only">
 					<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
@@ -270,7 +304,10 @@ export function GalleryCard({ project }: { project: ProjectMeta }) {
 			<div className="@container flex flex-1 flex-col gap-2.5 p-4">
 				<div className="flex items-start justify-between gap-2">
 					<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-						<span className="truncate font-medium text-foreground">
+						<span
+							title={project.title}
+							className="line-clamp-2 break-words font-medium text-foreground"
+						>
 							{project.title}
 						</span>
 						{/* Narrow cards stack type and period (no separator dot) instead
@@ -280,11 +317,11 @@ export function GalleryCard({ project }: { project: ProjectMeta }) {
 						    270px threshold sits just above the longest PT line in its
 						    one-line form (tight tracking, ~266px incl. the lock column). */}
 						<span className="flex flex-col font-mono text-[11px] text-muted-foreground @[270px]:flex-row @[270px]:items-center @[270px]:gap-1">
-							<span className="whitespace-nowrap">{project.type}</span>
+							<span className="break-words">{project.type}</span>
 							<span className="hidden text-muted-foreground/30 @[270px]:inline">
 								·
 							</span>
-							<span className="whitespace-nowrap normal-case tracking-normal">
+							<span className="break-words normal-case tracking-normal">
 								{formatPeriod(project, t("projects.present"))}
 							</span>
 						</span>
@@ -306,6 +343,7 @@ export function GalleryCard({ project }: { project: ProjectMeta }) {
 					{project.stack.slice(0, 4).map((tech) => (
 						<TechPill key={tech} name={tech} />
 					))}
+					<MoreTech count={project.stack.length - 4} />
 				</div>
 
 				<div className="mt-auto flex items-center justify-between pt-1">

@@ -7,11 +7,7 @@ import { Background } from "@/components/ui/background";
 import { LanguageReveal } from "@/components/ui/language-reveal";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { PageMetadata } from "@/components/ui/page-metadata";
-import {
-	SectionReveal,
-	Stagger,
-	StaggerItem,
-} from "@/components/ui/section-reveal";
+import { SectionReveal } from "@/components/ui/section-reveal";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { getAllProjects } from "@/lib/projects";
 
@@ -108,6 +104,7 @@ export function ProjectsPage() {
 								<Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground/50" />
 								<input
 									type="text"
+									maxLength={80}
 									value={query}
 									onChange={(e) => setQuery(e.target.value)}
 									placeholder={t("projects.searchPlaceholder")}
@@ -141,14 +138,15 @@ export function ProjectsPage() {
 									<button
 										type="button"
 										key={type}
+										title={type}
 										onClick={() => setSelectedSlug(slug)}
-										className={`relative rounded-full border px-3 py-1 font-mono text-[11px] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] ${
+										className={`relative max-w-full rounded-full border px-3 py-1 font-mono text-[11px] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] ${
 											selectedType === type
 												? "border-foreground/30 bg-muted text-foreground"
 												: "border-border text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground"
 										}`}
 									>
-										{type}
+										<span className="block truncate">{type}</span>
 									</button>
 								))}
 							</div>
@@ -157,18 +155,16 @@ export function ProjectsPage() {
 				)}
 
 				{filtered.length > 0 ? (
-					<Stagger
+					// One short fade per filter change; the full cascade on every
+					// keystroke was too much motion for a frequent action.
+					<div
 						key={`${selectedType ?? "all"}-${query}`}
-						className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-						delay={0.05}
-						stagger={0.05}
+						className="fade-quick grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
 					>
 						{filtered.map((project) => (
-							<StaggerItem key={project.slug}>
-								<GalleryCard project={project} />
-							</StaggerItem>
+							<GalleryCard key={project.slug} project={project} />
 						))}
-					</Stagger>
+					</div>
 				) : (
 					<SectionReveal delay={0.1}>
 						<p className="text-sm text-muted-foreground">

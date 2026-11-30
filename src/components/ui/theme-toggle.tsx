@@ -1,42 +1,39 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { applyTheme, runThemeTransition } from "@/lib/theme-transition";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
+
+const readTheme = () =>
+	document.documentElement.classList.contains("dark") ? "dark" : "light";
 
 export function ThemeToggle() {
 	const { t } = useTranslation();
-	const [theme, setTheme] = useState<"dark" | "light">(() => {
-		if (typeof window !== "undefined") {
-			return document.documentElement.classList.contains("dark")
-				? "dark"
-				: "light";
-		}
-		return "dark";
-	});
+	const [theme, setTheme] = useState<"dark" | "light">(() =>
+		typeof window === "undefined" ? "dark" : readTheme(),
+	);
 
 	const { triggerTap } = useTouchHaptics();
 
+	// The <html> class is the source of truth (the /lab page can change it
+	// too), so follow it instead of owning the state.
 	useEffect(() => {
-		const root = window.document.documentElement;
-		if (theme === "dark") {
-			root.classList.add("dark");
-			localStorage.setItem("theme", "dark");
-		} else {
-			root.classList.remove("dark");
-			localStorage.setItem("theme", "light");
-		}
-	}, [theme]);
+		setTheme(readTheme());
+		const observer = new MutationObserver(() => setTheme(readTheme()));
+		observer.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ["class"],
+		});
+		return () => observer.disconnect();
+	}, []);
 
-	const toggleTheme = () => {
+	const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
 		triggerTap?.();
-
-		if (!document.startViewTransition) {
-			setTheme(theme === "dark" ? "light" : "dark");
-			return;
-		}
-
-		document.startViewTransition(() => {
-			setTheme(theme === "dark" ? "light" : "dark");
+		const rect = event.currentTarget.getBoundingClientRect();
+		const next = readTheme() === "dark" ? "light" : "dark";
+		runThemeTransition(() => applyTheme(next), {
+			x: rect.left + rect.width / 2,
+			y: rect.top + rect.height / 2,
 		});
 	};
 
@@ -44,7 +41,7 @@ export function ThemeToggle() {
 		<button
 			type="button"
 			onClick={toggleTheme}
-			className="relative flex size-8 cursor-pointer after:absolute after:-inset-1.5 after:content-[''] items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-90"
+			className="relative flex size-8 cursor-pointer after:absolute after:-inset-1.5 after:content-[''] items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,scale] hover:bg-muted hover:text-foreground active:scale-95"
 			aria-label={t("common.toggleTheme")}
 		>
 			{/* suppressHydrationWarning: theme reads the live <html> class, which
@@ -54,7 +51,7 @@ export function ThemeToggle() {
 			<div
 				suppressHydrationWarning
 				style={{
-					transform: `rotate(${theme === "dark" ? 0 : 90}deg) scale(${theme === "dark" ? 1 : 0})`,
+					transform: `rotate(${theme === "dark" ? 0 : 90}deg) scale(${theme === "dark" ? 1 : 0.9})`,
 					opacity: theme === "dark" ? 1 : 0,
 				}}
 				className="absolute [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"
@@ -64,7 +61,7 @@ export function ThemeToggle() {
 			<div
 				suppressHydrationWarning
 				style={{
-					transform: `rotate(${theme === "light" ? 0 : -90}deg) scale(${theme === "light" ? 1 : 0})`,
+					transform: `rotate(${theme === "light" ? 0 : -90}deg) scale(${theme === "light" ? 1 : 0.9})`,
 					opacity: theme === "light" ? 1 : 0,
 				}}
 				className="absolute [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"

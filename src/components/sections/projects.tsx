@@ -29,20 +29,9 @@ export function Projects() {
 	return (
 		<SectionReveal delay={0.15}>
 			<section className="flex flex-col gap-6">
-				<div className="flex items-center justify-between gap-3">
-					<h2 className="text-2xl font-semibold tracking-tight">
-						<LanguageReveal inline>{t("projects.title")}</LanguageReveal>
-					</h2>
-					{hasMore && (
-						<Link
-							to="/projects"
-							className="group flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-						>
-							<LanguageReveal inline>{t("projects.viewAll")}</LanguageReveal>
-							<ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-						</Link>
-					)}
-				</div>
+				<h2 className="text-2xl font-semibold tracking-tight">
+					<LanguageReveal inline>{t("projects.title")}</LanguageReveal>
+				</h2>
 
 				<Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2" delay={0.05}>
 					<StaggerItem className="sm:col-span-2">
@@ -54,6 +43,22 @@ export function Projects() {
 						</StaggerItem>
 					))}
 				</Stagger>
+
+				{hasMore && (
+					<Link
+						id="all-projects"
+						to="/projects"
+						className="group flex min-h-14 scroll-mt-6 items-center justify-center gap-2 rounded-xl border border-dashed border-border text-sm font-medium text-muted-foreground transition-colors hover:border-muted-foreground/40 hover:bg-muted/30 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					>
+						<LanguageReveal inline>
+							{t("projects.viewAllCount", { total: allProjects.length })}
+						</LanguageReveal>
+						<ArrowRight
+							aria-hidden="true"
+							className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+						/>
+					</Link>
+				)}
 			</section>
 		</SectionReveal>
 	);

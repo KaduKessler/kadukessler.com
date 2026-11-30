@@ -124,7 +124,7 @@ const resources = {
 						course: "Analysis and Systems Development",
 						description:
 							"Full-stack curriculum centered on end-to-end delivery: React/Vite/MUI on the front-end, Node.js/TypeScript REST APIs with Docker and Prisma/SQL on the back-end, and microservices architecture with API Gateway, RabbitMQ, and cache strategies. Also covered secure engineering with cryptography fundamentals, STRIDE threat modeling, and LGPD-oriented practices.",
-						period: "02.2024 — 07.2026",
+						period: "02.2024 — 08.2026",
 					},
 					{
 						institution: "UFSM",
@@ -154,7 +154,7 @@ const resources = {
 				status: "Status",
 				links: "Links",
 				references: "References",
-				viewAll: "View all projects",
+				viewAllCount: "View all projects ({{total}})",
 				empty: "No projects yet.",
 				searchPlaceholder: "Search projects...",
 				allTypes: "All",
@@ -298,7 +298,7 @@ const resources = {
 						course: "Análise e Desenvolvimento de Sistemas",
 						description:
 							"Currículo full-stack centrado na entrega de ponta a ponta: React/Vite/MUI no front-end, APIs REST Node.js/TypeScript com Docker e Prisma/SQL no back-end, e arquitetura de microserviços com API Gateway, RabbitMQ e estratégias de cache. Também cobriu engenharia segura com fundamentos de criptografia, modelagem de ameaças STRIDE e práticas orientadas à LGPD.",
-						period: "02.2024 — 07.2026",
+						period: "02.2024 — 08.2026",
 					},
 					{
 						institution: "UFSM",
@@ -328,7 +328,7 @@ const resources = {
 				status: "Status",
 				links: "Links",
 				references: "Referências",
-				viewAll: "Ver todos os projetos",
+				viewAllCount: "Ver todos os projetos ({{total}})",
 				empty: "Nenhum projeto ainda.",
 				searchPlaceholder: "Buscar projetos...",
 				allTypes: "Todos",

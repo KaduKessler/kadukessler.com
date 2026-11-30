@@ -140,13 +140,13 @@ export function ProjectsPage() {
 										key={type}
 										title={type}
 										onClick={() => setSelectedSlug(slug)}
-										className={`relative max-w-full truncate rounded-full border px-3 py-1 font-mono text-[11px] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] ${
+										className={`relative max-w-full rounded-full border px-3 py-1 font-mono text-[11px] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] ${
 											selectedType === type
 												? "border-foreground/30 bg-muted text-foreground"
 												: "border-border text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground"
 										}`}
 									>
-										{type}
+										<span className="block truncate">{type}</span>
 									</button>
 								))}
 							</div>

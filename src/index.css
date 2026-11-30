@@ -215,10 +215,6 @@ body {
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
-		transition:
-			border-color 0.3s ease,
-			background-color 0.3s ease,
-			color 0.3s ease;
 	}
 	body {
 		@apply bg-background text-foreground;
@@ -332,4 +328,38 @@ body {
 		scrollbar-width: thin;
 		scrollbar-color: var(--border) var(--background);
 	}
+}
+
+/* Entrance for client-side route changes (see RouteFade in App.tsx). */
+/* Opacity only: a transform on this wrapper would make it the containing
+   block of the fixed nav and back-to-top button while it runs. */
+@keyframes route-in {
+	from {
+		opacity: 0;
+	}
+}
+.route-fade {
+	animation: route-in 0.22s var(--ease-out) both;
+}
+
+/* Visitors who ask for less motion get state changes without the movement:
+   transitions and animations collapse to an instant swap and scrolling is not
+   smoothed. Motion-library animations are handled with MotionConfig. */
+@media (prefers-reduced-motion: reduce) {
+	/* biome-ignore-start lint/complexity/noImportantStyles: must beat inline transition styles */
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+	/* biome-ignore-end lint/complexity/noImportantStyles: must beat inline transition styles */
 }

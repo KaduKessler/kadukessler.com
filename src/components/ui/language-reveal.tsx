@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
@@ -25,14 +25,27 @@ export function LanguageReveal({
 }) {
 	const { i18n } = useTranslation();
 	const [visible, setVisible] = useState(true);
+	const [instant, setInstant] = useState(false);
 	const prevLang = useRef(i18n.language);
 
-	useEffect(() => {
+	// Phase 1 (before paint): hide the new text with no transition, so it does
+	// not flash at full strength. Phase 2 (two frames later): fade it in.
+	useLayoutEffect(() => {
 		if (prevLang.current === i18n.language) return;
 		prevLang.current = i18n.language;
+		setInstant(true);
 		setVisible(false);
-		const id = requestAnimationFrame(() => setVisible(true));
-		return () => cancelAnimationFrame(id);
+		let second = 0;
+		const first = requestAnimationFrame(() => {
+			second = requestAnimationFrame(() => {
+				setInstant(false);
+				setVisible(true);
+			});
+		});
+		return () => {
+			cancelAnimationFrame(first);
+			cancelAnimationFrame(second);
+		};
 	}, [i18n.language]);
 
 	return (
@@ -43,6 +56,7 @@ export function LanguageReveal({
 				"[transition:opacity_0.2s_ease-out,filter_0.2s_ease-out,transform_0.2s_ease-out]",
 			)}
 			style={{
+				transition: instant ? "none" : undefined,
 				display: inline ? "inline-block" : "block",
 				opacity: visible ? 1 : 0,
 				filter: visible ? "blur(0px)" : "blur(4px)",

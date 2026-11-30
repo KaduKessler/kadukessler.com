@@ -1,10 +1,16 @@
 import { Home, Target } from "lucide-react";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import {
+	MotionConfig,
+	motion,
+	useMotionValue,
+	useSpring,
+	useTransform,
+} from "motion/react";
 import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
-export function NotFound() {
+function NotFoundInner() {
 	const { triggerTap } = useTouchHaptics();
 	const mouseX = useMotionValue(0);
 	const mouseY = useMotionValue(0);
@@ -169,7 +175,7 @@ export function NotFound() {
 						<Link
 							to="/"
 							onClick={triggerTap}
-							className="group relative flex h-12 items-center gap-3 rounded-xl bg-white px-8 text-[11px] font-extrabold uppercase tracking-[0.2em] text-black transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.1)]"
+							className="group relative flex h-12 items-center gap-3 rounded-xl bg-white px-8 text-[11px] font-extrabold uppercase tracking-[0.2em] text-black transition-[scale,background-color,color] hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.1)]"
 						>
 							<Home className="size-3.5" />
 							Initiate Homecoming
@@ -189,5 +195,14 @@ export function NotFound() {
 				</div>
 			</div>
 		</div>
+	);
+}
+
+/** Motion drops transforms (keeps opacity) when the visitor prefers less motion. */
+export function NotFound() {
+	return (
+		<MotionConfig reducedMotion="user">
+			<NotFoundInner />
+		</MotionConfig>
 	);
 }

@@ -94,7 +94,7 @@ export function SectionReveal({
 	const style: RevealStyle = {
 		"--reveal-opacity": inView ? 1 : 0,
 		"--reveal-transform": inView ? "none" : "scale(0.985)",
-		"--reveal-filter": inView ? "none" : "blur(6px)",
+		"--reveal-filter": inView ? "none" : "blur(4px)",
 		transitionDelay: `${delay}s`,
 	};
 
@@ -104,7 +104,7 @@ export function SectionReveal({
 			className={cn(
 				className,
 				"prerender-reveal",
-				"[transition:opacity_0.45s_ease-out,transform_0.45s_ease-out,filter_0.45s_ease-out]",
+				"[transition:opacity_0.3s_ease-out,transform_0.3s_ease-out,filter_0.3s_ease-out]",
 			)}
 			style={style}
 		>
@@ -175,7 +175,7 @@ export function StaggerItem({
 			className={cn(
 				className,
 				"prerender-reveal",
-				"[transition:opacity_0.4s_ease-out,transform_0.4s_ease-out]",
+				"[transition:opacity_0.3s_ease-out,transform_0.3s_ease-out]",
 			)}
 			style={style}
 		>

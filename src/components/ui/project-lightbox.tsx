@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { type ComponentProps, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +89,7 @@ function Lightbox({
 	);
 }
 
-export function ProjectLightbox({
+function ProjectLightboxInner({
 	image,
 	onClose,
 }: {
@@ -100,5 +100,16 @@ export function ProjectLightbox({
 		<AnimatePresence>
 			{image && <Lightbox image={image} onClose={onClose} />}
 		</AnimatePresence>
+	);
+}
+
+/** Motion drops transforms (keeps opacity) when the visitor prefers less motion. */
+export function ProjectLightbox(
+	props: ComponentProps<typeof ProjectLightboxInner>,
+) {
+	return (
+		<MotionConfig reducedMotion="user">
+			<ProjectLightboxInner {...props} />
+		</MotionConfig>
 	);
 }

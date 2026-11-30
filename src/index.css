@@ -126,6 +126,8 @@ body {
 }
 
 @theme inline {
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -213,10 +215,6 @@ body {
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
-		transition:
-			border-color 0.3s ease,
-			background-color 0.3s ease,
-			color 0.3s ease;
 	}
 	body {
 		@apply bg-background text-foreground;
@@ -330,4 +328,58 @@ body {
 		scrollbar-width: thin;
 		scrollbar-color: var(--border) var(--background);
 	}
+}
+
+/* Entrance for client-side route changes (see RouteFade in App.tsx). */
+/* Opacity only: a transform on this wrapper would make it the containing
+   block of the fixed nav and back-to-top button while it runs. */
+@keyframes route-in {
+	from {
+		opacity: 0;
+	}
+}
+.fade-quick {
+	animation: route-in 0.15s ease-out both;
+}
+.route-fade {
+	animation: route-in 0.22s var(--ease-out) both;
+}
+
+/* Visitors who ask for less motion get state changes without the movement:
+   transitions and animations collapse to an instant swap and scrolling is not
+   smoothed. Motion-library animations are handled with MotionConfig. */
+@media (prefers-reduced-motion: reduce) {
+	/* biome-ignore-start lint/complexity/noImportantStyles: must beat inline transition styles */
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+	/* biome-ignore-end lint/complexity/noImportantStyles: must beat inline transition styles */
+}
+
+/* Theme switch variants (see lib/theme-transition.ts). The clip-path variants
+   animate the new snapshot from script and need the browser's own cross-fade
+   off; "fade" keeps it but shortens it. */
+html.vt-circle::view-transition-old(root),
+html.vt-circle::view-transition-new(root),
+html.vt-diagonal::view-transition-old(root),
+html.vt-diagonal::view-transition-new(root),
+html.vt-vertical::view-transition-old(root),
+html.vt-vertical::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+html.vt-fade::view-transition-group(root) {
+	animation-duration: 0.2s;
+	animation-timing-function: ease-out;
 }

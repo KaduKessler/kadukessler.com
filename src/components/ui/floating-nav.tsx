@@ -12,6 +12,7 @@ import { LanguageReveal } from "@/components/ui/language-reveal";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { BLOG_ENABLED } from "@/lib/flags";
+import { scrollBehavior } from "@/lib/scroll";
 import { useDelayedUnmount } from "@/lib/use-delayed-unmount";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 import { cn } from "@/lib/utils";
@@ -127,7 +128,7 @@ function DesktopNav({
 		triggerTap?.();
 		const targetId = href.replace("#", "");
 		const elem = document.getElementById(targetId);
-		elem?.scrollIntoView({ behavior: "smooth" });
+		elem?.scrollIntoView({ behavior: scrollBehavior() });
 	};
 
 	useLayoutEffect(() => {
@@ -155,13 +156,13 @@ function DesktopNav({
 						type="button"
 						onClick={() => {
 							triggerTap?.();
-							window.scrollTo({ top: 0, behavior: "smooth" });
+							window.scrollTo({ top: 0, behavior: scrollBehavior() });
 						}}
 						style={{
-							transform: `scale(${hasScrolled ? 1 : 0}) rotate(${hasScrolled ? 0 : -45}deg)`,
+							transform: `scale(${hasScrolled ? 1 : 0.9}) rotate(${hasScrolled ? 0 : -45}deg)`,
 							opacity: hasScrolled ? 1 : 0,
 						}}
-						className="group flex cursor-pointer items-center justify-center rounded-lg px-2 py-1.5 [transition:transform_0.25s_cubic-bezier(0.16,1,0.3,1),opacity_0.2s_ease-out] hover:bg-muted active:scale-90"
+						className="group flex cursor-pointer items-center justify-center rounded-lg px-2 py-1.5 [transition:transform_0.25s_cubic-bezier(0.16,1,0.3,1),opacity_0.2s_ease-out,scale_0.16s_ease-out] hover:bg-muted active:scale-95"
 						aria-label={t("common.backToTop")}
 					>
 						<img
@@ -250,6 +251,27 @@ function MobileNav({
 	const { triggerTap } = useTouchHaptics();
 	const [isOpen, setIsOpen] = useState(false);
 	const menuMounted = useDelayedUnmount(isOpen, 220);
+	// Mount hidden, then show on the next frame so the entrance plays.
+	const [menuEntered, setMenuEntered] = useState(false);
+	const toggleRef = useRef<HTMLButtonElement>(null);
+
+	useEffect(() => {
+		if (!isOpen) {
+			setMenuEntered(false);
+			return;
+		}
+		const id = requestAnimationFrame(() => setMenuEntered(true));
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key !== "Escape") return;
+			setIsOpen(false);
+			toggleRef.current?.focus();
+		};
+		document.addEventListener("keydown", onKey);
+		return () => {
+			cancelAnimationFrame(id);
+			document.removeEventListener("keydown", onKey);
+		};
+	}, [isOpen]);
 
 	const handleScroll = (
 		e: React.MouseEvent<HTMLAnchorElement>,
@@ -260,7 +282,7 @@ function MobileNav({
 		setIsOpen(false);
 		const targetId = href.replace("#", "");
 		const elem = document.getElementById(targetId);
-		elem?.scrollIntoView({ behavior: "smooth" });
+		elem?.scrollIntoView({ behavior: scrollBehavior() });
 	};
 
 	const activeItem = navItems.find(
@@ -271,10 +293,12 @@ function MobileNav({
 	const activeLabel = activeItem ? t(`nav.${activeItem.key}`) : t("nav.menu");
 
 	const menuStyle: CSSProperties = {
-		opacity: isOpen ? 1 : 0,
-		transform: isOpen
-			? "translateY(0) scale(1)"
-			: "translateY(-10px) scale(0.95)",
+		transformOrigin: "top",
+		opacity: isOpen && menuEntered ? 1 : 0,
+		transform:
+			isOpen && menuEntered
+				? "translateY(0) scale(1)"
+				: "translateY(-10px) scale(0.95)",
 	};
 
 	return (
@@ -293,9 +317,9 @@ function MobileNav({
 								type="button"
 								onClick={() => {
 									triggerTap?.();
-									window.scrollTo({ top: 0, behavior: "smooth" });
+									window.scrollTo({ top: 0, behavior: scrollBehavior() });
 								}}
-								className="flex items-center justify-center py-1 active:scale-90 transition-transform"
+								className="flex items-center justify-center py-1 active:scale-95 transition-transform"
 								aria-label={t("common.backToTop")}
 							>
 								<img
@@ -317,6 +341,7 @@ function MobileNav({
 					</div>
 
 					<button
+						ref={toggleRef}
 						type="button"
 						onClick={() => {
 							triggerTap?.();
@@ -363,7 +388,7 @@ function MobileNav({
 										href={item.href}
 										onClick={(e) => handleScroll(e, item.href)}
 										className={cn(
-											"flex w-full items-center justify-center rounded-xl px-4 py-3 text-xs font-medium transition-colors active:scale-[0.98]",
+											"flex w-full items-center justify-center rounded-xl px-4 py-3 text-xs font-medium transition-[color,background-color,scale] active:scale-[0.98]",
 											isActive
 												? "bg-muted text-foreground"
 												: "text-muted-foreground hover:bg-muted/50",
@@ -380,7 +405,7 @@ function MobileNav({
 											triggerTap?.();
 											setIsOpen(false);
 										}}
-										className="flex w-full items-center justify-center rounded-xl px-4 py-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/50 active:scale-[0.98]"
+										className="flex w-full items-center justify-center rounded-xl px-4 py-3 text-xs font-medium text-muted-foreground transition-[color,background-color,scale] hover:bg-muted/50 active:scale-[0.98]"
 									>
 										<LanguageReveal inline>
 											{t(`nav.${item.key}`)}

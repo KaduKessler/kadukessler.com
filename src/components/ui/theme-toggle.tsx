@@ -1,45 +1,39 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { applyTheme, runThemeTransition } from "@/lib/theme-transition";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
+
+const readTheme = () =>
+	document.documentElement.classList.contains("dark") ? "dark" : "light";
 
 export function ThemeToggle() {
 	const { t } = useTranslation();
-	const [theme, setTheme] = useState<"dark" | "light">(() => {
-		if (typeof window !== "undefined") {
-			return document.documentElement.classList.contains("dark")
-				? "dark"
-				: "light";
-		}
-		return "dark";
-	});
+	const [theme, setTheme] = useState<"dark" | "light">(() =>
+		typeof window === "undefined" ? "dark" : readTheme(),
+	);
 
 	const { triggerTap } = useTouchHaptics();
 
+	// The <html> class is the source of truth (the /lab page can change it
+	// too), so follow it instead of owning the state.
 	useEffect(() => {
-		const root = window.document.documentElement;
-		if (theme === "dark") {
-			root.classList.add("dark");
-			localStorage.setItem("theme", "dark");
-		} else {
-			root.classList.remove("dark");
-			localStorage.setItem("theme", "light");
-		}
-	}, [theme]);
+		setTheme(readTheme());
+		const observer = new MutationObserver(() => setTheme(readTheme()));
+		observer.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ["class"],
+		});
+		return () => observer.disconnect();
+	}, []);
 
-	const toggleTheme = () => {
+	const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
 		triggerTap?.();
-
-		const reduced = window.matchMedia(
-			"(prefers-reduced-motion: reduce)",
-		).matches;
-		if (!document.startViewTransition || reduced) {
-			setTheme(theme === "dark" ? "light" : "dark");
-			return;
-		}
-
-		document.startViewTransition(() => {
-			setTheme(theme === "dark" ? "light" : "dark");
+		const rect = event.currentTarget.getBoundingClientRect();
+		const next = theme === "dark" ? "light" : "dark";
+		runThemeTransition(() => applyTheme(next), {
+			x: rect.left + rect.width / 2,
+			y: rect.top + rect.height / 2,
 		});
 	};
 

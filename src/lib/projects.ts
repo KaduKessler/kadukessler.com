@@ -1,4 +1,9 @@
 import { projects } from "content";
+import {
+	applyDataMode,
+	applyDataModeToOne,
+	getDataMode,
+} from "@/lib/dev-fixtures";
 import { projectOrder } from "@/lib/project-order";
 
 export type ProjectLang = "en" | "pt";
@@ -76,8 +81,15 @@ function toMeta(
 	};
 }
 
-export function getAllProjects(lang: ProjectLang): ProjectMeta[] {
+function realProjects(lang: ProjectLang): ProjectMeta[] {
 	return sortedProjects.map((project) => toMeta(project, lang));
+}
+
+export function getAllProjects(lang: ProjectLang): ProjectMeta[] {
+	const projects = realProjects(lang);
+	// Dev-only worst-case data (?data=worst); dead code in production builds.
+	if (import.meta.env.DEV) return applyDataMode(projects, getDataMode());
+	return projects;
 }
 
 export function getProjectBySlug(
@@ -87,8 +99,12 @@ export function getProjectBySlug(
 	const project = sortedProjects.find((p) => p.slug === slug);
 	if (!project) return null;
 
-	return {
+	const result: Project = {
 		...toMeta(project, lang),
 		content: lang === "pt" ? project.contentPt : project.contentEn,
 	};
+	if (import.meta.env.DEV) {
+		return applyDataModeToOne(result, realProjects(lang), getDataMode());
+	}
+	return result;
 }

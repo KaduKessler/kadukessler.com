@@ -48,16 +48,12 @@ export function About() {
 							<Trans
 								i18nKey="about.p2"
 								components={{
-									REDACTED: <span className="font-medium text-foreground" />,
 									course: <span className="font-medium text-foreground" />,
 									uni: <span className="font-medium text-foreground" />,
 								}}
 							>
-								I'm a core contributor to <REDACTED>REDACTED</REDACTED>, a web
-								platform for event management, security, and intelligent
-								monitoring. Graduated in{" "}
-								<course>Analysis and Systems Development</course> from{" "}
-								<uni>PUCRS</uni>.
+								Graduated in <course>Analysis and Systems Development</course>{" "}
+								from <uni>PUCRS</uni>.
 							</Trans>
 						</LanguageReveal>
 					</StaggerItem>

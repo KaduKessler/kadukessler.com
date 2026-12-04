@@ -154,14 +154,6 @@ function ExperienceRoleCard({
 							<LanguageReveal>
 								<Trans i18nKey={`${i18nPath}.description`}>
 									{role.description}
-									<a
-										href="https://REDACTED.com.br"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
-									>
-										REDACTED
-									</a>
 								</Trans>
 							</LanguageReveal>
 						</div>

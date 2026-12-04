@@ -19,10 +19,6 @@ declare module "react" {
 				React.HTMLAttributes<HTMLElement>,
 				HTMLElement
 			>;
-			REDACTED: React.DetailedHTMLProps<
-				React.HTMLAttributes<HTMLElement>,
-				HTMLElement
-			>;
 			course: React.DetailedHTMLProps<
 				React.HTMLAttributes<HTMLElement>,
 				HTMLElement

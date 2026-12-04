@@ -40,7 +40,7 @@ Este documento define as convenções de código, padrões arquiteturais e fluxo
 
 ### 1. Padrão de Tags no `Trans`
 
-- Para manter a legibilidade das traduções, utilizamos tags semânticas (ex: `<dotnet>`, `<REDACTED>`).
+- Para manter a legibilidade das traduções, utilizamos tags semânticas (ex: `<dotnet>`, `<course>`).
 - **Sempre** registre novas tags em `src/types.d.ts` para garantir que o build do `tsc` não quebre.
 - Mantenha as chaves de tradução organizadas e espelhadas entre `en` e `pt`.
 

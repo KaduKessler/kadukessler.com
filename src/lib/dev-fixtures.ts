@@ -76,7 +76,7 @@ const WORST: Partial<ProjectMeta>[] = [
 		references: undefined,
 	},
 	{
-		title: "REDACTED-cli-v2.0.0-beta.3+build.20260412.hotfix-release-candidate",
+		title: "cli-tool-v2.0.0-beta.3+build.20260412.hotfix-release-candidate",
 		type: "CLI",
 		summary: "Ferramenta de linha de comando.",
 		cardSummary:

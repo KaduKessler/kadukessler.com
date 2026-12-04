@@ -4,7 +4,6 @@
  * Slugs must match the .mdx filename (without extension) in `projects/`.
  */
 export const projectOrder: string[] = [
-	"REDACTED",
 	"pdv-fiscal",
 	"bdk-hub",
 	"eloo-pericias-site",
@@ -17,7 +16,6 @@ export const projectOrder: string[] = [
 	"saldin",
 	"spotify-widget",
 	"transcritor",
-	"REDACTED-cli",
 	"payroll-extractor",
 	"bdk-paddock",
 	"amigopet",

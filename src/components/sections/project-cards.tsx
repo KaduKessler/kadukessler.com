@@ -302,37 +302,48 @@ export function GalleryCard({ project }: { project: ProjectMeta }) {
 			<ProjectThumbnail project={project} aspectClassName="aspect-video" />
 
 			<div className="@container flex flex-1 flex-col gap-2.5 p-4">
-				<div className="flex items-start justify-between gap-2">
-					<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-						<span
-							title={project.title}
-							className="line-clamp-2 break-words font-medium text-foreground"
-						>
-							{project.title}
-						</span>
-						{/* Narrow cards stack type and period (no separator dot) instead
+				<div className="flex flex-col gap-0.5">
+					<div className="flex items-start justify-between gap-2">
+						<div className="flex min-w-0 flex-1 flex-col gap-0.5">
+							<span
+								title={project.title}
+								className="line-clamp-2 break-words font-medium text-foreground"
+							>
+								{project.title}
+							</span>
+						</div>
+						{project.inProduction ? (
+							<span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground">
+								<span className="size-1.5 rounded-full bg-emerald-500" />
+								<LanguageReveal inline>
+									{t("projects.inProduction")}
+								</LanguageReveal>
+							</span>
+						) : (
+							project.status === "private" && (
+								<Lock
+									role="img"
+									aria-label={t("projects.privateBadge")}
+									className="mt-0.5 size-3 shrink-0 text-muted-foreground"
+								/>
+							)
+						)}
+					</div>
+					{/* Narrow cards stack type and period (no separator dot) instead
 						    of letting both wrap mid-phrase side by side. The query is on
 						    the card body, not on this column, so private cards (lock
 						    icon beside the title) and public ones switch together. The
 						    270px threshold sits just above the longest PT line in its
 						    one-line form (tight tracking, ~266px incl. the lock column). */}
-						<span className="flex flex-col font-mono text-[11px] text-muted-foreground @[270px]:flex-row @[270px]:items-center @[270px]:gap-1">
-							<span className="break-words">{project.type}</span>
-							<span className="hidden text-muted-foreground/30 @[270px]:inline">
-								·
-							</span>
-							<span className="break-words normal-case tracking-normal">
-								{formatPeriod(project, t("projects.present"))}
-							</span>
+					<span className="flex flex-col font-mono text-[11px] text-muted-foreground @[270px]:flex-row @[270px]:items-center @[270px]:gap-1">
+						<span className="break-words">{project.type}</span>
+						<span className="hidden text-muted-foreground/30 @[270px]:inline">
+							·
 						</span>
-					</div>
-					{project.status === "private" && (
-						<Lock
-							role="img"
-							aria-label={t("projects.privateBadge")}
-							className="mt-0.5 size-3 shrink-0 text-muted-foreground"
-						/>
-					)}
+						<span className="break-words normal-case tracking-normal">
+							{formatPeriod(project, t("projects.present"))}
+						</span>
+					</span>
 				</div>
 
 				<p className="line-clamp-2 text-[13px] leading-relaxed text-foreground/80">

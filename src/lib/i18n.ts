@@ -39,6 +39,8 @@ const resources = {
 				copyEmailAction: "Copy email",
 				enlargedImage: "Enlarged image",
 				zoomImage: "Enlarge image",
+				previousImage: "Previous image",
+				nextImage: "Next image",
 			},
 			hero: {
 				introduction:
@@ -96,7 +98,7 @@ const resources = {
 								period: "12.2024 — Present",
 								current: true,
 								description:
-									"Websites and business systems for clients, alongside my job at 2M/MPE.",
+									"Custom web systems for clients, such as a restaurant POS with NFC-e invoicing, alongside my job at 2M/MPE.",
 							},
 						],
 					},
@@ -104,10 +106,11 @@ const resources = {
 						company: "Eloo Perícias",
 						roles: [
 							{
-								title: "Software Developer",
-								period: "05.2022 — 12.2024",
+								title: "Independent Developer",
+								period: "05.2022 — Present",
+								current: true,
 								description:
-									"Built automation tools for data collection, report generation, and financial workflows, including web systems and VBA scripts for internal operations.",
+									"Software projects for Eloo Perícias, a forensic accounting firm: automation tools for data collection, reporting and financial workflows, web systems, VBA scripts and, more recently, Rust desktop apps.",
 							},
 						],
 					},
@@ -213,6 +216,8 @@ const resources = {
 				copyEmailAction: "Copiar e-mail",
 				enlargedImage: "Imagem ampliada",
 				zoomImage: "Ampliar imagem",
+				previousImage: "Imagem anterior",
+				nextImage: "Próxima imagem",
 			},
 			hero: {
 				taglines: ["Full-Stack Developer", ".NET + React", "Above and Beyond"],
@@ -270,7 +275,7 @@ const resources = {
 								period: "12.2024 — Presente",
 								current: true,
 								description:
-									"Sites e sistemas para clientes, em paralelo ao trabalho na 2M/MPE.",
+									"Sistemas web sob medida para clientes, como um PDV de restaurante com emissão de NFC-e, em paralelo ao trabalho na 2M/MPE.",
 							},
 						],
 					},
@@ -278,10 +283,11 @@ const resources = {
 						company: "Eloo Perícias",
 						roles: [
 							{
-								title: "Software Developer",
-								period: "05.2022 — 12.2024",
+								title: "Desenvolvedor independente",
+								period: "05.2022 — Presente",
+								current: true,
 								description:
-									"Construção de ferramentas de automação para coleta de dados, geração de relatórios e fluxos financeiros, incluindo sistemas web e scripts VBA para operações internas.",
+									"Projetos de software para a Eloo Perícias, firma de perícia contábil: ferramentas de automação para coleta de dados, relatórios e fluxos financeiros, sistemas web, scripts VBA e, mais recentemente, aplicativos desktop em Rust.",
 							},
 						],
 					},

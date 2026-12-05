@@ -1,0 +1,69 @@
+---
+title:
+  en: "ProfileTTY"
+  pt: "ProfileTTY"
+type:
+  en: "Open source"
+  pt: "Open source"
+summary:
+  en: "Generator of terminal-style GitHub profile cards as static SVGs, from an ASCII file and a small JSON config. No server, no API key, no dependencies."
+  pt: "Gerador de cards de perfil do GitHub em estilo terminal como SVGs estáticos, a partir de um arquivo ASCII e de um JSON pequeno. Sem servidor, sem chave de API, sem dependências."
+cardSummary:
+  en: "Terminal-style GitHub profile cards as static SVGs."
+  pt: "Cards de perfil do GitHub em estilo terminal, como SVGs estáticos."
+periodStart: "11.2026"
+status: "public"
+stack: ["TypeScript", "Node.js", "SVG", "GitHub Actions"]
+repo: "https://github.com/KaduKessler/ProfileTTY"
+cover: "/images/projects/profiletty-cover.webp"
+coverAlt:
+  en: "Example ProfileTTY card: an ASCII mark next to role, stack and tools"
+  pt: "Card de exemplo do ProfileTTY: uma marca em ASCII ao lado de função, stack e ferramentas"
+draft: false
+contentEn: |
+  ## Context
+
+  Most profile card generators run as a hosted service: someone else's server renders your card and sees every request. I wanted the opposite, a card that lives in my own repository as a plain file, in the look of a terminal.
+
+  ## What I built
+
+  - Static SVG output: nothing to host, no API key and no analytics, and the card lives in the repository
+  - One card per color mode, light and dark, picked automatically by GitHub
+  - 20 built-in color themes, such as Dracula, Nord, Tokyo Night and Catppuccin, plus custom color overrides
+  - Any text file as ASCII art, with spaces preserved
+  - Strict config validation with clear limits for headings, groups and fields
+  - Values escaped for XML, long text wrapped, and a title and description on each SVG for accessibility
+  - Zero dependencies: native TypeScript on Node.js, with a subset of the Fira Code font embedded in every SVG
+  - README in English, Portuguese and Spanish, and CI on GitHub Actions
+
+  ## Focus
+
+  A small tool that does one thing and stays safe: your data never leaves your machine, the output cannot break out of its markup and there is nothing to install.
+
+  ## Note
+
+  Open source under the MIT license.
+contentPt: |
+  ## Contexto
+
+  A maioria dos geradores de card de perfil roda como serviço hospedado: o servidor de outra pessoa desenha seu card e vê cada requisição. Quis o contrário, um card que vive no meu próprio repositório como um arquivo simples, com a aparência de um terminal.
+
+  ## O que construí
+
+  - Saída em SVG estático: nada para hospedar, sem chave de API e sem analytics, e o card fica no repositório
+  - Um card por modo de cor, claro e escuro, escolhido automaticamente pelo GitHub
+  - 20 temas de cor prontos, como Dracula, Nord, Tokyo Night e Catppuccin, além de sobrescrita de cores
+  - Qualquer arquivo de texto como arte ASCII, preservando os espaços
+  - Validação rigorosa da configuração, com limites claros para título, grupos e campos
+  - Valores escapados para XML, texto longo quebrado em linhas, e título e descrição em cada SVG para acessibilidade
+  - Zero dependências: TypeScript nativo no Node.js, com um subconjunto da fonte Fira Code embutido em cada SVG
+  - README em inglês, português e espanhol, e CI no GitHub Actions
+
+  ## Foco
+
+  Uma ferramenta pequena que faz uma coisa e se mantém segura: seus dados nunca saem da sua máquina, a saída não escapa do próprio markup e não há nada para instalar.
+
+  ## Nota
+
+  Open source sob a licença MIT.
+---

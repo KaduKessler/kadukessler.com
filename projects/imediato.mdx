@@ -1,0 +1,75 @@
+---
+title:
+  en: "imediato"
+  pt: "imediato"
+type:
+  en: "Personal project"
+  pt: "Projeto pessoal"
+summary:
+  en: "Read-only web console to keep an eye on a server from a phone: containers, memory, disk, backups, logs and uptime in one dark, minimal interface."
+  pt: "Console web somente leitura para acompanhar um servidor pelo celular: contêineres, memória, disco, backups, logs e disponibilidade numa interface escura e minimalista."
+cardSummary:
+  en: "Read-only server console: containers, memory, logs and uptime."
+  pt: "Console somente leitura do servidor: contêineres, memória, logs e disponibilidade."
+periodStart: "12.2026"
+status: "private"
+stack: ["Go", "React", "TypeScript", "Vite", "Docker", "Tailscale"]
+cover: "/images/projects/imediato-cover.webp"
+coverAlt:
+  en: "imediato charts screen with memory, CPU and availability graphs, using sample data"
+  pt: "Tela de gráficos do imediato com memória, CPU e disponibilidade, com dados de exemplo"
+logo: "/images/projects/imediato-logo.webp"
+logoAlt:
+  en: "imediato logo, a ship captain cat"
+  pt: "Logo do imediato, um gato capitão de navio"
+inProduction: true
+draft: false
+contentEn: |
+  ## Context
+
+  After a server ran out of memory with no warning, I wanted one place to see, at a glance and from a phone, what the machine is doing, without exposing the Docker socket and without installing a dashboard that is also able to delete things.
+
+  ## What I built
+
+  - Overview that answers "is everything fine?" in seconds: six indicators and a list of what needs attention, computed on the spot
+  - Memory per container over 24 hours, with a warning when something grows like a leak, plus charts for memory, CPU and 30-day availability
+  - Container, service, network, security, storage, backup and site screens, and one page per project
+  - Logs with structured fields, a filter for server errors and a detail view that keeps the original level
+  - Disk map as a treemap with a hint of what each folder is and what could be freed
+  - Truly read-only: the collector talks to a socket proxy that only allows GET, and the API answers 405 to any other method
+  - Secrets masked on the server before anything leaves it: passwords, tokens, JWTs, public IPs and emails
+  - Reachable only through a private network, with login on top
+  - Installable as a PWA, mobile-first, and checked against extreme data so nothing scrolls sideways
+
+  ## Focus
+
+  Safe by construction: it can only read, hides what it should not show and stays small enough to run beside the services it watches.
+
+  ## Note
+
+  Screens use sample data, not the real infrastructure. Repository is private.
+contentPt: |
+  ## Contexto
+
+  Depois de um servidor ficar sem memória sem aviso, quis um lugar para ver, de relance e pelo celular, o que a máquina está fazendo, sem expor o socket do Docker e sem instalar um painel que também sabe apagar coisas.
+
+  ## O que construí
+
+  - Visão geral que responde "está tudo bem?" em segundos: seis indicadores e uma lista do que precisa de atenção, calculada na hora
+  - Memória por contêiner em 24 horas, com alerta quando algo cresce como vazamento, além de gráficos de memória, CPU e disponibilidade de 30 dias
+  - Telas de contêineres, serviços, rede, segurança, armazenamento, backups e sites, e uma página para cada projeto
+  - Logs com campos estruturados, filtro de erros do servidor e detalhe que preserva o nível original
+  - Mapa do disco em treemap, com uma dica do que é cada pasta e do que dá para liberar
+  - Somente leitura de verdade: o coletor fala com um proxy de socket que só libera GET, e a API responde 405 a qualquer outro método
+  - Segredos mascarados no servidor antes de qualquer saída: senhas, tokens, JWT, IPs públicos e e-mails
+  - Acessível só por uma rede privada, com login por cima
+  - Instalável como PWA, mobile first, e testado com dados extremos para nada rolar na horizontal
+
+  ## Foco
+
+  Seguro por construção: só lê, esconde o que não deve mostrar e é pequeno o bastante para rodar ao lado dos serviços que observa.
+
+  ## Nota
+
+  As telas usam dados de exemplo, não a infraestrutura real. Repositório é privado.
+---

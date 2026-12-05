@@ -35,17 +35,17 @@ const staticExperienceData: Record<
 	"Self-employed": {
 		url: "https://kadukessler.com",
 		typeKey: "experience.types.freelance",
-		techs: ["WordPress", "Astro", "Vue", "Supabase", "SEO"],
+		techs: ["Vue", "Supabase", "NFC-e", "Astro", "WordPress"],
 	},
 	"Eloo Perícias": {
 		url: "https://eloopericias.com.br",
-		typeKey: "experience.types.contract",
-		techs: ["Python", "Django", "Automation", "VBA", "Web Scraping"],
+		typeKey: "experience.types.freelance",
+		techs: ["Python", "Django", "Rust", "VBA", "Automation"],
 	},
 	Autônomo: {
 		url: "https://kadukessler.com",
 		typeKey: "experience.types.freelance",
-		techs: ["WordPress", "Astro", "Vue", "Supabase", "SEO"],
+		techs: ["Vue", "Supabase", "NFC-e", "Astro", "WordPress"],
 	},
 };
 

@@ -1,0 +1,71 @@
+---
+title:
+  en: "Case File Extractor"
+  pt: "Extrator de Autos"
+type:
+  en: "Tool"
+  pt: "Ferramenta"
+summary:
+  en: "Windows app that downloads complete case files from a court's online system in batches, one PDF per case, with a persistent queue, history and reports."
+  pt: "Aplicativo Windows que baixa autos completos de um sistema judicial online em lote, um PDF por processo, com fila persistente, histórico e relatórios."
+cardSummary:
+  en: "Downloads complete case files in batches, one PDF per case."
+  pt: "Baixa autos completos em lote, um PDF por processo."
+periodStart: "09.2026"
+status: "private"
+stack: ["Python", "JavaScript", "OCR", "Windows installer"]
+cover: "/images/projects/extrator-autos-cover.webp"
+coverAlt:
+  en: "Case File Extractor icon on a dark blue background"
+  pt: "Ícone do Extrator de Autos sobre fundo azul escuro"
+logo: "/images/projects/extrator-autos-logo.webp"
+logoAlt:
+  en: "Case File Extractor icon"
+  pt: "Ícone do Extrator de Autos"
+inProduction: true
+draft: false
+contentEn: |
+  ## Context
+
+  Forensic analysis starts from the full case file, and downloading dozens of them by hand from a court's online system is slow and easy to get wrong. I built a desktop app that takes a list of case numbers and delivers each file as a PDF, HTML or both, while the person keeps working.
+
+  ## What I built
+
+  - Batch download from a pasted list, a typed number or a CSV import, in PDF, HTML or both
+  - Persistent queue that survives closing the app, with per-case progress and a "download what is missing" action that resumes only the pending format
+  - History of everything downloaded, with filters by period and origin and export to PDF or CSV with the columns the user picks
+  - OCR that produces a searchable copy of scanned PDFs and keeps the original untouched
+  - A companion browser extension that handles the connection with the system
+  - Windows installer with an updater that prompts on the queue screen when a new version is ready
+  - Diagnostics export for support: one ZIP, shared only with the authorized person
+
+  ## Focus
+
+  Reliability on long batches: a failed or partial case must be visible, retryable and never block the rest, and the result has to be organized enough that nobody opens the downloads folder to find things.
+
+  ## Note
+
+  Independent tool, with all data kept on the user's own computer. Details about the source system are kept private. Repository is private.
+contentPt: |
+  ## Contexto
+
+  A análise pericial parte dos autos completos, e baixar dezenas deles à mão num sistema judicial online é lento e sujeito a erro. Construí um app desktop que recebe uma lista de números de processo e entrega cada um em PDF, HTML ou ambos, enquanto a pessoa continua trabalhando.
+
+  ## O que construí
+
+  - Download em lote a partir de uma lista colada, de um número digitado ou de um CSV, em PDF, HTML ou ambos
+  - Fila persistente que sobrevive ao fechar o app, com progresso por processo e uma ação "baixar o que falta" que retoma só o formato pendente
+  - Histórico de tudo o que foi baixado, com filtros por período e origem e exportação em PDF ou CSV com as colunas que o usuário escolhe
+  - OCR que gera uma cópia pesquisável dos PDFs digitalizados e preserva o original intacto
+  - Uma extensão de navegador acompanhante que cuida da conexão com o sistema
+  - Instalador para Windows com atualizador que avisa na tela da fila quando há versão nova
+  - Exportação de diagnóstico para suporte: um ZIP, compartilhado só com a pessoa autorizada
+
+  ## Foco
+
+  Confiabilidade em lotes longos: um processo que falha ou chega parcial precisa ficar visível, poder ser refeito e nunca travar o resto, e o resultado precisa vir organizado o bastante para ninguém abrir a pasta de downloads para procurar coisas.
+
+  ## Nota
+
+  Ferramenta independente, com todos os dados mantidos no computador do próprio usuário. Detalhes sobre o sistema de origem ficam fora dessa página de propósito. Repositório é privado.
+---

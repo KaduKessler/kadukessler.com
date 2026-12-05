@@ -66,21 +66,43 @@ export function ProjectDetail() {
 	const { slug } = useParams();
 	const navigate = useNavigate();
 	const lang = i18n.language.startsWith("pt") ? "pt" : "en";
-	const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(
-		null,
-	);
+	const [lightbox, setLightbox] = useState<{
+		images: LightboxImage[];
+		index: number;
+	} | null>(null);
 
 	const [lightboxRequested, setLightboxRequested] = useState(false);
 
-	const openLightbox = useCallback((image: LightboxImage) => {
+	const openLightbox = useCallback((images: LightboxImage[], index = 0) => {
 		setLightboxRequested(true);
-		setLightboxImage(image);
+		setLightbox({ images, index });
 	}, []);
 
 	const project = useMemo(
 		() => (slug ? getProjectBySlug(slug, lang) : null),
 		[slug, lang],
 	);
+
+	// Cover plus every image in the case, so the viewer can page through them.
+	const gallery = useMemo<LightboxImage[]>(() => {
+		if (!project) return [];
+		const images: LightboxImage[] = [];
+		if (project.cover && !project.coverCardOnly) {
+			images.push({ src: project.cover, alt: project.coverAlt });
+		}
+		// `content` is compiled MDX, where each image is `i.img,{src:"…",alt:"…"}`.
+		for (const match of project.content.matchAll(/\.img,\{([^}]*)\}/g)) {
+			const src = /src:("(?:[^"\\]|\\.)*")/.exec(match[1])?.[1];
+			const alt = /alt:("(?:[^"\\]|\\.)*")/.exec(match[1])?.[1];
+			if (src) {
+				images.push({
+					src: JSON.parse(src),
+					alt: alt ? JSON.parse(alt) : undefined,
+				});
+			}
+		}
+		return images;
+	}, [project]);
 
 	const mdxComponents = useMemo(
 		() => ({
@@ -113,11 +135,16 @@ export function ProjectDetail() {
 			}: React.ImgHTMLAttributes<HTMLImageElement> & { grid?: boolean }) => {
 				if (!src || typeof src !== "string") return null;
 				const isExternal = /^https?:\/\//.test(src);
-				return (
+				const framed = project?.screenFrame === true;
+				const shot = (
 					<button
 						type="button"
-						onClick={() => openLightbox({ src, alt })}
-						className={`group relative block w-full appearance-none cursor-zoom-in overflow-hidden rounded-xl border border-border ${grid ? "" : project?.wideMedia ? "max-w-2xl" : "max-w-md"}`}
+						onClick={() => {
+							const at = gallery.findIndex((image) => image.src === src);
+							if (at >= 0) openLightbox(gallery, at);
+							else openLightbox([{ src, alt }]);
+						}}
+						className={`group relative block w-full appearance-none cursor-zoom-in overflow-hidden rounded-xl border border-border ${framed || grid ? "" : project?.wideMedia ? "max-w-2xl" : "max-w-md"}`}
 					>
 						<FadeInImage
 							src={src}
@@ -131,6 +158,19 @@ export function ProjectDetail() {
 						/>
 						<ZoomHint label={t("common.zoomImage")} />
 					</button>
+				);
+				if (!framed) return shot;
+				return (
+					<figure
+						className={`m-0! flex w-full flex-col gap-1.5 ${grid ? "" : project?.wideMedia ? "max-w-2xl" : "max-w-md"}`}
+					>
+						{shot}
+						{alt && (
+							<figcaption className="text-xs text-muted-foreground">
+								{alt}
+							</figcaption>
+						)}
+					</figure>
 				);
 			},
 			p: ({ children }: { children?: React.ReactNode }) => {
@@ -169,7 +209,7 @@ export function ProjectDetail() {
 				return <p>{children}</p>;
 			},
 		}),
-		[openLightbox, project?.wideMedia, t],
+		[openLightbox, gallery, project?.wideMedia, project?.screenFrame, t],
 	);
 
 	const allProjects = useMemo(() => getAllProjects(lang), [lang]);
@@ -198,29 +238,27 @@ export function ProjectDetail() {
 
 	// The cover shows before the facts sidebar on small screens and inside the
 	// main column on large ones, so it is built once and rendered twice.
-	const coverButton = project.cover ? (
-		<button
-			type="button"
-			onClick={() =>
-				project.cover &&
-				openLightbox({ src: project.cover, alt: project.coverAlt })
-			}
-			className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border shadow-sm ${project.wideMedia ? "max-w-2xl" : "max-w-sm"}`}
-		>
-			<FadeInImage
-				src={project.cover}
-				priority
-				alt={project.coverAlt ?? project.title}
-				containerClassName={project.wideMedia ? "" : "aspect-video"}
-				imgClassName={
-					project.wideMedia
-						? "w-full h-auto"
-						: "h-full w-full object-cover object-top"
-				}
-			/>
-			<ZoomHint label={t("common.zoomImage")} />
-		</button>
-	) : null;
+	const coverButton =
+		project.cover && !project.coverCardOnly ? (
+			<button
+				type="button"
+				onClick={() => openLightbox(gallery, 0)}
+				className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border shadow-sm ${project.wideMedia ? "max-w-2xl" : "max-w-sm"}`}
+			>
+				<FadeInImage
+					src={project.cover}
+					priority
+					alt={project.coverAlt ?? project.title}
+					containerClassName={project.wideMedia ? "" : "aspect-video"}
+					imgClassName={
+						project.wideMedia
+							? "w-full h-auto"
+							: "h-full w-full object-cover object-top"
+					}
+				/>
+				<ZoomHint label={t("common.zoomImage")} />
+			</button>
+		) : null;
 
 	const periodLabel = `${project.periodStart} — ${project.periodEnd ?? t("projects.present")}`;
 	const showNoLinkNote =
@@ -265,8 +303,14 @@ export function ProjectDetail() {
 			{lightboxRequested && (
 				<Suspense fallback={null}>
 					<ProjectLightbox
-						image={lightboxImage}
-						onClose={() => setLightboxImage(null)}
+						images={lightbox?.images ?? null}
+						index={lightbox?.index ?? 0}
+						onIndexChange={(index) =>
+							setLightbox((current) =>
+								current ? { ...current, index } : current,
+							)
+						}
+						onClose={() => setLightbox(null)}
 					/>
 				</Suspense>
 			)}
@@ -308,11 +352,9 @@ export function ProjectDetail() {
 											document.documentElement.classList.contains("dark");
 										const src = (isDark && project.logoDark) || project.logo;
 										if (src) {
-											openLightbox({
-												src,
-												alt: project.logoAlt,
-												variant: "logo",
-											});
+											openLightbox([
+												{ src, alt: project.logoAlt, variant: "logo" },
+											]);
 										}
 									}}
 									className="flex h-6 shrink-0 cursor-zoom-in items-center opacity-80 transition-opacity hover:opacity-100"

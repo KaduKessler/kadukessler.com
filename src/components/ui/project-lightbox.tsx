@@ -1,6 +1,6 @@
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { type ComponentProps, useEffect, useRef } from "react";
+import { type ComponentProps, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
@@ -11,14 +11,29 @@ export type LightboxImage = {
 };
 
 function Lightbox({
-	image,
+	images,
+	index,
+	onIndexChange,
 	onClose,
 }: {
-	image: LightboxImage;
+	images: LightboxImage[];
+	index: number;
+	onIndexChange: (index: number) => void;
 	onClose: () => void;
 }) {
 	const { t } = useTranslation();
 	const closeRef = useRef<HTMLButtonElement>(null);
+	const touchStartX = useRef<number | null>(null);
+	const image = images[index];
+	const total = images.length;
+	const hasMany = total > 1;
+
+	const step = useCallback(
+		(direction: 1 | -1) => {
+			if (total > 1) onIndexChange((index + direction + total) % total);
+		},
+		[index, total, onIndexChange],
+	);
 
 	// Move focus into the dialog and give it back to the trigger on close.
 	useEffect(() => {
@@ -30,7 +45,9 @@ function Lightbox({
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "Escape") onClose();
-			// The close button is the only control: keep focus inside the dialog.
+			if (e.key === "ArrowRight") step(1);
+			if (e.key === "ArrowLeft") step(-1);
+			// Keep focus inside the dialog: the close button stays the focus target.
 			if (e.key === "Tab") {
 				e.preventDefault();
 				closeRef.current?.focus();
@@ -38,7 +55,7 @@ function Lightbox({
 		};
 		window.addEventListener("keydown", handleKeyDown);
 		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [onClose]);
+	}, [onClose, step]);
 
 	return (
 		<motion.div
@@ -49,6 +66,17 @@ function Lightbox({
 			animate={{ opacity: 1 }}
 			exit={{ opacity: 0 }}
 			onClick={onClose}
+			onTouchStart={(e) => {
+				touchStartX.current = e.touches[0]?.clientX ?? null;
+			}}
+			onTouchEnd={(e) => {
+				const start = touchStartX.current;
+				touchStartX.current = null;
+				const end = e.changedTouches[0]?.clientX;
+				if (start === null || end === undefined) return;
+				const delta = end - start;
+				if (Math.abs(delta) > 50) step(delta < 0 ? 1 : -1);
+			}}
 			className="fixed inset-0 z-100 flex cursor-zoom-out items-center justify-center bg-background/95 p-4 backdrop-blur-sm sm:p-10"
 		>
 			<button
@@ -60,7 +88,40 @@ function Lightbox({
 			>
 				<X className="size-5" />
 			</button>
+			{hasMany && (
+				<>
+					<button
+						type="button"
+						onClick={(e) => {
+							e.stopPropagation();
+							step(-1);
+						}}
+						className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full border border-border bg-card p-2.5 text-muted-foreground transition-colors hover:text-foreground sm:left-6"
+						aria-label={t("common.previousImage")}
+					>
+						<ChevronLeft className="size-5" />
+					</button>
+					<button
+						type="button"
+						onClick={(e) => {
+							e.stopPropagation();
+							step(1);
+						}}
+						className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full border border-border bg-card p-2.5 text-muted-foreground transition-colors hover:text-foreground sm:right-6"
+						aria-label={t("common.nextImage")}
+					>
+						<ChevronRight className="size-5" />
+					</button>
+					<span
+						aria-live="polite"
+						className="absolute top-7 left-1/2 -translate-x-1/2 rounded-full border border-border bg-card/90 px-3 py-1 font-mono text-xs text-muted-foreground backdrop-blur-md"
+					>
+						{index + 1} / {total}
+					</span>
+				</>
+			)}
 			<motion.img
+				key={image.src}
 				initial={{ scale: 0.97, opacity: 0 }}
 				animate={{ scale: 1, opacity: 1 }}
 				exit={{ scale: 0.97, opacity: 0 }}
@@ -71,7 +132,9 @@ function Lightbox({
 					"cursor-default rounded-lg object-contain shadow-2xl",
 					image.variant === "logo"
 						? "max-h-40 max-w-64 sm:max-h-48 sm:max-w-80"
-						: "max-h-full max-w-full",
+						: hasMany
+							? "max-h-[80vh] max-w-[calc(100%-5rem)] sm:max-w-[calc(100%-9rem)]"
+							: "max-h-full max-w-full",
 				)}
 				onClick={(e) => e.stopPropagation()}
 			/>
@@ -90,15 +153,26 @@ function Lightbox({
 }
 
 function ProjectLightboxInner({
-	image,
+	images,
+	index,
+	onIndexChange,
 	onClose,
 }: {
-	image: LightboxImage | null;
+	images: LightboxImage[] | null;
+	index: number;
+	onIndexChange: (index: number) => void;
 	onClose: () => void;
 }) {
 	return (
 		<AnimatePresence>
-			{image && <Lightbox image={image} onClose={onClose} />}
+			{images?.[index] && (
+				<Lightbox
+					images={images}
+					index={index}
+					onIndexChange={onIndexChange}
+					onClose={onClose}
+				/>
+			)}
 		</AnimatePresence>
 	);
 }

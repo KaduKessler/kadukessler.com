@@ -42,6 +42,11 @@ contentEn: |
   - Planning view for category limits, financial goals, and upcoming recurring commitments, kept separate from day-to-day tracking
   - Same business logic shared between the Telegram bot and the web dashboard
   - Responsive web dashboard with its own mobile layout (bottom nav, stacked cards), not just a scaled-down desktop view
+  - Bank statement import: the Nubank CSV (account and card) is recognized by its header, a compact review screen works on phones, and an import history lets a whole batch be undone. A Pix to your own confirmed account is suggested as a transfer, and investment applications and redemptions are treated as transfers too
+  - Chat answers as structured cards (financial analysis, debtor lists, balances, limits and goals) instead of plain text
+  - Admin area with an audit log, user deletion, activity, search with pagination, forced password change and ending sessions
+  - Per-user limit and a daily cap on AI calls, with the exact token usage of each call and a summary in the admin
+  - Security hardening: HSTS and CSP on the frontend server, API docs turned off in production and updated dependencies
 
   ![Bill-splitting screen: participants, items assigned per person, and Pix charges](/images/projects/saldin-split.webp)
   ![Chat logging a real expense through natural conversation, with an undo option](/images/projects/saldin-chat.webp)
@@ -71,6 +76,11 @@ contentPt: |
   - Tela de planejamento pra limite por categoria, metas financeiras e próximos compromissos recorrentes, separada do uso do dia a dia
   - Mesma lógica de negócio compartilhada entre o bot do Telegram e o painel web
   - Painel web responsivo com layout mobile próprio (navegação inferior, cards empilhados), não só uma versão desktop redimensionada
+  - Importação de extratos: o CSV do Nubank (conta e cartão) é reconhecido pelo cabeçalho, uma tela de revisão compacta funciona no celular e um histórico de importações permite desfazer um lote inteiro. Um Pix para a própria conta já confirmada vem sugerido como transferência, e aplicação e resgate de investimento também viram transferência
+  - Respostas do chat em cartões estruturados (análise financeira, listas de devedores, saldos, limites e metas) em vez de texto corrido
+  - Área de administração com auditoria, exclusão de usuário, atividade, busca com paginação, troca obrigatória de senha e encerramento de sessões
+  - Limite por usuário e teto diário de chamadas de IA, com o consumo exato de tokens de cada chamada e um resumo no admin
+  - Reforço de segurança: HSTS e CSP no servidor do frontend, documentação da API desligada em produção e dependências atualizadas
 
   ![Tela de divisão de conta: participantes, itens atribuídos por pessoa e cobranças via Pix](/images/projects/saldin-split.webp)
   ![Chat registrando um gasto real numa conversa natural, com opção de desfazer](/images/projects/saldin-chat.webp)

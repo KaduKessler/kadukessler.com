@@ -1,0 +1,85 @@
+---
+title:
+  en: "Eloo Offices Agenda"
+  pt: "Eloo Offices Agenda"
+type:
+  en: "Client project"
+  pt: "Projeto para cliente"
+summary:
+  en: "Web app that runs a coworking's day to day: bookings, clients, spaces and payments in one place, with conflict detection and recurring reservations."
+  pt: "Aplicação web que cuida da rotina de um coworking: reservas, clientes, espaços e pagamentos num lugar só, com detecção de conflito e reservas recorrentes."
+cardSummary:
+  en: "Coworking management: bookings, clients, spaces and payments."
+  pt: "Gestão de coworking: reservas, clientes, espaços e pagamentos."
+periodStart: "05.2026"
+status: "private"
+stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "NextAuth.js", "Vitest"]
+cover: "/images/projects/eloo-offices-agenda-cover.webp"
+coverAlt:
+  en: "Eloo Offices logo on a dark background"
+  pt: "Logo da Eloo Offices sobre fundo escuro"
+logo: "/images/projects/eloo-offices-agenda-icon.webp"
+logoDark: "/images/projects/eloo-offices-agenda-icon-white.webp"
+logoAlt:
+  en: "Eloo Offices logo"
+  pt: "Logo da Eloo Offices"
+coverCardOnly: true
+screenFrame: true
+draft: false
+contentEn: |
+  ## Context
+
+  Eloo Offices, a coworking space in Santa Maria, needed one place to manage its day to day. I built the management app the team uses to see occupancy, book spaces and track who has paid, in one responsive web app.
+
+  ## What I built
+
+  - Dashboard with the day's schedule, metrics and space occupancy
+  - Monthly and weekly calendar, with bookings created by click or drag
+  - Single and recurring bookings (RRULE), with editing or cancelling one occurrence, the following ones or the whole series
+  - Transactional detection of time conflicts, so two bookings cannot take the same space at the same time
+  - Clients, spaces, users and permissions, with `ADMIN` and `COWORKER` roles that restrict data and actions
+  - Payment control and a financial view per client
+  - Reports with filters and CSV and PDF export, plus search by client, company or space
+  - Automated tests for the booking rules, including editing an occurrence, payment, status and conflicts
+
+  ![Weekly calendar: confirmed and pending bookings and a recurring reservation](/images/projects/eloo-offices-agenda-calendario.webp)
+  ![Day panel: booking in progress, today's schedule and space occupancy](/images/projects/eloo-offices-agenda-painel.webp)
+  ![Booking list by day, with status and payment (values hidden)](/images/projects/eloo-offices-agenda-agendamentos.webp)
+  ![Monthly plans, with each client's payment status (values hidden)](/images/projects/eloo-offices-agenda-mensalidades.webp)
+
+  ## Focus
+
+  Getting the scheduling rules right: recurrence, partial edits and conflicts are where bookings tend to go wrong, so they are the most tested part.
+
+  ## Note
+
+  Internal tool for the coworking's team. Screens use sample data, not real clients. Repository is private.
+contentPt: |
+  ## Contexto
+
+  A Eloo Offices, coworking em Santa Maria, precisava de um lugar só para cuidar da rotina. Construí o app de gestão que a equipe usa para ver a ocupação, reservar espaços e acompanhar quem já pagou, numa aplicação web responsiva.
+
+  ## O que construí
+
+  - Painel com a agenda do dia, métricas e ocupação dos espaços
+  - Calendário mensal e semanal, com reservas criadas por clique ou arraste
+  - Reservas avulsas e recorrentes (RRULE), com edição ou cancelamento de uma ocorrência, das próximas ou da série completa
+  - Detecção transacional de conflito de horário, para duas reservas não ocuparem o mesmo espaço ao mesmo tempo
+  - Clientes, espaços, usuários e permissões, com perfis `ADMIN` e `COWORKER` que restringem dados e ações
+  - Controle de pagamento e visão financeira por cliente
+  - Relatórios com filtros e exportação em CSV e PDF, além de busca por cliente, empresa ou espaço
+  - Testes automatizados das regras de reserva, incluindo edição de ocorrência, pagamento, status e conflito
+
+  ![Calendário semanal: reservas confirmadas, pendentes e uma reserva recorrente](/images/projects/eloo-offices-agenda-calendario.webp)
+  ![Painel do dia: reserva em andamento, agenda de hoje e ocupação dos espaços](/images/projects/eloo-offices-agenda-painel.webp)
+  ![Lista de agendamentos por dia, com status e pagamento (valores ocultos)](/images/projects/eloo-offices-agenda-agendamentos.webp)
+  ![Planos mensais, com a situação de pagamento de cada cliente (valores ocultos)](/images/projects/eloo-offices-agenda-mensalidades.webp)
+
+  ## Foco
+
+  Acertar as regras de agendamento: recorrência, edição parcial e conflito são onde reservas costumam dar errado, então são a parte mais testada.
+
+  ## Nota
+
+  Ferramenta interna da equipe do coworking. As telas usam dados de exemplo, não clientes reais. Repositório é privado.
+---

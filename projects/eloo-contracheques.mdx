@@ -1,0 +1,73 @@
+---
+title:
+  en: "Eloo Contracheques"
+  pt: "Eloo Contracheques"
+type:
+  en: "Tool"
+  pt: "Ferramenta"
+summary:
+  en: "Windows app that downloads, organizes and checks payslips from several public-sector HR portals, with its own updater. It replaced my earlier Python extractor."
+  pt: "Aplicativo Windows que baixa, organiza e confere contracheques de vários portais de RH do serviço público, com atualizador próprio. Substituiu meu extrator anterior em Python."
+cardSummary:
+  en: "Windows app that downloads and organizes payslips from several HR portals."
+  pt: "Aplicativo Windows que baixa e organiza contracheques de vários portais de RH."
+periodStart: "11.2026"
+status: "private"
+stack: ["Rust", "Tauri", "TypeScript", "Svelte", "WebView2"]
+cover: "/images/projects/eloo-contracheques-cover.webp"
+coverAlt:
+  en: "Eloo Contracheques icon on a dark blue background"
+  pt: "Ícone do Eloo Contracheques sobre fundo azul escuro"
+logo: "/images/projects/eloo-contracheques-logo.webp"
+logoAlt:
+  en: "Eloo Contracheques icon"
+  pt: "Ícone do Eloo Contracheques"
+inProduction: true
+draft: false
+contentEn: |
+  ## Context
+
+  Collecting payslips one by one from HR portals is slow, and the same person often has records in more than one portal. My first version was a Python desktop tool that served one portal. I rebuilt it from scratch as a Rust app that covers several portals and keeps each person's files organized in standard folders.
+
+  ## What I built
+
+  - Windows desktop app in Rust, using the system WebView2, installed per user
+  - Several portals behind one interface, with interactive login where the portal requires it and a spreadsheet import for batch downloads
+  - People registry with several sources per person, archive and remove actions that never delete downloaded files
+  - Filters by period, payment type and bond, and downloads of everything, of the filtered list or of the marked rows
+  - Folder check that compares what is on disk with what the portal lists and points out the differences
+  - Passwords kept in memory during a session and stored only when the user chooses to, in the Windows credential vault
+  - Built-in updater that checks on startup, validates the package signature, installs and restarts, and shows the release notes once after updating
+  - Local diagnostics for support, with usage and error logs kept on the machine
+
+  ## Focus
+
+  A tool a non-technical person can trust with sensitive documents: nothing leaves the computer except the requests to the portals and the update checks, credentials are handled with care, and updates reach every user without a manual reinstall.
+
+  ## Note
+
+  Internal tool, used with the account holder's authorization. Details about the source systems are kept private. Repository is private.
+contentPt: |
+  ## Contexto
+
+  Coletar contracheques um por um em portais de RH é lento, e a mesma pessoa costuma ter registros em mais de um portal. Minha primeira versão era uma ferramenta desktop em Python que atendia um portal. Refiz do zero como um app em Rust que cobre vários portais e mantém os arquivos de cada pessoa organizados em pastas padronizadas.
+
+  ## O que construí
+
+  - App desktop para Windows em Rust, usando o WebView2 do sistema, instalado por usuário
+  - Vários portais atrás de uma interface só, com login interativo onde o portal exige e importação por planilha para downloads em lote
+  - Cadastro de pessoas com várias fontes por pessoa, e ações de arquivar e remover que nunca apagam os arquivos baixados
+  - Filtros por período, tipo de pagamento e vínculo, com download de tudo, da lista filtrada ou só das linhas marcadas
+  - Conferência de pasta que compara o que está no disco com o que o portal lista e aponta as diferenças
+  - Senhas mantidas em memória durante a sessão e guardadas só quando o usuário escolhe, no cofre de credenciais do Windows
+  - Atualizador embutido que verifica ao abrir, valida a assinatura do pacote, instala e reinicia, e mostra as notas da versão uma vez após atualizar
+  - Diagnóstico local para suporte, com registros de uso e de erros mantidos na própria máquina
+
+  ## Foco
+
+  Uma ferramenta em que uma pessoa não técnica possa confiar com documentos sensíveis: nada sai do computador além das requisições aos portais e da verificação de atualizações, as credenciais são tratadas com cuidado e as atualizações chegam a todos sem reinstalação manual.
+
+  ## Nota
+
+  Ferramenta interna, usada com autorização do titular do acesso. Detalhes sobre os sistemas de origem ficam fora dessa página de propósito. Repositório é privado.
+---

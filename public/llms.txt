@@ -20,7 +20,11 @@ Builds complete systems end to end: application code, deployment, infrastructure
 - [Eloo Offices](https://kadukessler.com/projects/eloo-offices): marketing site for a coworking space in Santa Maria.
 - [BazarZ](https://kadukessler.com/projects/bazarz): marketplace for DayZ game servers — item catalog, order flow, stock management, Discord login.
 - [AmigoPet](https://kadukessler.com/projects/amigopet): fictional pet shop concept site — products, service booking, pet registration.
-- [Payroll PDF Extractor](https://kadukessler.com/projects/payroll-extractor): parses payroll PDF reports from an HR portal into structured Excel spreadsheets.
+- [Eloo Contracheques](https://kadukessler.com/projects/eloo-contracheques): Windows app in Rust that downloads, organizes and checks payslips from several HR portals, with its own updater.
+- [Eloo Offices Agenda](https://kadukessler.com/projects/eloo-offices-agenda): coworking management app with bookings, recurring reservations, conflict detection, clients and payments.
+- [Case File Extractor](https://kadukessler.com/projects/extrator-autos): Windows app that downloads complete case files from a court online system in batches, with a persistent queue and history.
+- [imediato](https://kadukessler.com/projects/imediato): read-only web console to monitor a server from a phone: containers, memory, logs and uptime.
+- [ProfileTTY](https://kadukessler.com/projects/profiletty): generator of terminal-style GitHub profile cards as static SVGs, open source.
 - [Spotify Widget](https://kadukessler.com/projects/spotify-widget): self-hosted dynamic SVG widget showing a current/pinned Spotify track, for GitHub READMEs or any site.
 
 ## Contact

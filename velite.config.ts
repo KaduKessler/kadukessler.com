@@ -27,6 +27,9 @@ export default defineConfig({
 					logoDark: s.string().optional(),
 					logoAlt: s.object({ en: s.string(), pt: s.string() }).optional(),
 					wideMedia: s.boolean().default(false),
+					// Cover only for the cards and previews, not repeated on the case page.
+					coverCardOnly: s.boolean().default(false),
+					screenFrame: s.boolean().default(false),
 					references: s
 						.array(s.object({ label: s.string(), url: s.string() }))
 						.optional(),

@@ -43,6 +43,10 @@ async function main() {
 			await page.evaluate(() => document.fonts.ready);
 			await page.evaluate((route) => {
 				document.getElementById("root").dataset.prerenderPath = route;
+				// Content that depends on today's date (e.g. durations) is added after
+				// mount; it must not be baked into the HTML or it would be stale and
+				// would not match the first client render.
+				for (const element of document.querySelectorAll("[data-client-only]")) element.remove();
 				if (route !== "/") {
 					for (const link of document.head.querySelectorAll("link[rel='preload'][as='image']")) {
 						if (["/images/kadu_logo.svg", "/images/kadu_logo_white.svg"].includes(link.getAttribute("href"))) link.remove();

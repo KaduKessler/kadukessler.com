@@ -1,14 +1,12 @@
-import { Briefcase, ChevronDown, Code2, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { ChevronDown, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { IconContainer } from "@/components/ui/icon-container";
 import { LanguageReveal } from "@/components/ui/language-reveal";
 import {
 	SectionReveal,
 	Stagger,
 	StaggerItem,
 } from "@/components/ui/section-reveal";
-import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
 type Role = {
 	title: string;
@@ -57,106 +55,210 @@ function TechPill({ name }: { name: string }) {
 	);
 }
 
-function ExperienceRoleCard({
+type YearMonth = { y: number; m: number };
+
+/** "05.2022 — Present" or "12.2025 — 04.2026" → start and end (null = ongoing). */
+function parsePeriod(period: string) {
+	const match = /^(\d{2})\.(\d{4})\s*—\s*(?:(\d{2})\.(\d{4}))?/.exec(period);
+	if (!match) return null;
+	return {
+		start: { y: Number(match[2]), m: Number(match[1]) } as YearMonth,
+		end: match[3]
+			? ({ y: Number(match[4]), m: Number(match[3]) } as YearMonth)
+			: null,
+	};
+}
+
+const monthIndex = ({ y, m }: YearMonth) => y * 12 + m;
+
+/**
+ * Months covered by the roles of a company, counting both ends (like a CV).
+ * An ongoing role needs "today", which would differ between the prerender
+ * build and a visitor's clock, so it is only known after mount.
+ */
+function spanMonths(roles: Role[], nowIndex: number | null) {
+	const periods = roles
+		.map((role) => parsePeriod(role.period))
+		.filter((p): p is NonNullable<typeof p> => p !== null);
+	if (periods.length === 0) return null;
+	const start = Math.min(...periods.map((p) => monthIndex(p.start)));
+	const ongoing = periods.some((p) => p.end === null);
+	if (ongoing && nowIndex === null) return null;
+	const end = ongoing
+		? (nowIndex as number)
+		: Math.max(...periods.map((p) => monthIndex(p.end as YearMonth)));
+	return Math.max(1, end - start + 1);
+}
+
+function useNowIndex() {
+	const [nowIndex, setNowIndex] = useState<number | null>(null);
+	useEffect(() => {
+		const now = new Date();
+		setNowIndex(now.getFullYear() * 12 + now.getMonth() + 1);
+	}, []);
+	return nowIndex;
+}
+
+function formatDuration(
+	months: number,
+	t: (key: string, options: { count: number }) => string,
+) {
+	const years = Math.floor(months / 12);
+	const rest = months % 12;
+	const parts: string[] = [];
+	if (years > 0) parts.push(t("experience.years", { count: years }));
+	if (rest > 0) parts.push(t("experience.months", { count: rest }));
+	return parts.join(" ");
+}
+
+type ExperienceEntry = {
+	item: ExperienceItemTranslation;
+	itemIdx: number;
+	staticData: { url: string; techs: string[]; typeKey: string };
+	isCurrent: boolean;
+	months: number | null;
+};
+
+function useExperienceEntries(): ExperienceEntry[] {
+	const { t } = useTranslation();
+	const nowIndex = useNowIndex();
+	const items = t("experience.items", {
+		returnObjects: true,
+	}) as ExperienceItemTranslation[];
+
+	return items.map((item, itemIdx) => ({
+		item,
+		itemIdx,
+		staticData: staticExperienceData[
+			item.company as keyof typeof staticExperienceData
+		] || { url: "#", techs: [], typeKey: "experience.types.clt" },
+		isCurrent: item.roles.some((role) => role.current),
+		months: spanMonths(item.roles, nowIndex),
+	}));
+}
+
+function CompanyLink({ entry }: { entry: ExperienceEntry }) {
+	return (
+		<a
+			href={entry.staticData.url}
+			target="_blank"
+			rel="noopener noreferrer"
+			className="group inline-flex items-center gap-1 text-base font-semibold leading-6 text-foreground transition-colors hover:text-foreground/80"
+		>
+			{entry.item.company}
+			<ExternalLink className="size-3 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+		</a>
+	);
+}
+
+function TypePill({ entry }: { entry: ExperienceEntry }) {
+	const { t } = useTranslation();
+	return (
+		<span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+			<LanguageReveal inline>{t(entry.staticData.typeKey)}</LanguageReveal>
+		</span>
+	);
+}
+
+function Duration({ entry }: { entry: ExperienceEntry }) {
+	const { t } = useTranslation();
+	if (entry.months === null) return null;
+	return (
+		<span
+			data-client-only
+			className="font-mono text-[11px] text-muted-foreground sm:text-xs"
+		>
+			{formatDuration(entry.months, t)}
+		</span>
+	);
+}
+
+function Techs({ entry }: { entry: ExperienceEntry }) {
+	return (
+		<Stagger className="flex flex-wrap gap-1.5" delay={0.05}>
+			{entry.staticData.techs.map((tech) => (
+				<StaggerItem key={tech}>
+					<TechPill name={tech} />
+				</StaggerItem>
+			))}
+		</Stagger>
+	);
+}
+
+/** A role that folds. The ongoing one starts open, older ones start closed. */
+function FoldRole({
 	role,
-	idx,
-	rolesLength,
 	i18nPath,
+	foldable,
 }: {
 	role: Role;
-	idx: number;
-	rolesLength: number;
 	i18nPath: string;
+	foldable: boolean;
 }) {
 	const { t } = useTranslation();
-	const { triggerTap } = useTouchHaptics();
-	const [isOpen, setIsOpen] = useState(Boolean(role.current));
-	// Derived from i18nPath (deterministic per role) instead of useId():
-	// useId() generates a value tied to React's internal render-pass
-	// bookkeeping, which differs between the prerender build's independent
-	// createRoot pass (scripts/prerender.mjs) and a real visitor's
-	// hydrateRoot pass, even for an identical tree — causing a spurious
-	// hydration mismatch every time. A plain data-derived string is
-	// identical in both.
+	const [open, setOpen] = useState(!foldable || Boolean(role.current));
+	// Data-derived id: useId() differs between the prerender and hydration passes.
 	const panelId = `panel-${i18nPath}`;
 
-	const handleToggle = () => {
-		triggerTap?.();
-		setIsOpen((open) => !open);
-	};
+	const header = (
+		<>
+			<span className="text-left text-sm font-semibold text-foreground">
+				<LanguageReveal inline>{role.title}</LanguageReveal>
+			</span>
+			<span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground sm:ml-auto sm:text-xs">
+				{role.current && (
+					<>
+						<span
+							aria-hidden
+							className="size-1.5 rounded-full bg-emerald-500"
+						/>
+						<span className="sr-only">{`${t("experience.current")}:`}</span>
+					</>
+				)}
+				<LanguageReveal inline>{role.period}</LanguageReveal>
+			</span>
+		</>
+	);
 
 	return (
-		<div
-			className={`relative grid ${rolesLength > 1 ? "grid-cols-[12px_1fr] gap-2 sm:grid-cols-[16px_1fr] sm:gap-3" : "grid-cols-[0px_1fr] gap-0"} ${idx < rolesLength - 1 ? "pb-3" : ""}`}
-		>
-			<div className="flex justify-center">
-				{rolesLength > 1 && idx > 0 && (
-					<div className="absolute left-[5.5px] top-0 h-5 w-px bg-border sm:left-[7.5px]" />
-				)}
-				{rolesLength > 1 && idx < rolesLength - 1 && (
-					<div className="absolute bottom-0 left-[5.5px] top-5 w-px bg-border sm:left-[7.5px]" />
-				)}
-				{rolesLength > 1 && (
-					<div className="relative z-10 mt-5 size-2 rounded-full border border-border bg-muted" />
-				)}
-			</div>
-			<div className="group/role relative rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-muted/50">
+		<div className="flex flex-col">
+			{foldable ? (
 				<button
 					type="button"
-					onClick={handleToggle}
-					aria-expanded={isOpen}
+					onClick={() => setOpen((o) => !o)}
+					aria-expanded={open}
 					aria-controls={panelId}
-					className="absolute inset-0 z-0 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+					className="-mx-2 flex items-start gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 				>
-					<span className="sr-only">
-						{t("experience.toggleDetails", { role: role.title })}
+					<span className="flex flex-1 flex-wrap items-center gap-x-2.5 gap-y-1">
+						{header}
 					</span>
+					<ChevronDown
+						aria-hidden
+						className={`mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+					/>
 				</button>
-
-				<div className="relative z-10 pointer-events-none flex min-h-8 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
-					<div className="min-w-0 flex-1">
-						<div className="flex items-center gap-1.5">
-							<Code2 className="size-3.5 shrink-0 text-muted-foreground/80" />
-							<p className="text-left text-sm font-semibold text-foreground">
-								<LanguageReveal inline>{role.title}</LanguageReveal>
-							</p>
-						</div>
-					</div>
-					<div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:shrink-0 sm:gap-2 sm:pl-2">
-						{role.current && (
-							<span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-400 before:size-1.5 before:rounded-full before:bg-emerald-500 before:content-['']">
-								<LanguageReveal inline>
-									{t("experience.current")}
-								</LanguageReveal>
-							</span>
-						)}
-						<span className="whitespace-nowrap rounded-md border border-border/70 bg-background/70 px-2 py-1 font-mono text-[11px] text-muted-foreground/80 sm:text-xs">
-							<LanguageReveal inline>{role.period}</LanguageReveal>
-						</span>
-						<span className="inline-flex items-center text-muted-foreground transition-colors group-hover/role:text-foreground">
-							<ChevronDown
-								aria-hidden="true"
-								className={`size-4 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : "rotate-0"}`}
-							/>
-						</span>
-					</div>
+			) : (
+				<div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 py-1.5">
+					{header}
 				</div>
-				<div
-					id={panelId}
-					className="relative z-10 grid transition-[grid-template-rows] duration-[280ms] ease-out"
-					style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
-				>
-					<div className="overflow-hidden">
-						<div
-							style={{ opacity: isOpen ? 1 : 0 }}
-							className="pointer-events-auto mt-2 text-sm leading-relaxed text-foreground/80 transition-opacity duration-[280ms] ease-out"
-						>
-							<LanguageReveal>
-								<Trans i18nKey={`${i18nPath}.description`}>
-									{role.description}
-								</Trans>
-							</LanguageReveal>
-						</div>
+			)}
+			<div
+				id={panelId}
+				inert={!open}
+				className="grid transition-[grid-template-rows] duration-[280ms] ease-out"
+				style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
+			>
+				<div className="overflow-hidden">
+					<div
+						style={{ opacity: open ? 1 : 0 }}
+						className="pt-1 text-sm leading-relaxed text-foreground/80 transition-opacity duration-[280ms] ease-out"
+					>
+						<LanguageReveal>
+							<Trans i18nKey={`${i18nPath}.description`}>
+								{role.description}
+							</Trans>
+						</LanguageReveal>
 					</div>
 				</div>
 			</div>
@@ -164,12 +266,45 @@ function ExperienceRoleCard({
 	);
 }
 
+/** Vertical timeline: dot centered on the line, roles fold, no repeated "current" marker. */
+function FoldingTimeline({ entries }: { entries: ExperienceEntry[] }) {
+	return (
+		<ol className="relative ml-1.5 flex flex-col gap-9 border-l border-border pl-6 sm:pl-8">
+			{entries.map((entry) => (
+				<li key={entry.item.company} className="relative">
+					<span
+						aria-hidden
+						className={`absolute top-[7px] left-[-24.5px] size-2.5 -translate-x-1/2 rounded-full border-2 border-background sm:left-[-32.5px] ${entry.isCurrent ? "bg-emerald-500" : "bg-muted-foreground/50"}`}
+					/>
+					<div className="flex flex-col gap-3">
+						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+							<CompanyLink entry={entry} />
+							<TypePill entry={entry} />
+							<span className="sm:ml-auto">
+								<Duration entry={entry} />
+							</span>
+						</div>
+						<div className="flex flex-col gap-1">
+							{entry.item.roles.map((role, roleIdx) => (
+								<FoldRole
+									key={`${entry.item.company}-${role.title}-${role.period}`}
+									role={role}
+									foldable={entry.item.roles.length > 1}
+									i18nPath={`experience.items.${entry.itemIdx}.roles.${roleIdx}`}
+								/>
+							))}
+						</div>
+						<Techs entry={entry} />
+					</div>
+				</li>
+			))}
+		</ol>
+	);
+}
+
 export function Experience() {
 	const { t } = useTranslation();
-
-	const experienceItems = t("experience.items", {
-		returnObjects: true,
-	}) as ExperienceItemTranslation[];
+	const entries = useExperienceEntries();
 
 	return (
 		<SectionReveal delay={0.1}>
@@ -177,73 +312,7 @@ export function Experience() {
 				<h2 className="text-xl font-semibold tracking-tight">
 					<LanguageReveal inline>{t("experience.title")}</LanguageReveal>
 				</h2>
-
-				<div className="flex flex-col gap-4">
-					{experienceItems.map((item, itemIdx) => {
-						const staticData = staticExperienceData[
-							item.company as keyof typeof staticExperienceData
-						] || {
-							url: "#",
-							techs: [],
-							typeKey: "experience.types.clt",
-						};
-
-						return (
-							<div
-								key={item.company}
-								className="card-elevated group relative rounded-xl border border-border bg-card p-4 transition-colors duration-200 hover:border-muted-foreground/40 sm:p-5"
-							>
-								<div className="flex flex-col gap-5">
-									<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-										<div className="flex items-start gap-3">
-											<IconContainer>
-												<Briefcase className="size-4 text-muted-foreground" />
-											</IconContainer>
-											<div className="flex flex-col gap-1">
-												<div className="flex items-center gap-2">
-													<a
-														href={staticData.url}
-														target="_blank"
-														rel="noopener noreferrer"
-														className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-foreground/80"
-													>
-														{item.company}
-														<ExternalLink className="size-3 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-													</a>
-												</div>
-												<div className="flex items-center gap-2 text-xs text-muted-foreground/70">
-													<LanguageReveal inline>
-														{t(staticData.typeKey)}
-													</LanguageReveal>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<div className="flex flex-col gap-0">
-										{item.roles.map((role, roleIdx) => (
-											<ExperienceRoleCard
-												key={`${item.company}-${role.title}-${role.period}`}
-												role={role}
-												idx={roleIdx}
-												rolesLength={item.roles.length}
-												i18nPath={`experience.items.${itemIdx}.roles.${roleIdx}`}
-											/>
-										))}
-									</div>
-
-									<Stagger className="flex flex-wrap gap-1.5" delay={0.05}>
-										{staticData.techs.map((tech) => (
-											<StaggerItem key={tech}>
-												<TechPill name={tech} />
-											</StaggerItem>
-										))}
-									</Stagger>
-								</div>
-							</div>
-						);
-					})}
-				</div>
+				<FoldingTimeline entries={entries} />
 			</section>
 		</SectionReveal>
 	);

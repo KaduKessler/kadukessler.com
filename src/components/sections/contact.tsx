@@ -15,7 +15,7 @@ export function Contact() {
 					<LanguageReveal inline>{t("contact.title")}</LanguageReveal>
 				</h2>
 
-				<div className="flex flex-col gap-5 rounded-2xl bg-muted p-6 sm:p-8">
+				<div className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
 					<LanguageReveal className="text-sm leading-relaxed text-foreground/80 sm:text-base">
 						{t("contact.description")}
 					</LanguageReveal>

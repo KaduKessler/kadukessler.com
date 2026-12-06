@@ -96,7 +96,7 @@ function EducationCard({ edu }: { edu: EducationItem }) {
 							<LanguageReveal className="text-sm text-foreground/80">
 								{edu.course}
 							</LanguageReveal>
-							<LanguageReveal className="text-xs text-muted-foreground/60">
+							<LanguageReveal className="text-xs text-muted-foreground">
 								{edu.fullName}
 							</LanguageReveal>
 						</div>
@@ -110,7 +110,7 @@ function EducationCard({ edu }: { edu: EducationItem }) {
 								</LanguageReveal>
 							</span>
 						)}
-						<span className="whitespace-nowrap rounded-md border border-border/70 bg-background/70 px-2 py-1 font-mono text-[11px] text-muted-foreground/80 sm:text-xs">
+						<span className="whitespace-nowrap rounded-md border border-border/70 bg-background/70 px-2 py-1 font-mono text-[11px] text-muted-foreground sm:text-xs">
 							<LanguageReveal inline>{edu.period}</LanguageReveal>
 						</span>
 						<span className="inline-flex items-center text-muted-foreground transition-colors group-hover:text-foreground">
@@ -133,7 +133,7 @@ function EducationCard({ edu }: { edu: EducationItem }) {
 						style={{ opacity: isOpen ? 1 : 0 }}
 						className="mt-3 transition-opacity duration-[280ms] ease-out"
 					>
-						<LanguageReveal className="select-text pl-12.5 text-sm leading-relaxed text-foreground/80 sm:pl-13">
+						<LanguageReveal className="select-text text-sm leading-relaxed text-foreground/80 sm:pl-13">
 							{edu.description}
 						</LanguageReveal>
 					</div>

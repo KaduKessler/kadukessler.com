@@ -70,7 +70,10 @@ const resources = {
 					contract: "Contract (ad-hoc)",
 				},
 				current: "Current",
-				toggleDetails: "Toggle details for {{role}}",
+				years_one: "{{count}} yr",
+				years_other: "{{count}} yrs",
+				months_one: "{{count}} mo",
+				months_other: "{{count}} mos",
 				items: [
 					{
 						company: "2M/MPE",
@@ -247,7 +250,10 @@ const resources = {
 					contract: "Contrato (ad-hoc)",
 				},
 				current: "Atual",
-				toggleDetails: "Alternar detalhes para {{role}}",
+				years_one: "{{count}} ano",
+				years_other: "{{count}} anos",
+				months_one: "{{count}} mês",
+				months_other: "{{count}} meses",
 				items: [
 					{
 						company: "2M/MPE",

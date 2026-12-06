@@ -222,6 +222,11 @@ body {
 }
 
 .card-elevated {
+	/* Own compositing layer for the whole life of the card. Without it Chrome
+	   promotes the card only while the hover transition runs and repaints it
+	   when the layer is dropped, so the card background flashes and then looks
+	   transparent. */
+	will-change: transform;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 	transition:
 		box-shadow 0.3s ease-out,

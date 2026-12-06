@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import generateSitemap from "vite-plugin-sitemap";
-import { posts, projects } from "./.velite";
+import { posts, projects } from "./.velite/index.js";
 
 const BLOG_ENABLED = process.env.VITE_BLOG_ENABLED === "true";
 const projectRoutes = projects
@@ -30,8 +30,8 @@ export default defineConfig({
 	],
 	resolve: {
 		alias: {
-			"@": path.resolve(__dirname, "./src"),
-			content: path.resolve(__dirname, "./.velite"),
+			"@": path.resolve(import.meta.dirname, "./src"),
+			content: path.resolve(import.meta.dirname, "./.velite"),
 		},
 	},
 });

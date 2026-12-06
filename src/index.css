@@ -229,13 +229,37 @@ body {
 	will-change: transform;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 	transition:
-		box-shadow 0.3s ease-out,
-		transform 0.3s ease-out,
-		border-color 0.3s ease-out;
+		transform 320ms var(--ease-out),
+		box-shadow 320ms var(--ease-out),
+		border-color 200ms var(--ease-out);
 }
 
 .card-elevated:hover {
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-elevated img {
+	/* Keeps FadeInImage's own opacity/transform transitions and adds the slow
+	   cover zoom on its own property, so the two never fight. */
+	transition:
+		opacity 300ms ease-out,
+		transform 300ms ease-out,
+		scale 700ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.card-elevated:not([class*="size-"]):hover {
+		transform: translateY(-3px);
+	}
+
+	.card-elevated.overflow-hidden:hover img {
+		scale: 1.035;
+	}
+}
+
+.card-elevated:not([class*="size-"]):active {
+	transform: translateY(-1px) scale(0.995);
+	transition-duration: 120ms;
 }
 
 .dark .card-elevated {
@@ -260,8 +284,13 @@ body {
 		transition: box-shadow 0.15s ease-out;
 	}
 
-	.card-elevated:hover {
+	.card-elevated:hover,
+	.card-elevated:active {
 		transform: none;
+	}
+
+	.card-elevated:hover img {
+		scale: 1;
 	}
 
 	.card-elevated img {

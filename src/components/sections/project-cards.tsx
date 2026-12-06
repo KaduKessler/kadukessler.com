@@ -22,7 +22,7 @@ export function TechPill({ name }: { name: string }) {
 	return (
 		<span
 			title={name}
-			className="max-w-full truncate rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground/70 transition-colors duration-150 group-hover:border-muted-foreground/40 group-hover:text-foreground"
+			className="max-w-full truncate rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-foreground/70 transition-colors duration-150 group-hover:border-muted-foreground/40 group-hover:text-foreground"
 		>
 			{name}
 		</span>
@@ -145,7 +145,7 @@ export function FeaturedCard({ project }: { project: ProjectMeta }) {
 	const { t } = useTranslation();
 
 	return (
-		<div className="card-elevated group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:-translate-y-0.5 hover:border-muted-foreground/40">
+		<div className="card-elevated group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-muted-foreground/40">
 			<Link
 				to={`/projects/${project.slug}`}
 				className="absolute inset-0 z-10 rounded-xl"
@@ -233,7 +233,7 @@ export function CompactCard({ project }: { project: ProjectMeta }) {
 	return (
 		<Link
 			to={`/projects/${project.slug}`}
-			className="card-elevated group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:-translate-y-0.5 hover:border-muted-foreground/40"
+			className="card-elevated group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-muted-foreground/40"
 		>
 			<ProjectThumbnail
 				project={project}
@@ -292,7 +292,7 @@ export function GalleryCard({ project }: { project: ProjectMeta }) {
 	const { t } = useTranslation();
 
 	return (
-		<div className="card-elevated group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:-translate-y-0.5 hover:border-muted-foreground/40">
+		<div className="card-elevated group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-muted-foreground/40">
 			<Link
 				to={`/projects/${project.slug}`}
 				className="absolute inset-0 z-10 rounded-xl"

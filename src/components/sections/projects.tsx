@@ -34,10 +34,7 @@ export function Projects() {
 					<LanguageReveal inline>{t("projects.title")}</LanguageReveal>
 				</h2>
 
-				<Stagger
-					className="grid grid-cols-1 gap-5 sm:grid-cols-2"
-					delay={0.05}
-				>
+				<Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2" delay={0.05}>
 					{shown.map((project) => (
 						<StaggerItem key={project.slug}>
 							<MinimalCard project={project} />

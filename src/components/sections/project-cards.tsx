@@ -10,7 +10,6 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { FadeInImage } from "@/components/ui/fade-in-image";
 import { LanguageReveal } from "@/components/ui/language-reveal";
-import { Stagger, StaggerItem } from "@/components/ui/section-reveal";
 import { projectAccent } from "@/lib/project-accents";
 import type { ProjectMeta } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -150,96 +149,9 @@ function ProjectThumbnail({
 	);
 }
 
-export function FeaturedCard({ project }: { project: ProjectMeta }) {
-	const { t } = useTranslation();
-
-	return (
-		<div
-			style={accentStyle(project)}
-			className="card-elevated group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card"
-		>
-			<Link
-				to={`/projects/${project.slug}`}
-				className="absolute inset-0 z-10 rounded-xl"
-				aria-label={`${project.title}: ${t("projects.viewDetails")}`}
-			/>
-
-			<ProjectThumbnail project={project} aspectClassName="aspect-video" />
-
-			<div className="flex flex-col gap-4 p-5 sm:p-6">
-				<div className="flex items-start justify-between gap-3">
-					<div className="flex min-w-0 flex-col gap-1">
-						<span
-							title={project.title}
-							className="line-clamp-2 break-words font-medium text-foreground"
-						>
-							{project.title}
-						</span>
-						<span className="flex flex-wrap items-center gap-x-1.5 font-mono text-xs text-muted-foreground/70">
-							<span className="break-words">{project.type}</span>
-							<span className="text-muted-foreground/30">·</span>
-							{formatPeriod(project, t("projects.present"))}
-						</span>
-					</div>
-					{project.status === "private" && (
-						<span className="flex items-center gap-1 whitespace-nowrap rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-							<Lock className="size-2.5" />
-							<LanguageReveal inline>
-								{t("projects.privateBadge")}
-							</LanguageReveal>
-						</span>
-					)}
-				</div>
-
-				<p className="text-sm leading-relaxed text-foreground/80">
-					{project.summary}
-				</p>
-
-				{project.contribution && (
-					<p className="text-sm leading-relaxed text-muted-foreground">
-						<span className="font-medium text-foreground">
-							<LanguageReveal inline>{t("projects.myPart")}</LanguageReveal>
-						</span>{" "}
-						{/* Wrapped in an element: two adjacent text nodes merge in the
-						    pre-rendered HTML and then fail hydration (React #418). */}
-						<span>{project.contribution}</span>
-					</p>
-				)}
-
-				<Stagger className="flex flex-wrap gap-1.5" delay={0.04}>
-					{project.stack.map((tech) => (
-						<StaggerItem key={tech}>
-							<TechPill name={tech} />
-						</StaggerItem>
-					))}
-				</Stagger>
-
-				<div className="mt-1 flex items-center justify-between">
-					<span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-						<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
-						<ArrowRight className="size-3.5 arrow-accent" />
-					</span>
-					{project.demo && (
-						<ExternalLinkBadge
-							href={project.demo}
-							icon={SquareArrowOutUpRight}
-							label={t("projects.viewLive")}
-						/>
-					)}
-					{!project.demo && project.repo && (
-						<ExternalLinkBadge
-							href={project.repo}
-							icon={ExternalLink}
-							label={t("projects.viewRepo")}
-						/>
-					)}
-				</div>
-			</div>
-		</div>
-	);
-}
-
-export function CompactCard({ project }: { project: ProjectMeta }) {
+/** Home card: cover, title and one line. Tags, type, period and badges stay
+ *  on the project page and the full list. */
+export function MinimalCard({ project }: { project: ProjectMeta }) {
 	const { t } = useTranslation();
 
 	return (
@@ -254,45 +166,16 @@ export function CompactCard({ project }: { project: ProjectMeta }) {
 				logoPadding="p-6"
 			/>
 
-			<div className="flex flex-1 flex-col gap-2 p-4">
-				<div className="flex items-start justify-between gap-2">
-					<div className="flex min-w-0 flex-col gap-0.5">
-						<span
-							title={project.title}
-							className="line-clamp-2 break-words text-[13.5px] font-semibold text-foreground"
-						>
-							{project.title}
-						</span>
-						<span
-							title={project.type}
-							className="line-clamp-1 break-words font-mono text-[11px] text-muted-foreground"
-						>
-							{project.type}
-						</span>
-					</div>
-					<div className="flex shrink-0 items-center gap-1.5">
-						{project.status === "private" && (
-							<Lock
-								role="img"
-								aria-label={t("projects.privateBadge")}
-								className="size-3 text-muted-foreground"
-							/>
-						)}
-						<ArrowRight
-							aria-hidden
-							className="size-3.5 text-muted-foreground arrow-accent"
-						/>
-					</div>
-				</div>
-				<p className="line-clamp-2 text-[13px] leading-relaxed text-foreground/80">
+			<div className="flex flex-1 flex-col gap-1 p-4">
+				<span
+					title={project.title}
+					className="line-clamp-1 break-words text-[15px] font-semibold text-foreground"
+				>
+					{project.title}
+				</span>
+				<p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
 					{project.cardSummary ?? project.summary}
 				</p>
-				<div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-					{project.stack.slice(0, 3).map((tech) => (
-						<TechPill key={tech} name={tech} />
-					))}
-					<MoreTech count={project.stack.length - 3} />
-				</div>
 				<span className="sr-only">
 					<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
 				</span>

@@ -222,6 +222,7 @@ body {
 }
 
 .card-elevated {
+	position: relative;
 	/* Own compositing layer for the whole life of the card. Without it Chrome
 	   promotes the card only while the hover transition runs and repaints it
 	   when the layer is dropped, so the card background flashes and then looks
@@ -234,8 +235,31 @@ body {
 		border-color 200ms var(--ease-out);
 }
 
-.card-elevated:hover {
-	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+/* Per-project accent (--card-accent, set inline per card): a 1px line along
+   the top edge, the border and the arrow pick it up on hover. Opacity and
+   colour only. Cards without an accent keep the neutral hover. */
+.card-elevated::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	z-index: 6;
+	height: 1px;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		var(--card-accent, transparent) 30%,
+		var(--card-accent, transparent) 70%,
+		transparent
+	);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 200ms var(--ease-out);
+}
+
+.arrow-accent {
+	transition:
+		transform 200ms var(--ease-out),
+		color 200ms var(--ease-out);
 }
 
 .card-elevated img {
@@ -247,6 +271,10 @@ body {
 		scale 700ms var(--ease-out-expo);
 }
 
+.card-elevated:hover {
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
 @media (hover: hover) and (pointer: fine) {
 	.card-elevated:not([class*="size-"]):hover {
 		transform: translateY(-3px);
@@ -254,6 +282,23 @@ body {
 
 	.card-elevated.overflow-hidden:hover img {
 		scale: 1.035;
+	}
+
+	.card-elevated:hover {
+		border-color: color-mix(
+			in oklab,
+			var(--card-accent, var(--muted-foreground)) 45%,
+			transparent
+		);
+	}
+
+	.card-elevated:hover::before {
+		opacity: 1;
+	}
+
+	.card-elevated:hover .arrow-accent {
+		transform: translateX(2px);
+		color: var(--card-accent, var(--foreground));
 	}
 }
 

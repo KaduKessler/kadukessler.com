@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { CompactCard, FeaturedCard } from "@/components/sections/project-cards";
+import { MinimalCard } from "@/components/sections/project-cards";
 import { LanguageReveal } from "@/components/ui/language-reveal";
 import {
 	SectionReveal,
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/section-reveal";
 import { getAllProjects } from "@/lib/projects";
 
-const HOME_LIMIT = 5;
+const HOME_LIMIT = 6;
 
 export function Projects() {
 	const { t, i18n } = useTranslation();
@@ -21,9 +21,10 @@ export function Projects() {
 	if (allProjects.length === 0) return null;
 
 	const featured = allProjects.find((p) => p.featured) ?? allProjects[0];
-	const rest = allProjects
-		.filter((p) => p.slug !== featured.slug)
-		.slice(0, HOME_LIMIT - 1);
+	const shown = [
+		featured,
+		...allProjects.filter((p) => p.slug !== featured.slug),
+	].slice(0, HOME_LIMIT);
 	const hasMore = allProjects.length > HOME_LIMIT;
 
 	return (
@@ -33,13 +34,13 @@ export function Projects() {
 					<LanguageReveal inline>{t("projects.title")}</LanguageReveal>
 				</h2>
 
-				<Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2" delay={0.05}>
-					<StaggerItem className="sm:col-span-2">
-						<FeaturedCard project={featured} />
-					</StaggerItem>
-					{rest.map((project) => (
+				<Stagger
+					className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+					delay={0.05}
+				>
+					{shown.map((project) => (
 						<StaggerItem key={project.slug}>
-							<CompactCard project={project} />
+							<MinimalCard project={project} />
 						</StaggerItem>
 					))}
 				</Stagger>

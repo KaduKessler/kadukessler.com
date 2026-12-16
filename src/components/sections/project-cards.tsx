@@ -11,11 +11,20 @@ import { Link } from "react-router-dom";
 import { FadeInImage } from "@/components/ui/fade-in-image";
 import { LanguageReveal } from "@/components/ui/language-reveal";
 import { Stagger, StaggerItem } from "@/components/ui/section-reveal";
+import { projectAccent } from "@/lib/project-accents";
 import type { ProjectMeta } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 export function formatPeriod(project: ProjectMeta, present: string) {
 	return `${project.periodStart} — ${project.periodEnd ?? present}`;
+}
+
+/** Per-card hover accent, passed as a custom property set once per card. */
+function accentStyle(project: ProjectMeta) {
+	const accent = projectAccent(project.slug);
+	return accent
+		? ({ "--card-accent": accent } as React.CSSProperties)
+		: undefined;
 }
 
 export function TechPill({ name }: { name: string }) {
@@ -145,7 +154,10 @@ export function FeaturedCard({ project }: { project: ProjectMeta }) {
 	const { t } = useTranslation();
 
 	return (
-		<div className="card-elevated group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-muted-foreground/40">
+		<div
+			style={accentStyle(project)}
+			className="card-elevated group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card"
+		>
 			<Link
 				to={`/projects/${project.slug}`}
 				className="absolute inset-0 z-10 rounded-xl"
@@ -205,7 +217,7 @@ export function FeaturedCard({ project }: { project: ProjectMeta }) {
 				<div className="mt-1 flex items-center justify-between">
 					<span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
 						<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
-						<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+						<ArrowRight className="size-3.5 arrow-accent" />
 					</span>
 					{project.demo && (
 						<ExternalLinkBadge
@@ -233,7 +245,8 @@ export function CompactCard({ project }: { project: ProjectMeta }) {
 	return (
 		<Link
 			to={`/projects/${project.slug}`}
-			className="card-elevated group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-muted-foreground/40"
+			style={accentStyle(project)}
+			className="card-elevated group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
 		>
 			<ProjectThumbnail
 				project={project}
@@ -267,7 +280,7 @@ export function CompactCard({ project }: { project: ProjectMeta }) {
 						)}
 						<ArrowRight
 							aria-hidden
-							className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
+							className="size-3.5 text-muted-foreground arrow-accent"
 						/>
 					</div>
 				</div>
@@ -292,7 +305,10 @@ export function GalleryCard({ project }: { project: ProjectMeta }) {
 	const { t } = useTranslation();
 
 	return (
-		<div className="card-elevated group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-muted-foreground/40">
+		<div
+			style={accentStyle(project)}
+			className="card-elevated group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
+		>
 			<Link
 				to={`/projects/${project.slug}`}
 				className="absolute inset-0 z-10 rounded-xl"
@@ -360,7 +376,7 @@ export function GalleryCard({ project }: { project: ProjectMeta }) {
 				<div className="mt-auto flex items-center justify-between pt-1">
 					<span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
 						<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
-						<ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
+						<ArrowRight className="size-3 arrow-accent" />
 					</span>
 					{project.demo && (
 						<ExternalLinkBadge

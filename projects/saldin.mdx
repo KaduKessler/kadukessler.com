@@ -29,8 +29,6 @@ contentEn: |
 
   Personal expense tracking usually means opening a spreadsheet, which most people skip after a week. The idea: log a purchase by just describing it in a chat, text, voice, or photo, and let the app work out the details. Also solves a recurring real problem: splitting a shared purchase with friends straight from the scanned receipt.
 
-  Self-hosted on my own VM (Oracle Linux 8 + Docker), no third-party backend dependency.
-
   ## What I built
 
   - Expense/income logging via chat (text, audio, or photo), interpreted by multimodal AI (Gemini) with function calling that picks the right account on its own and asks for clarification when ambiguous
@@ -44,9 +42,8 @@ contentEn: |
   - Responsive web dashboard with its own mobile layout (bottom nav, stacked cards), not just a scaled-down desktop view
   - Bank statement import: the Nubank CSV (account and card) is recognized by its header, a compact review screen works on phones, and an import history lets a whole batch be undone. A Pix to your own confirmed account is suggested as a transfer, and investment applications and redemptions are treated as transfers too
   - Chat answers as structured cards (financial analysis, debtor lists, balances, limits and goals) instead of plain text
-  - Admin area with an audit log, user deletion, activity, search with pagination, forced password change and ending sessions
+  - Account management and an audit trail for administrative actions
   - Per-user limit and a daily cap on AI calls, with the exact token usage of each call and a summary in the admin
-  - Security hardening: HSTS and CSP on the frontend server, API docs turned off in production and updated dependencies
 
   ![Bill-splitting screen: participants, items assigned per person, and Pix charges](/images/projects/saldin-split.webp)
   ![Chat logging a real expense through natural conversation, with an undo option](/images/projects/saldin-chat.webp)
@@ -63,8 +60,6 @@ contentPt: |
 
   Controle de gasto pessoal geralmente significa abrir planilha, que a maioria abandona depois de uma semana. A ideia: registrar uma compra só descrevendo ela numa conversa, texto, áudio ou foto, e deixar o app resolver os detalhes. Também resolve um problema real recorrente: dividir compra com amigos direto da nota fiscal escaneada.
 
-  Self-hosted numa VM própria (Oracle Linux 8 + Docker), sem depender de backend de terceiros.
-
   ## O que construí
 
   - Registro de gasto/receita via chat (texto, áudio ou foto), interpretado por IA multimodal (Gemini) com function calling que escolhe a conta certa sozinho e pede esclarecimento quando ambíguo
@@ -78,9 +73,8 @@ contentPt: |
   - Painel web responsivo com layout mobile próprio (navegação inferior, cards empilhados), não só uma versão desktop redimensionada
   - Importação de extratos: o CSV do Nubank (conta e cartão) é reconhecido pelo cabeçalho, uma tela de revisão compacta funciona no celular e um histórico de importações permite desfazer um lote inteiro. Um Pix para a própria conta já confirmada vem sugerido como transferência, e aplicação e resgate de investimento também viram transferência
   - Respostas do chat em cartões estruturados (análise financeira, listas de devedores, saldos, limites e metas) em vez de texto corrido
-  - Área de administração com auditoria, exclusão de usuário, atividade, busca com paginação, troca obrigatória de senha e encerramento de sessões
+  - Gestão de contas com histórico de ações administrativas
   - Limite por usuário e teto diário de chamadas de IA, com o consumo exato de tokens de cada chamada e um resumo no admin
-  - Reforço de segurança: HSTS e CSP no servidor do frontend, documentação da API desligada em produção e dependências atualizadas
 
   ![Tela de divisão de conta: participantes, itens atribuídos por pessoa e cobranças via Pix](/images/projects/saldin-split.webp)
   ![Chat registrando um gasto real numa conversa natural, com opção de desfazer](/images/projects/saldin-chat.webp)

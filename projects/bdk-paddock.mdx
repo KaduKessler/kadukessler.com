@@ -33,11 +33,9 @@ contentEn: |
   - Role-based authentication separating regular members from admins, gating an exclusive control panel
   - Real-time countdown and live status for the next race weekend
   - Interactive season calendar with drag navigation, per-session details, and times localized to each member
-  - Admin control room for broadcasting announcements and rotating access credentials, isolated from the main app
-  - Hardened auth: PBKDF2 with per-user salt, artificial delay on failed attempts, and audit logging
-  - Automated security regression suite (server-side + a Node script) run before every deploy
-  - CI/CD via GitHub Actions: SSH deploy and Docker Compose rebuild on every push to main
-  - Dockerized deployment with SQLite persisted outside the container
+  - Admin tools for announcements and access management
+  - Authentication and audit logging
+  - Automated releases with security regression tests
 
   ![BDK Paddock dashboard: member header, season calendar, and admin control room](/images/projects/bdk-paddock-dashboard.webp)
   ![Race weekend detail: sessions, windows, and local time zones](/images/projects/bdk-paddock-detalhe.webp)
@@ -59,11 +57,9 @@ contentPt: |
   - Autenticação por roles separando membro comum de admin, protegendo um painel de controle exclusivo
   - Contagem regressiva e status em tempo real pro próximo fim de semana de corrida
   - Calendário interativo da temporada com navegação por arraste, detalhe por sessão e horários localizados pra cada membro
-  - Sala de controle administrativa pra emitir avisos e rotacionar credenciais de acesso, isolada do app principal
-  - Autenticação reforçada: PBKDF2 com salt por usuário, delay artificial em tentativas falhas e log de auditoria
-  - Suíte automatizada de testes de regressão de segurança (server-side + script Node) rodando antes de todo deploy
-  - CI/CD via GitHub Actions: deploy via SSH e rebuild do Docker Compose a cada push na main
-  - Deploy via Docker com SQLite persistido fora do container
+  - Painel para publicar avisos e gerenciar acessos
+  - Autenticação e registro de auditoria
+  - Publicação automatizada com testes de regressão de segurança
 
   ![Dashboard do BDK Paddock: header do membro, calendário da temporada e sala de controle admin](/images/projects/bdk-paddock-dashboard.webp)
   ![Detalhe do fim de semana de corrida: sessões, janelas e fusos horários locais](/images/projects/bdk-paddock-detalhe.webp)

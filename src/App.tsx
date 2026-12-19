@@ -161,11 +161,13 @@ export default function App({
 					</Routes>
 				</RouteFade>
 			</BrowserRouter>
-			{DataToggle && (
-				<Suspense fallback={null}>
-					<DataToggle />
-				</Suspense>
-			)}
+			{DataToggle &&
+				(location.pathname !== "/" ||
+					new URLSearchParams(location.search).has("data")) && (
+					<Suspense fallback={null}>
+						<DataToggle />
+					</Suspense>
+				)}
 		</ToastProvider>
 	);
 }

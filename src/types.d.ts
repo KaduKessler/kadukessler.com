@@ -27,14 +27,6 @@ declare module "react" {
 				React.HTMLAttributes<HTMLElement>,
 				HTMLElement
 			>;
-			proxmox: React.DetailedHTMLProps<
-				React.HTMLAttributes<HTMLElement>,
-				HTMLElement
-			>;
-			oci: React.DetailedHTMLProps<
-				React.HTMLAttributes<HTMLElement>,
-				HTMLElement
-			>;
 		}
 	}
 }

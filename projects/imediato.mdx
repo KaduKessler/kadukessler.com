@@ -13,7 +13,7 @@ cardSummary:
   pt: "Console somente leitura do servidor: contêineres, memória, logs e disponibilidade."
 periodStart: "12.2026"
 status: "private"
-stack: ["Go", "React", "TypeScript", "Vite", "Docker", "Tailscale"]
+stack: ["Go", "React", "TypeScript", "Vite", "Docker"]
 cover: "/images/projects/imediato-cover.webp"
 coverAlt:
   en: "imediato charts screen with memory, CPU and availability graphs, using sample data"
@@ -27,7 +27,7 @@ draft: false
 contentEn: |
   ## Context
 
-  After a server ran out of memory with no warning, I wanted one place to see, at a glance and from a phone, what the machine is doing, without exposing the Docker socket and without installing a dashboard that is also able to delete things.
+  I wanted to spot memory pressure and check service health from my phone without risking accidental changes.
 
   ## What I built
 
@@ -36,9 +36,7 @@ contentEn: |
   - Container, service, network, security, storage, backup and site screens, and one page per project
   - Logs with structured fields, a filter for server errors and a detail view that keeps the original level
   - Disk map as a treemap with a hint of what each folder is and what could be freed
-  - Truly read-only: the collector talks to a socket proxy that only allows GET, and the API answers 405 to any other method
-  - Secrets masked on the server before anything leaves it: passwords, tokens, JWTs, public IPs and emails
-  - Reachable only through a private network, with login on top
+  - Read-only access with sensitive information masked before display
   - Installable as a PWA, mobile-first, and checked against extreme data so nothing scrolls sideways
 
   ## Focus
@@ -51,7 +49,7 @@ contentEn: |
 contentPt: |
   ## Contexto
 
-  Depois de um servidor ficar sem memória sem aviso, quis um lugar para ver, de relance e pelo celular, o que a máquina está fazendo, sem expor o socket do Docker e sem instalar um painel que também sabe apagar coisas.
+  Queria identificar problemas de memória e conferir a saúde dos serviços pelo celular sem correr o risco de alterar algo por engano.
 
   ## O que construí
 
@@ -60,9 +58,7 @@ contentPt: |
   - Telas de contêineres, serviços, rede, segurança, armazenamento, backups e sites, e uma página para cada projeto
   - Logs com campos estruturados, filtro de erros do servidor e detalhe que preserva o nível original
   - Mapa do disco em treemap, com uma dica do que é cada pasta e do que dá para liberar
-  - Somente leitura de verdade: o coletor fala com um proxy de socket que só libera GET, e a API responde 405 a qualquer outro método
-  - Segredos mascarados no servidor antes de qualquer saída: senhas, tokens, JWT, IPs públicos e e-mails
-  - Acessível só por uma rede privada, com login por cima
+  - Acesso somente para leitura, com dados sensíveis ocultos antes da exibição
   - Instalável como PWA, mobile first, e testado com dados extremos para nada rolar na horizontal
 
   ## Foco

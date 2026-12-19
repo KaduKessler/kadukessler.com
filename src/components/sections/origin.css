@@ -1,0 +1,288 @@
+main[data-origin] {
+	padding-top: clamp(100px, 13vw, 122px);
+	gap: 44px;
+}
+.origin {
+	display: grid;
+	gap: 22px;
+	position: relative;
+}
+.origin h1 {
+	font-size: clamp(30px, 9vw, 61px);
+	font-weight: 620;
+	line-height: 1.05;
+	letter-spacing: -0.064em;
+}
+.origin-logo {
+	width: clamp(48px, 13vw, 78px);
+	cursor: pointer;
+}
+.origin-logo svg {
+	overflow: visible;
+}
+.origin-logo:disabled {
+	cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.origin-logo path {
+		animation: origin-join 0.7s cubic-bezier(0.22, 0.78, 0.24, 1) both;
+		--start: -14px;
+	}
+	.origin-logo path + path {
+		--start: 20px;
+	}
+	@keyframes origin-join {
+		from {
+			transform: translateX(var(--start));
+			opacity: 0;
+		}
+		35% {
+			opacity: 1;
+		}
+		to {
+			transform: none;
+			opacity: 1;
+		}
+	}
+}
+.origin-bio {
+	font-size: clamp(17px, 2.6vw, 20px);
+	letter-spacing: -0.025em;
+	color: var(--muted-foreground);
+	text-wrap: pretty;
+}
+.origin-bio a {
+	color: var(--foreground);
+	text-decoration: underline;
+	text-decoration-color: var(--border);
+	text-underline-offset: 4px;
+	white-space: nowrap;
+	font-weight: 520;
+}
+.origin-bio a:hover {
+	text-decoration-color: currentColor;
+}
+.origin-panel {
+	display: grid;
+	grid-template-columns: 0.92fr 1.08fr;
+	border: 1px solid var(--border);
+	border-radius: 15px;
+	overflow: hidden;
+	background: var(--card);
+	font-size: 14px;
+	letter-spacing: -0.02em;
+	font-weight: 500;
+}
+.origin-panel > div {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+}
+.origin-panel > div:hover {
+	background: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+.origin-panel > div:nth-child(n + 3) {
+	border-top: 1px solid var(--border);
+}
+.origin-panel > div:nth-child(even) {
+	border-left: 1px solid var(--border);
+}
+.origin-panel svg {
+	width: 17px;
+	height: 17px;
+	color: var(--muted-foreground);
+}
+.origin-panel small {
+	display: block;
+	color: var(--muted-foreground);
+	font-weight: 400;
+	font-size: 12px;
+}
+/* Grow the hit areas to 24px without moving the text around them. The
+   label above grows upward and the link below grows downward, so the two
+   never overlap. */
+.origin-panel a,
+.origin-panel .zone {
+	display: inline-block;
+}
+.origin-panel a {
+	padding-bottom: 6px;
+	margin-bottom: -6px;
+}
+.origin-panel .zone {
+	padding-top: 6px;
+	margin-top: -6px;
+}
+.origin-panel a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+@media (max-width: 639px) {
+	.origin-panel {
+		font-size: 13px;
+		grid-template-columns: 1fr 1fr;
+	}
+	.origin-panel > div {
+		padding: 10px;
+		gap: 7px;
+	}
+	.origin-panel > div:nth-child(2) {
+		grid-row: 1;
+		grid-column: 1 / -1;
+		border-left: 0;
+	}
+	.origin-panel > div:first-child {
+		border-top: 1px solid var(--border);
+	}
+	.origin-panel > div:nth-child(3) {
+		border-left: 1px solid var(--border);
+	}
+	.origin-panel > div:nth-child(3) svg {
+		display: none;
+	}
+	.origin-panel > div:last-child {
+		grid-column: 1 / -1;
+		border-left: 0;
+	}
+	.origin-panel > div:last-child > div {
+		display: flex;
+		align-items: center;
+		flex-direction: row-reverse;
+		gap: 12px;
+	}
+}
+
+main[data-refined] .origin-logo {
+	position: relative;
+	z-index: 55;
+}
+main[data-refined] .origin-logo svg {
+	display: block;
+	width: 100%;
+}
+main[data-refined] .dock-mark {
+	display: grid;
+	place-items: center;
+	min-width: 40px;
+	height: 34px;
+	margin-right: calc(-1 * var(--kk-gap, 40px));
+	visibility: hidden;
+	cursor: pointer;
+}
+main[data-fluid] .dock-mark {
+	margin-right: calc(6px - var(--kk-gap, 40px));
+}
+.dock-mark svg {
+	display: block;
+	width: 25px;
+}
+main[data-docked] .dock-mark {
+	visibility: visible;
+}
+main[data-docked] .origin-logo {
+	visibility: hidden;
+}
+main[data-refined] > nav {
+	width: 624px;
+	justify-content: flex-start;
+}
+/* Links start beside the monogram slot and the toggles keep to the right,
+   so the bar reads the same before and after the monogram docks. */
+main[data-refined] > nav > div:last-child {
+	margin-left: auto;
+}
+main[data-refined] > div.fixed:has(> nav) {
+	max-width: 656px;
+}
+main[data-refined] .prerender-reveal {
+	opacity: 1;
+	filter: none;
+	transform: none;
+	transition: none;
+}
+main[data-refined] .origin h1 {
+	font-weight: 650;
+	letter-spacing: -0.065em;
+}
+main[data-refined] .origin-bio {
+	max-width: 560px;
+	text-wrap: balance;
+}
+main[data-refined] .origin-panel {
+	background:
+		linear-gradient(
+			120deg,
+			color-mix(in srgb, var(--foreground) 3%, transparent),
+			transparent
+		),
+		var(--card);
+}
+main[data-refined] section > h2 {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+main[data-refined] section > h2::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: var(--border);
+}
+
+main[data-refined] nav:has(.dock-mark) {
+	background: color-mix(in srgb, var(--background) 93%, transparent);
+	box-shadow: 0 6px 24px #0000000a;
+}
+main[data-refined] .origin-logo {
+	transform-origin: center;
+}
+main[data-refined] .origin-panel > div {
+	transition: background-color 180ms ease;
+}
+main[data-refined] .origin-panel > div:hover {
+	background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+	main[data-refined]:not([data-fluid]) .origin-logo:hover svg {
+		scale: 1.04;
+	}
+	main[data-refined] .origin-logo svg {
+		transition: scale 220ms ease-out;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	main[data-fluid] .origin-logo path {
+		animation: fluid-join 820ms cubic-bezier(0.32, 0, 0.14, 1) both;
+	}
+	@keyframes fluid-join {
+		from {
+			transform: translateX(var(--start));
+			opacity: 0.6;
+		}
+		65% {
+			opacity: 1;
+		}
+		to {
+			transform: translateX(0);
+			opacity: 1;
+		}
+	}
+}
+main[data-fluid] .origin-bio {
+	color: color-mix(in srgb, var(--foreground) 78%, var(--background));
+	max-width: 570px;
+}
+
+main[data-subtle] section > h2::after {
+	content: none;
+}
+main[data-subtle] .origin-panel {
+	gap: 2px 10px;
+	padding: 5px;
+}
+main[data-subtle] .origin-panel > div:nth-child(n) {
+	border: 0;
+	border-radius: 10px;
+}

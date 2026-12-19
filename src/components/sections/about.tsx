@@ -58,21 +58,7 @@ export function About() {
 						</LanguageReveal>
 					</StaggerItem>
 					<StaggerItem immediate>
-						<LanguageReveal>
-							<Trans
-								i18nKey="about.p3"
-								components={{
-									proxmox: <span className="font-medium text-foreground" />,
-									oci: <span className="font-medium text-foreground" />,
-								}}
-							>
-								Beyond building software, I enjoy infrastructure and
-								understanding how things work from end-to-end. I run a home
-								setup with <proxmox>Proxmox</proxmox> and manage cloud instances
-								on <oci>OCI (Oracle Linux)</oci> to host my own services and
-								experiment with the DevOps mindset.
-							</Trans>
-						</LanguageReveal>
+						<LanguageReveal>{t("about.p3")}</LanguageReveal>
 					</StaggerItem>
 					<StaggerItem immediate>
 						<LanguageReveal>{t("about.p4")}</LanguageReveal>

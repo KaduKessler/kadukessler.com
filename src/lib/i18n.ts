@@ -37,12 +37,19 @@ const resources = {
 				toggleLanguage: "Toggle language",
 				clearSearch: "Clear search",
 				copyEmailAction: "Copy email",
+				copied: "Copied",
+				copyEmailFallback: "Select the address to copy",
 				enlargedImage: "Enlarged image",
 				zoomImage: "Enlarge image",
 				previousImage: "Previous image",
 				nextImage: "Next image",
 			},
 			hero: {
+				replay: "Replay animations",
+				role: "Full-stack with .NET and React",
+				introFluid:
+					"I build web applications, connect devices, and automate repetitive tasks. I also run the infrastructure behind my own projects.",
+				bio: "I integrated electronic invoicing into <pos>Parió</pos> and automated data collection for <office>Eloo Perícias</office>.",
 				introduction:
 					"I develop web systems, integrations, and automations for businesses.",
 				taglines: ["Full-Stack Developer", ".NET + React", "Above and Beyond"],
@@ -217,12 +224,19 @@ const resources = {
 				toggleLanguage: "Alternar idioma",
 				clearSearch: "Limpar busca",
 				copyEmailAction: "Copiar e-mail",
+				copied: "Copiado",
+				copyEmailFallback: "Selecione o e-mail para copiar",
 				enlargedImage: "Imagem ampliada",
 				zoomImage: "Ampliar imagem",
 				previousImage: "Imagem anterior",
 				nextImage: "Próxima imagem",
 			},
 			hero: {
+				replay: "Repetir animações",
+				role: "Full-stack com .NET e React",
+				introFluid:
+					"Crio sistemas web, conecto dispositivos e automatizo tarefas repetitivas. Nos meus projetos, também cuido da infraestrutura.",
+				bio: "No <pos>Parió</pos>, integrei a emissão de notas fiscais. Na <office>Eloo Perícias</office>, automatizei a coleta de dados.",
 				taglines: ["Full-Stack Developer", ".NET + React", "Above and Beyond"],
 				introduction:
 					"Desenvolvo sistemas web, integrações e automações para empresas.",

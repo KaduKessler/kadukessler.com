@@ -1,17 +1,19 @@
-import { useEffect } from "react";
+import { type RefObject, useEffect, useRef } from "react";
+
 import { useLocation } from "react-router-dom";
-import { About } from "@/components/sections/about";
-import { Contact } from "@/components/sections/contact";
+import { Closing, Signature, Tools } from "@/components/dev/editions";
+import { Ambient } from "@/components/dev/explore";
+import { PersonalAbout } from "@/components/dev/personal-about";
 import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
-import { Footer } from "@/components/sections/footer";
-import { Hero } from "@/components/sections/hero";
+
+import { OriginHero } from "@/components/sections/origin-hero";
 import { Projects } from "@/components/sections/projects";
-import { Stack } from "@/components/sections/stack";
 import { Background } from "@/components/ui/background";
 import { FloatingNav } from "@/components/ui/floating-nav";
 import { PageMetadata } from "@/components/ui/page-metadata";
 import { BackToTop, ScrollProgress } from "@/components/ui/scroll-utils";
+import { useHomeMotion } from "@/components/ui/use-home-motion";
 import { scrollBehavior } from "@/lib/scroll";
 
 const personJsonLd = {
@@ -42,29 +44,46 @@ const personJsonLd = {
 
 export function Home() {
 	const { hash } = useLocation();
-
+	const main = useRef<HTMLElement>(null);
 	useEffect(() => {
 		if (!hash) return;
 		const el = document.getElementById(hash.replace("#", ""));
-		el?.scrollIntoView({ behavior: scrollBehavior() });
+		if (!el) return;
+		let cancelled = false;
+		// Wait for the fonts so the section lands where it will stay.
+		void document.fonts.ready.then(() => {
+			if (!cancelled) el.scrollIntoView({ behavior: scrollBehavior() });
+		});
+		return () => {
+			cancelled = true;
+		};
 	}, [hash]);
 
 	return (
-		<main className="relative mx-auto flex max-w-2xl flex-col gap-12 px-4 pt-32 pb-16 sm:px-6 md:gap-14 md:pt-40 md:pb-24">
+		<main
+			ref={main}
+			data-edition="author"
+			data-subtle
+			data-fluid
+			data-refined
+			data-origin
+			className="relative mx-auto flex max-w-2xl flex-col gap-12 px-4 pt-32 pb-16 sm:px-6 md:gap-14 md:pt-40 md:pb-24"
+		>
 			<PageMetadata />
 			<script type="application/ld+json">{JSON.stringify(personJsonLd)}</script>
 			<Background />
+			<Ambient />
 			<ScrollProgress />
-			<FloatingNav />
-
-			<Hero />
+			<FloatingNav refined />
+			<HomeMotion fluid main={main} />
+			<OriginHero subtle fluid />
 
 			<div id="projects">
-				<Projects />
+				<Projects spotlight demos />
 			</div>
 
 			<div id="about">
-				<About />
+				<PersonalAbout mode={1} subtle />
 			</div>
 
 			<div id="experience">
@@ -76,15 +95,26 @@ export function Home() {
 			</div>
 
 			<div id="stack">
-				<Stack />
+				<Tools />
 			</div>
 
 			<div id="contact">
-				<Contact />
+				<Closing author />
 			</div>
-			<Footer />
+			<Signature />
 
 			<BackToTop />
 		</main>
 	);
+}
+
+function HomeMotion({
+	main,
+	fluid,
+}: {
+	main: RefObject<HTMLElement | null>;
+	fluid: boolean;
+}) {
+	useHomeMotion(main, fluid);
+	return null;
 }

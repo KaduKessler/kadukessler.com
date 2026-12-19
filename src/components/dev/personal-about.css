@@ -1,0 +1,349 @@
+main[data-edition] .personal {
+	& .interest-art {
+		width: 100%;
+		border-radius: 8px;
+		display: block;
+	}
+	& .hobby-row {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 12px;
+	}
+	& .hobby-row button {
+		padding: 4px;
+		border-radius: 11px;
+		font-size: 0.83rem;
+		background: transparent;
+		color: var(--muted-foreground);
+		border: 1px solid transparent;
+	}
+	& .hobby-row button[aria-pressed="true"] {
+		border-color: var(--muted-foreground);
+		color: var(--foreground);
+		background: var(--card);
+	}
+	& .hobby-row button span {
+		display: flex;
+		gap: 0.35rem;
+		align-items: center;
+		justify-content: center;
+		margin: 0.6rem 0 0.25rem;
+	}
+	& .hobby-row button:not(:hover, [aria-pressed="true"]) .interest-art {
+		filter: saturate(0.55);
+	}
+	& .hobbies p,
+	& .desk p {
+		font-size: 0.92rem;
+		line-height: 1.65;
+		min-height: 3.3em;
+		margin-top: 1rem;
+		color: color-mix(in srgb, var(--foreground) 82%, transparent);
+	}
+	& .interest-anchor {
+		position: relative;
+		display: inline-block;
+	}
+	& .interest-word {
+		position: relative;
+		font-weight: 550;
+		color: var(--foreground);
+		text-decoration: underline dotted;
+		text-underline-offset: 5px;
+		text-decoration-color: var(--muted-foreground);
+	}
+	& .interest-word:is(:hover, [aria-expanded="true"]) {
+		background: none;
+		text-decoration-style: solid;
+	}
+	& .peek {
+		position: absolute;
+		bottom: calc(100% + 9px);
+		left: 50%;
+		translate: -50% 0;
+		display: none;
+		width: min(208px, 80vw);
+		text-align: left;
+		line-height: 1.3;
+		background: var(--card);
+		padding: 5px;
+		border-radius: 12px;
+		border: 1px solid var(--border);
+		box-shadow: 0 7px 24px #0003;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		pointer-events: none;
+		z-index: 5;
+	}
+	& .peek[data-open] {
+		display: block;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		pointer-events: auto;
+	}
+	& .peek::before {
+		content: "";
+		position: absolute;
+		inset: 100% 0 auto;
+		height: 12px;
+	}
+	& .peek[data-below] {
+		top: calc(100% + 9px);
+		bottom: auto;
+	}
+	& .peek[data-below]::before {
+		top: auto;
+		bottom: 100%;
+	}
+	& .tech-peek a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 10px 8px;
+		font-size: 0.88rem;
+		font-weight: 500;
+		border-radius: 7px;
+	}
+	& .tech-peek a:is(:hover, :focus-visible) {
+		background: var(--muted);
+	}
+	& .peek strong,
+	& .peek small {
+		display: block;
+		margin: 6px 6px 4px;
+		font-size: 0.85rem;
+		text-wrap: balance;
+	}
+	& .peek small {
+		font-size: 0.75rem;
+		font-weight: 400;
+		color: var(--muted-foreground);
+	}
+	& .hobbies p strong {
+		display: block;
+		color: var(--foreground);
+		text-wrap: balance;
+		font-size: 1rem;
+	}
+	& .desk-scene {
+		position: relative;
+		background:
+			radial-gradient(ellipse at 48% 43%, #a391d522, transparent 68%),
+			var(--card);
+		border: 1px solid var(--border);
+		border-radius: 16px;
+	}
+	& .desk-scene > svg {
+		display: block;
+		width: 100%;
+	}
+	& .desk-scene button {
+		position: absolute;
+		translate: -50% -50%;
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		background: transparent;
+	}
+	& .desk-scene button span {
+		display: grid;
+		place-items: center;
+		width: 23px;
+		height: 23px;
+		background: #19191fe6;
+		color: white;
+		border-radius: 50%;
+		border: 1px solid #ffffff99;
+		box-shadow: 0 0 0 4px #ffffff14;
+		font: 16px monospace;
+	}
+	& .desk-scene button[aria-pressed="true"] span {
+		background: #ffdfba;
+		color: #242022;
+		transform: scale(1.15);
+	}
+	& .desk p strong {
+		color: var(--foreground);
+		margin-right: 0.4rem;
+	}
+	@media (width < 540px) {
+		& .hobby-row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 8px;
+		}
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.desk-scene button span,
+	main[data-edition] .personal .hobby-row .interest-art {
+		transition:
+			transform 0.22s ease-out,
+			filter 0.22s ease-out;
+	}
+	main[data-edition] .personal .peek {
+		transition:
+			opacity 0.17s cubic-bezier(0.23, 1, 0.32, 1),
+			transform 0.17s cubic-bezier(0.23, 1, 0.32, 1),
+			visibility 0.17s,
+			display 0.17s allow-discrete;
+	}
+	@starting-style {
+		main[data-edition] .personal .peek[data-open] {
+			opacity: 0;
+			transform: translateY(4px);
+		}
+	}
+	.disc {
+		transform-origin: 85px 52px;
+	}
+	:is(.peek, .hobby-row button:hover, .hobby-row button[aria-pressed="true"])
+		.disc {
+		animation: vinyl 3s linear 1;
+	}
+}
+@keyframes vinyl {
+	to {
+		transform: rotate(360deg);
+	}
+}
+main[data-edition] .personal {
+	& .music-peek {
+		width: min(262px, 85vw);
+		padding: 12px;
+	}
+	& .spotify-preview {
+		position: relative;
+		display: grid;
+		gap: 10px;
+		text-align: left;
+		line-height: 1.35;
+	}
+	& .hobbies > span.spotify-preview {
+		margin-top: 1rem;
+	}
+	& .song-source,
+	& .song-data {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+	}
+	& .song-source {
+		font-size: 0.76rem;
+		font-weight: 500;
+		color: var(--muted-foreground);
+	}
+	& .spotify-open {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		justify-content: flex-end;
+		border-radius: 5px;
+	}
+	& .spotify-open:focus-visible {
+		outline: 2px solid var(--foreground);
+		outline-offset: 4px;
+	}
+	& .spotify-open:hover svg {
+		translate: 1px -1px;
+	}
+	& .playing-bars {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		height: 12px;
+	}
+	& .playing-bars i {
+		width: 2px;
+		height: 10px;
+		background: #1db954;
+		border-radius: 1px;
+	}
+	& .playing-bars i:nth-child(2) {
+		height: 6px;
+		animation-delay: -0.28s;
+	}
+	& .playing-bars i:last-child {
+		animation-delay: -0.16s;
+	}
+	& .song-source svg {
+		color: #1db954;
+	}
+
+	& .song-data {
+		height: 58px;
+		min-width: 0;
+	}
+	& .album-slot {
+		display: block;
+		flex: 0 0 54px;
+		height: 54px;
+		border-radius: 6px;
+		background: var(--muted);
+	}
+	& .song-placeholder {
+		width: 65%;
+		height: 32px;
+		background: linear-gradient(
+			var(--muted) 0 38%,
+			transparent 38% 65%,
+			var(--muted) 65%
+		);
+	}
+	& .song-data > span:last-child {
+		min-width: 0;
+	}
+	& .song-data img {
+		border-radius: 6px;
+		flex: none;
+	}
+	& .song-data strong,
+	& .song-data small {
+		display: block;
+		overflow-wrap: anywhere;
+		margin: 0;
+		font-size: 0.86rem;
+		font-weight: 600;
+	}
+	& .song-data strong {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
+	& .song-data small {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-size: 0.77rem;
+		font-weight: 400;
+		margin-top: 3px;
+		color: var(--muted-foreground);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.playing-bars i {
+		animation: music-level 0.52s ease-in-out alternate infinite;
+	}
+	.tech-peek a svg,
+	.spotify-open svg {
+		transition: translate 0.16s ease-out;
+	}
+	.tech-peek a:hover svg {
+		translate: 1px -1px;
+	}
+}
+@keyframes music-level {
+	to {
+		transform: scaleY(0.35);
+	}
+}
+
+main[data-edition] .interest-anchor:focus-within .peek:has(a:focus-visible),
+main[data-edition] .interest-word:focus-visible + .peek {
+	transition: none;
+}

@@ -1,0 +1,65 @@
+.ambient {
+	position: fixed;
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(
+			circle,
+			color-mix(in srgb, var(--foreground) 32%, transparent) 1.25px,
+			transparent 1.5px
+		)
+		0 0 / 22px 22px;
+	mask-image: radial-gradient(
+		circle 155px at var(--x) var(--y),
+		black,
+		transparent
+	);
+	transition: opacity 0.22s;
+}
+
+main[data-subtle] .zone {
+	cursor: pointer;
+	font-variant-numeric: tabular-nums;
+}
+main[data-subtle] .zone:hover {
+	color: var(--foreground);
+}
+
+main[data-subtle] #education img {
+	filter: grayscale(1);
+}
+main[data-subtle] #education .card-elevated:is(:focus-within, :hover) img {
+	filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+	main[data-subtle] #education img,
+	main[data-subtle] .origin-panel > div > svg {
+		transition:
+			transform 0.18s ease-out,
+			filter 0.2s ease-out,
+			background-color 0.15s;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		main[data-subtle] .origin-panel > div:hover > svg {
+			transform: translateY(-2px);
+		}
+		main[data-subtle] .social a:hover svg {
+			transform: translate(2px, -2px);
+		}
+	}
+	main[data-subtle] #experience ol li:first-child > span:first-child {
+		animation: active-dot 2s ease-out 2;
+	}
+}
+@keyframes active-dot {
+	to {
+		box-shadow: 0 0 0 8px transparent;
+	}
+	from {
+		box-shadow: 0 0 0 0 #10b98144;
+	}
+}
+main[data-subtle] > div.fixed > nav {
+	position: relative;
+}

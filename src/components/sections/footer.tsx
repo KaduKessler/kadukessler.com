@@ -10,7 +10,7 @@ export function Footer() {
 		<SectionReveal delay={0.15}>
 			<footer className="mt-8 border-t border-border/40 py-10">
 				<div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-					<p className="text-xs text-muted-foreground/60">
+					<p className="text-xs text-muted-foreground">
 						{/* Single text-node children throughout (template
 						literals instead of adjacent {"expr"} + literal text):
 						the prerendered HTML (scripts/prerender.mjs) merges

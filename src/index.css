@@ -302,6 +302,44 @@ body {
 	}
 }
 
+/* Home cards carry a replay button beside the link (a button can't sit
+   inside a link). The wrapper lifts instead of the card, so the button
+   rises with it, and hovering the button still lights up the card. */
+@media (hover: hover) and (pointer: fine) {
+	.card-shell {
+		will-change: transform;
+		transition: transform 320ms var(--ease-out);
+	}
+	.card-shell:hover {
+		transform: translateY(-3px);
+	}
+	.card-shell > .card-elevated.card-elevated:hover {
+		transform: none;
+	}
+	.card-shell:hover > .card-elevated {
+		border-color: color-mix(
+			in oklab,
+			var(--card-accent, var(--muted-foreground)) 45%,
+			transparent
+		);
+	}
+	.card-shell:hover > .card-elevated::before {
+		opacity: 1;
+	}
+	.card-shell:hover > .card-elevated .arrow-accent {
+		transform: translateX(2px);
+		color: var(--card-accent, var(--foreground));
+	}
+	.dark .card-shell:hover > .card-elevated {
+		box-shadow:
+			0 10px 28px rgba(0, 0, 0, 0.5),
+			inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	}
+	.card-shell > .card-elevated.card-elevated:active {
+		transform: scale(0.995);
+	}
+}
+
 .card-elevated:not([class*="size-"]):active {
 	transform: translateY(-1px) scale(0.995);
 	transition-duration: 120ms;
@@ -330,7 +368,10 @@ body {
 	}
 
 	.card-elevated:hover,
-	.card-elevated:active {
+	.card-elevated:active,
+	.card-shell,
+	.card-shell:hover,
+	.card-shell > .card-elevated.card-elevated:active {
 		transform: none;
 	}
 
@@ -498,4 +539,58 @@ nav:has([aria-controls="mobile-nav-menu"]:focus-visible) + #mobile-nav-menu {
 
 body:has(nav button:focus-visible) {
 	transition: none;
+}
+
+/* Copy-email button, shared by the hero panel and the closing section. */
+button.copy-email {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	transition:
+		color 150ms ease-out,
+		transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+button.copy-email:active {
+	transform: scale(0.94);
+}
+button.copy-email svg {
+	grid-area: 1 / 1;
+	width: 17px;
+	height: 17px;
+	color: currentColor;
+	opacity: 0;
+	transform: scale(0.5);
+	filter: blur(2px);
+	transition:
+		opacity 150ms ease-out,
+		transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+		filter 150ms ease-out;
+}
+button.copy-email svg[data-shown] {
+	opacity: 1;
+	transform: none;
+	filter: none;
+}
+@media (hover: hover) and (pointer: fine) {
+	button.copy-email:hover {
+		color: var(--foreground);
+	}
+}
+button.copy-email:focus-visible {
+	color: var(--foreground);
+	outline: 2px solid var(--ring);
+	outline-offset: -3px;
+}
+button.copy-email[data-status="ok"] {
+	color: #047857;
+}
+.dark button.copy-email[data-status="ok"] {
+	color: #6ee7b7;
 }

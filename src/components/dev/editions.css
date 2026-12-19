@@ -1,0 +1,338 @@
+main[data-edition] {
+	& > div[id] {
+		scroll-margin-top: 85px;
+	}
+	& section > h2 {
+		font-size: 1.48rem;
+		font-weight: 600;
+		letter-spacing: -0.045em;
+	}
+	& :where(#projects) .card-elevated p {
+		color: color-mix(in srgb, var(--foreground) 78%, transparent);
+		line-clamp: unset;
+		-webkit-line-clamp: unset;
+	}
+	& #projects [title]::after {
+		content: " ↗";
+		font-size: 0.85em;
+		color: var(--muted-foreground);
+	}
+	& #projects a:hover [title]::after {
+		color: var(--foreground);
+	}
+	& #experience ol::before {
+		content: "";
+		position: absolute;
+		inset: 10px auto 0 -1px;
+		width: 1px;
+		background: linear-gradient(#10b981, transparent);
+		transform-origin: top;
+	}
+	& #experience ol li:first-child {
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--border);
+	}
+	& #education .card-elevated {
+		background: transparent;
+		border: 0;
+		border-bottom: 1px solid var(--border);
+		border-radius: 0;
+		padding: 0 0 1rem;
+		box-shadow: none;
+		transform: none;
+	}
+	& #education .card-elevated:hover {
+		border-color: var(--muted-foreground);
+	}
+	& .edition-block {
+		display: grid;
+		gap: 1.35rem;
+	}
+	& .edition-copy {
+		display: grid;
+		gap: 1rem;
+		line-height: 1.72;
+		font-size: 0.96rem;
+		color: color-mix(in srgb, var(--foreground) 83%, transparent);
+	}
+	& .lead {
+		font-size: clamp(1.45rem, 5vw, 2rem);
+		letter-spacing: -0.045em;
+		font-weight: 500;
+		line-height: 1.15;
+		color: var(--foreground);
+		text-wrap: balance;
+	}
+	& :is(.social, .social a, .signature button, .signature span) {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	& .edition-block h3 {
+		font: 0.77rem var(--font-mono, monospace);
+		color: var(--muted-foreground);
+		margin-bottom: 0.65rem;
+	}
+	& .edition-block button,
+	.signature button {
+		cursor: pointer;
+	}
+	& .edition-block button:not(.copy-email):hover {
+		background: var(--border);
+	}
+	& .edition-block button[aria-pressed="true"] {
+		background: var(--foreground);
+		color: var(--background);
+	}
+	.social a {
+		font-size: 0.9rem;
+		min-height: 36px;
+	}
+	.social a:hover,
+	.address a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	& .closing p,
+	.signature {
+		color: var(--muted-foreground);
+	}
+	& .address {
+		position: relative;
+		font-size: clamp(1rem, 5vw, 1.6rem);
+		font-weight: 550;
+		letter-spacing: -0.035em;
+	}
+	& .address button {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border: 1px solid var(--border);
+		border-radius: 50%;
+	}
+	& .address span {
+		position: absolute;
+		top: 100%;
+		font: 0.75rem var(--font-mono, monospace);
+		letter-spacing: 0;
+	}
+	& .social {
+		gap: 1.4rem;
+	}
+	& .signature button {
+		width: 100%;
+		border-top: 1px solid var(--border);
+		padding: 1.75rem 0 3rem;
+		font-size: 0.8rem;
+	}
+	& .signature span {
+		margin-left: auto;
+	}
+	& .signature button > svg {
+		width: 28px;
+		color: var(--foreground);
+	}
+}
+main[data-edition="author"] {
+	& .closing {
+		padding-top: 1.5rem;
+	}
+	& .closing h2 {
+		font-size: clamp(2rem, 8vw, 3.35rem);
+		line-height: 1.08;
+		letter-spacing: -0.06em;
+	}
+	& .closing h2::after {
+		display: none;
+	}
+	& #projects section > .grid > div:first-child [title] {
+		font-size: 1.35rem;
+		letter-spacing: -0.045em;
+	}
+	& #projects section > .grid > div:first-child .card-elevated {
+		border-color: #ff985155;
+	}
+	@media (width >= 640px) {
+		& #projects section > .grid > div:is(:first-child, :last-child) {
+			grid-column: 1 / -1;
+		}
+		&
+			#projects
+			section
+			> .grid
+			> div:is(:first-child, :last-child)
+			.card-elevated {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			align-items: center;
+		}
+		& #projects section > .grid > div:is(:first-child, :last-child) button {
+			margin: 0;
+			top: auto;
+			bottom: 0;
+		}
+		& #projects section > .grid > div:first-child .demo-wrap {
+			order: 1;
+		}
+		& #projects section > .grid > div:first-child button {
+			right: 50%;
+		}
+		& #projects section > .grid > div:first-child [title] {
+			padding: 0;
+		}
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	main[data-edition] {
+		& .edition-block :is(button, svg):not(.copy-email, .copy-email *),
+		& .signature button svg {
+			transition:
+				background-color 0.18s,
+				color 0.18s,
+				transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+		}
+		@media (hover: hover) and (pointer: fine) {
+			& .signature button:hover > svg {
+				transform: skewX(-10deg) scale(1.1);
+			}
+			& .edition-block :is(button:not(.copy-email), a, span):hover > svg {
+				transform: translateY(-2px);
+			}
+		}
+		& .edition-block button:not(.copy-email):active {
+			transition-duration: 100ms;
+			transform: scale(0.97);
+		}
+	}
+	@supports (animation-timeline: view()) {
+		main[data-edition] #experience ol::before {
+			animation: trace-line linear both;
+			animation-timeline: view();
+			animation-range: entry 0% exit 40%;
+		}
+	}
+}
+@keyframes trace-line {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+.mode,
+.tags {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.mode {
+	width: fit-content;
+	padding: 4px;
+	border: 1px solid var(--border);
+	border-radius: 13px;
+}
+.mode button,
+.tags > * {
+	font-size: 0.82rem;
+	border-radius: 9px;
+	padding: 10px;
+}
+.tags {
+	flex-wrap: wrap;
+	margin: 1rem 0;
+}
+.tags > * {
+	background: var(--muted);
+	font-family: monospace;
+}
+
+.stack-logos {
+	/* Flex instead of grid so a short last row sits centred, not left. */
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	row-gap: 24px;
+}
+.stack-logos li {
+	flex: 0 0 calc(100% / 7);
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	font-size: 11px;
+	white-space: nowrap;
+	color: var(--muted-foreground);
+}
+@media (hover: hover) and (pointer: fine) {
+	.stack-logos li:hover {
+		color: var(--foreground);
+	}
+	.stack-logos li:hover svg {
+		color: var(--tone);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.stack-logos li {
+			transition: color 0.18s ease-out;
+		}
+		.stack-logos li:hover svg {
+			transform: translateY(-2px);
+		}
+	}
+}
+@media (max-width: 600px) {
+	.stack-logos li {
+		flex-basis: 25%;
+	}
+}
+@media (max-width: 365px) {
+	.stack-logos li {
+		flex-basis: calc(100% / 3);
+	}
+}
+main[data-subtle] .closing {
+	justify-items: center;
+	text-align: center;
+	padding-block: 18px;
+	gap: 12px;
+}
+main[data-subtle] .closing h2 {
+	font-size: clamp(28px, 6vw, 42px);
+	line-height: 1.15;
+}
+main[data-subtle] .closing .address {
+	align-items: center;
+	display: grid;
+	width: 100%;
+	grid-template-columns: 1fr auto 1fr;
+	gap: 0;
+	font-size: clamp(15px, 4.4vw, 24px);
+	font-weight: 500;
+}
+main[data-subtle] .address a {
+	grid-column: 2;
+}
+main[data-subtle] .address button {
+	width: 36px;
+	height: 36px;
+	border: 0;
+	border-radius: 6px;
+}
+main[data-subtle] .address span {
+	position: static;
+	grid-column: 1 / -1;
+	min-height: 20px;
+	line-height: 20px;
+	color: var(--muted-foreground);
+}
+main[data-subtle] .social {
+	justify-content: center;
+	gap: 1.1rem;
+	color: var(--muted-foreground);
+}
+main[data-subtle] .signature button {
+	padding-block: 0.5rem 1.25rem;
+	border: 0;
+}

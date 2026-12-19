@@ -71,10 +71,25 @@ export function BackToTop() {
 	}, [isVisible]);
 
 	useEffect(() => {
-		const onScroll = () => setIsVisible(window.scrollY > 400);
-		onScroll();
-		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => window.removeEventListener("scroll", onScroll);
+		// A page can carry its own way back to the top (marked with
+		// data-back-to-top); while it is on screen this button would be a
+		// second copy of it, so it steps aside.
+		let pageLinkInView = false;
+		const update = () => setIsVisible(window.scrollY > 400 && !pageLinkInView);
+		const pageLink = document.querySelector("[data-back-to-top]");
+		const observer = pageLink
+			? new IntersectionObserver(([entry]) => {
+					pageLinkInView = entry.isIntersecting;
+					update();
+				})
+			: null;
+		if (pageLink) observer?.observe(pageLink);
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		return () => {
+			observer?.disconnect();
+			window.removeEventListener("scroll", update);
+		};
 	}, []);
 
 	const scrollToTop = () => {

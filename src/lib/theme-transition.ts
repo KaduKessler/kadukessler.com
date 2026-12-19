@@ -44,6 +44,10 @@ export function applyTheme(theme: "dark" | "light") {
 	}
 }
 
+let activeTransition:
+	| { change: ViewTransition; fx: ThemeFx; commit: () => void }
+	| undefined;
+
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 /**
@@ -56,18 +60,32 @@ export function runThemeTransition(
 	fx: ThemeFx = getThemeFx(),
 ) {
 	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	if (activeTransition) {
+		activeTransition.commit();
+		activeTransition.change.skipTransition();
+		document.documentElement.classList.remove(`vt-${activeTransition.fx}`);
+		activeTransition = undefined;
+		apply();
+		return;
+	}
 	if (!document.startViewTransition || reduced || fx === "instant") {
 		apply();
 		return;
 	}
-
 	const root = document.documentElement;
 	root.classList.add(`vt-${fx}`);
-	const transition = document.startViewTransition(apply);
+	let applied = false;
+	const commit = () => {
+		if (applied) return;
+		applied = true;
+		apply();
+	};
+	const transition = document.startViewTransition(commit);
+	activeTransition = { change: transition, fx, commit };
 
 	transition.ready
 		.then(() => {
-			if (fx === "fade") return;
+			if (fx === "fade" || activeTransition?.change !== transition) return;
 			const { innerWidth: w, innerHeight: h } = window;
 			const keyframes: Record<
 				Exclude<ThemeFx, "fade" | "instant">,
@@ -81,15 +99,15 @@ export function runThemeTransition(
 							Math.max(origin.y, h - origin.y),
 						)}px at ${origin.x}px ${origin.y}px)`,
 					],
-					duration: 550,
+					duration: 250,
 				},
 				diagonal: {
 					clipPath: ["polygon(0 0, 0 0, 0 0)", "polygon(0 0, 260% 0, 0 260%)"],
-					duration: 600,
+					duration: 250,
 				},
 				vertical: {
 					clipPath: ["inset(0 0 100% 0)", "inset(0 0 0 0)"],
-					duration: 500,
+					duration: 250,
 				},
 			};
 			const k = keyframes[fx as keyof typeof keyframes];
@@ -104,5 +122,11 @@ export function runThemeTransition(
 		})
 		.catch(() => {});
 
-	transition.finished.finally(() => root.classList.remove(`vt-${fx}`));
+	void transition.finished
+		.catch(() => {})
+		.finally(() => {
+			if (activeTransition?.change !== transition) return;
+			activeTransition = undefined;
+			root.classList.remove(`vt-${fx}`);
+		});
 }

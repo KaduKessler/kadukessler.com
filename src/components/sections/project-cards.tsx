@@ -3,6 +3,7 @@ import {
 	ExternalLink,
 	FolderGit2,
 	Lock,
+	RotateCcw,
 	SquareArrowOutUpRight,
 } from "lucide-react";
 import { useState } from "react";
@@ -12,7 +13,9 @@ import { FadeInImage } from "@/components/ui/fade-in-image";
 import { LanguageReveal } from "@/components/ui/language-reveal";
 import { projectAccent } from "@/lib/project-accents";
 import type { ProjectMeta } from "@/lib/projects";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
+import { hasDemo, ProjectDemo } from "./project-demo";
 
 export function formatPeriod(project: ProjectMeta, present: string) {
 	return `${project.periodStart} — ${project.periodEnd ?? present}`;
@@ -151,36 +154,64 @@ function ProjectThumbnail({
 
 /** Home card: cover, title and one line. Tags, type, period and badges stay
  *  on the project page and the full list. */
-export function MinimalCard({ project }: { project: ProjectMeta }) {
+export function MinimalCard({
+	project,
+	demos = false,
+}: {
+	project: ProjectMeta;
+	demos?: boolean;
+}) {
 	const { t } = useTranslation();
 
+	const [play, replay] = useState(0);
+	const reduced = usePrefersReducedMotion();
+	const animated = demos && hasDemo(project.slug);
 	return (
-		<Link
-			to={`/projects/${project.slug}`}
-			style={accentStyle(project)}
-			className="card-elevated group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
-		>
-			<ProjectThumbnail
-				project={project}
-				aspectClassName="aspect-video"
-				logoPadding="p-6"
-			/>
+		<div className="card-shell relative h-full">
+			<Link
+				to={`/projects/${project.slug}`}
+				style={accentStyle(project)}
+				className="card-elevated group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
+			>
+				{animated ? (
+					<ProjectDemo slug={project.slug} play={play} />
+				) : (
+					<ProjectThumbnail
+						project={project}
+						aspectClassName="aspect-video"
+						logoPadding="p-6"
+					/>
+				)}
 
-			<div className="flex flex-1 flex-col gap-1 p-4">
-				<span
-					title={project.title}
-					className="line-clamp-1 break-words text-[15px] font-semibold text-foreground"
+				<div className="flex flex-1 flex-col gap-1 p-4">
+					<span
+						title={project.title}
+						className={cn(
+							"line-clamp-1 break-words text-[15px] font-semibold text-foreground",
+							animated && !reduced && "pr-7",
+						)}
+					>
+						{project.title}
+					</span>
+					<p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
+						{project.cardSummary ?? project.summary}
+					</p>
+					<span className="sr-only">
+						<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
+					</span>
+				</div>
+			</Link>
+			{animated && !reduced && (
+				<button
+					type="button"
+					className="absolute right-1 top-0 mt-[56.25%] grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground hover:text-foreground"
+					aria-label={`${t("hero.replay")} ${project.title}`}
+					onClick={() => replay((n) => n + 1)}
 				>
-					{project.title}
-				</span>
-				<p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
-					{project.cardSummary ?? project.summary}
-				</p>
-				<span className="sr-only">
-					<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
-				</span>
-			</div>
-		</Link>
+					<RotateCcw size={14} />
+				</button>
+			)}
+		</div>
 	);
 }
 

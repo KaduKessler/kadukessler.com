@@ -13,14 +13,23 @@ import { getAllProjects } from "@/lib/projects";
 
 const HOME_LIMIT = 6;
 
-export function Projects() {
+export function Projects({
+	demos = false,
+	spotlight = false,
+}: {
+	spotlight?: boolean;
+	demos?: boolean;
+}) {
 	const { t, i18n } = useTranslation();
 	const lang = i18n.language.startsWith("pt") ? "pt" : "en";
 	const allProjects = useMemo(() => getAllProjects(lang), [lang]);
 
 	if (allProjects.length === 0) return null;
 
-	const featured = allProjects.find((p) => p.featured) ?? allProjects[0];
+	const featured =
+		((spotlight && allProjects.find((p) => p.slug === "pdv-fiscal")) ||
+			allProjects.find((p) => p.featured)) ??
+		allProjects[0];
 	const shown = [
 		featured,
 		...allProjects.filter((p) => p.slug !== featured.slug),
@@ -37,7 +46,7 @@ export function Projects() {
 				<Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2" delay={0.05}>
 					{shown.map((project) => (
 						<StaggerItem key={project.slug}>
-							<MinimalCard project={project} />
+							<MinimalCard demos={demos} project={project} />
 						</StaggerItem>
 					))}
 				</Stagger>

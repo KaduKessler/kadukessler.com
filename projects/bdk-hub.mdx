@@ -6,11 +6,11 @@ type:
   en: "Personal project"
   pt: "Projeto pessoal"
 summary:
-  en: "Discord community hub running on my VPS, bringing watch-together rooms, member profiles, and administration into one site. I develop and operate the web app, API, bots, and infrastructure."
-  pt: "Hub de uma comunidade do Discord em produção na minha VPS, reunindo salas para assistir junto, perfis e administração em um site. Desenvolvo e opero a aplicação web, API, bots e infraestrutura."
+  en: "I built a hub for a Discord community with watch parties, member profiles and moderation tools. I maintain the web app, API and bots."
+  pt: "Criei um espaço para uma comunidade do Discord assistir a vídeos em grupo, acompanhar perfis e moderar salas. Mantenho a aplicação web, a API e os bots."
 cardSummary:
-  en: "Watch-together rooms and member profiles, running on my own VPS."
-  pt: "Salas para assistir junto e perfis de membros, em produção na minha VPS."
+  en: "Shared viewing rooms and member profiles for a Discord community."
+  pt: "Salas de transmissão e perfis para uma comunidade do Discord."
 periodStart: "10.2024"
 status: "private"
 stack: ["TypeScript", "React", "TanStack Router", "Hono", "Drizzle", "PostgreSQL", "LiveKit", "discord.js", "Docker"]
@@ -27,27 +27,24 @@ draft: false
 contentEn: |
   ## Outcome and my contribution
 
-  The community uses one site for watch-together rooms and member profiles, with access restricted to Discord server members. I build and operate the web app, API, bots, and infrastructure, including automatic deployment and daily database backups.
+  Members can watch multiple streams together, control the volume of each one and invite friends to private rooms. I built the web app, API and bots and manage releases.
 
   ## Context
 
   I run a small Discord server for friends. It started as a bot and grew into one site that gathers everything the community uses: login with the Discord account, restricted to server members, and a set of apps on top of it.
-
-  Runs in production on my own VPS, behind a reverse proxy.
 
   ## What I built
 
   - Watch-together rooms (open or private, with invite and moderation): several screens at once, camera inline or separate, stereo sound, per-person volume, grid and spotlight layouts, fullscreen and a quality meter. Video and audio go through LiveKit (SFU), so each broadcaster uploads once and the server distributes it
   - Server-side checks on what each screen sends, with a 720p limit that unlocks 1080p for members who use the server tag
   - Member profile with role, messages, call hours, personal records and badges with levels, progress and a celebration when one goes up
-  - Music bot (Bardo) in the same monorepo, controlled by Discord commands: voice-only, with a fleet of up to 3 bots sharing one Lavalink so several rooms can play at the same time
+  - Bardo, a Discord music bot that plays music in multiple voice rooms at once
   - Read-only Discord bot that records messages, calls, roles and the tag; badges are recalculated from that history, with a terminal tool that proves the two calculation paths match
   - Minecraft page showing server status and Java and Bedrock addresses, shown only when a server is configured
-  - Admin panel restricted by Discord ID: people search, manual badges, badge editing, live rooms, instant settings, site-wide notice, badge recalculation and database backup, with every change logged
+  - Moderation tools for managing badges, rooms and announcements, with an audit trail
   - Usage tab in the admin with a timeline of the watch-together rooms, a single visitor entry on one centered poster, and installable app icons
   - Sign-in that works right after someone joins the server, without waiting for the member cache to refresh
-  - pnpm monorepo (web, API, bot, db, shared) with Biome and type checks in CI, versioned releases by tag, GitHub Container Registry images and automatic deploy
-  - Daily database backup, kept for 7 days on the server and sent encrypted to Google Drive
+  - Automated checks and releases for the application and bots
 
   ![Empty room with broadcast, camera, people and room controls](/images/projects/bdk-hub-sala.webp)
   ![Member profile with role, stats, pinned badges and personal records](/images/projects/bdk-hub-perfil.webp)
@@ -57,7 +54,7 @@ contentEn: |
 
   ## Focus
 
-  Running a real multi-service system for real users: real-time media, background processing, access control and operations (backups, releases, deploy), not just the interface.
+  Keeping video calls responsive while processing community activity in the background and managing permissions.
 
   ## Note
 
@@ -65,27 +62,24 @@ contentEn: |
 contentPt: |
   ## Resultado e minha participação
 
-  A comunidade usa um site para salas de transmissão e perfis de membros, com acesso restrito aos participantes do servidor Discord. Desenvolvo e opero a aplicação web, API, bots e infraestrutura, incluindo deploy automático e backups diários do banco.
+  Os membros podem acompanhar várias transmissões, controlar o volume de cada uma e convidar amigos para salas privadas. Desenvolvi a aplicação web, a API e os bots e cuido das atualizações.
 
   ## Contexto
 
   Eu mantenho um servidor de Discord de amigos. Começou como um bot e virou um site que reúne tudo que a comunidade usa: login com a conta do Discord, restrito aos membros do servidor, e um conjunto de aplicações em cima disso.
-
-  Roda em produção numa VPS própria, atrás de um proxy reverso.
 
   ## O que construí
 
   - Salas para assistir junto (abertas ou privativas, com convite e moderação): várias telas ao mesmo tempo, câmera no balão ou separada, som estéreo, volume por pessoa, grade e destaque, tela cheia e medidor de qualidade. Vídeo e áudio passam pelo LiveKit (SFU), então cada transmissor envia uma vez e o servidor distribui
   - Conferência no servidor do que cada tela envia, com limite de 720p que libera 1080p para quem usa a tag do servidor
   - Perfil do membro com cargo, mensagens, horas em call, recordes pessoais e medalhas com nível, progresso e comemoração quando uma sobe
-  - Bot de música (Bardo) no mesmo monorepo, controlado por comandos do Discord: só voz, com uma frota de até 3 bots que dividem um Lavalink para várias salas tocarem ao mesmo tempo
+  - Bardo, bot de música do Discord que toca em várias salas de voz ao mesmo tempo
   - Bot do Discord somente leitura que registra mensagens, calls, cargos e a tag; as medalhas são recalculadas a partir desse histórico, com uma ferramenta de terminal que prova que os dois caminhos de cálculo batem
   - Página de Minecraft com estado do servidor e endereços Java e Bedrock, exibida só quando há servidor configurado
-  - Painel de administração restrito por ID do Discord: busca de pessoas, medalhas manuais, edição de medalhas, salas ao vivo, ajustes na hora, aviso no topo do site, recálculo de medalhas e backup do banco, com toda mudança registrada
+  - Ferramentas para moderar salas, editar medalhas e publicar avisos, com histórico de alterações
   - Aba de uso no admin com a linha do tempo das salas para assistir junto, entrada de visitante unificada num cartaz centralizado e ícones do app instalável
   - Login que funciona logo depois de a pessoa entrar no servidor, sem esperar o cache de membros atualizar
-  - Monorepo pnpm (web, API, bot, banco, código comum) com Biome e checagem de tipos no CI, versões por tag, imagens no GitHub Container Registry e deploy automático
-  - Backup diário do banco, mantido por 7 dias no servidor e enviado criptografado ao Google Drive
+  - Verificações e publicação automatizadas da aplicação e dos bots
 
   ![Sala vazia com controles de transmissão, câmera, pessoas e sala](/images/projects/bdk-hub-sala.webp)
   ![Perfil do membro com cargo, números, medalhas fixadas e recordes pessoais](/images/projects/bdk-hub-perfil.webp)
@@ -95,7 +89,7 @@ contentPt: |
 
   ## Foco
 
-  Operar um sistema real com vários serviços e usuários de verdade: mídia em tempo real, processamento em segundo plano, controle de acesso e operação (backup, releases, deploy), não só a interface.
+  Manter as transmissões fluidas enquanto o sistema processa a atividade da comunidade em segundo plano e gerencia permissões.
 
   ## Nota
 

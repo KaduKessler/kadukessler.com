@@ -1,5 +1,4 @@
 import { Languages } from "lucide-react";
-import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
@@ -7,30 +6,6 @@ export function LanguageToggle() {
 	const { i18n, t } = useTranslation();
 	const { triggerTap } = useTouchHaptics();
 	const currentLang = i18n.language.startsWith("en") ? "EN" : "PT";
-	const [entered, setEntered] = useState(true);
-	const prevLang = useRef(currentLang);
-
-	const [instant, setInstant] = useState(false);
-
-	// Hide the new label instantly (before paint), then slide it in.
-	useLayoutEffect(() => {
-		if (prevLang.current === currentLang) return;
-		prevLang.current = currentLang;
-		setInstant(true);
-		setEntered(false);
-		let second = 0;
-		const first = requestAnimationFrame(() => {
-			second = requestAnimationFrame(() => {
-				setInstant(false);
-				setEntered(true);
-			});
-		});
-		return () => {
-			cancelAnimationFrame(first);
-			cancelAnimationFrame(second);
-		};
-	}, [currentLang]);
-
 	const toggleLanguage = () => {
 		triggerTap?.();
 		const nextLang = i18n.language.startsWith("en") ? "pt" : "en";
@@ -49,16 +24,24 @@ export function LanguageToggle() {
 				className="size-3.5 opacity-50 group-hover:opacity-100 transition-opacity"
 			/>
 			<div className="relative h-4 w-6 overflow-hidden">
-				<span
-					style={{
-						transition: instant ? "none" : undefined,
-						transform: `translateY(${entered ? 0 : 10}px)`,
-						opacity: entered ? 1 : 0,
-					}}
-					className="absolute inset-0 flex items-center justify-end text-[11px] font-medium [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"
-				>
-					{currentLang}
-				</span>
+				{["PT", "EN"].map((label) => (
+					<span
+						key={label}
+						aria-hidden={currentLang !== label}
+						style={{
+							transform:
+								currentLang === label
+									? "translateY(0)"
+									: label === "PT"
+										? "translateY(-10px)"
+										: "translateY(10px)",
+							opacity: currentLang === label ? 1 : 0,
+						}}
+						className="absolute inset-0 flex items-center justify-end text-[11px] font-medium transition-[transform,opacity] duration-150 ease-out group-focus-visible:transition-none motion-reduce:transform-none"
+					>
+						{label}
+					</span>
+				))}
 			</div>
 		</button>
 	);

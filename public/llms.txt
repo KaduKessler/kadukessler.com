@@ -2,7 +2,7 @@
 
 > Full-Stack Developer based in Santa Maria, RS, Brazil. Works with .NET and React at 2M/MPE and takes freelance projects with Vue, Astro, Python and more. Graduated in Analysis and Systems Development from PUCRS.
 
-Builds complete systems end to end: application code, deployment, infrastructure, and security, not just isolated features. Runs a homelab on Proxmox and manages cloud instances on OCI (Oracle Linux). This site is a bilingual (English/Portuguese) single-page portfolio; every page below also exists in Portuguese via an in-page language toggle, same URL.
+Builds complete systems end to end: application code, deployment, infrastructure, and security, not just isolated features. Manages releases and monitoring for personal projects. This site is a bilingual (English/Portuguese) single-page portfolio; every page below also exists in Portuguese via an in-page language toggle, same URL.
 
 ## Site
 

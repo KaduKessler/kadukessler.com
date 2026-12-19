@@ -22,7 +22,7 @@ import {
 	StaggerItem,
 } from "@/components/ui/section-reveal";
 
-const stackCategories = [
+export const stackCategories = [
 	{
 		key: "languages",
 		items: [

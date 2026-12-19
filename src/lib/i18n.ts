@@ -37,12 +37,19 @@ const resources = {
 				toggleLanguage: "Toggle language",
 				clearSearch: "Clear search",
 				copyEmailAction: "Copy email",
+				copied: "Copied",
+				copyEmailFallback: "Select the address to copy",
 				enlargedImage: "Enlarged image",
 				zoomImage: "Enlarge image",
 				previousImage: "Previous image",
 				nextImage: "Next image",
 			},
 			hero: {
+				replay: "Replay animations",
+				role: "Full-stack with .NET and React",
+				introFluid:
+					"I build web applications, connect devices, and automate repetitive tasks. I also run the infrastructure behind my own projects.",
+				bio: "I integrated electronic invoicing into <pos>Parió</pos> and automated data collection for <office>Eloo Perícias</office>.",
 				introduction:
 					"I develop web systems, integrations, and automations for businesses.",
 				taglines: ["Full-Stack Developer", ".NET + React", "Above and Beyond"],
@@ -59,7 +66,7 @@ const resources = {
 				title: "About",
 				p1: "I build complete systems: the code together with the deployment, infrastructure, and security around it, not just isolated features. Currently a <role>Full-Stack Developer</role> at <company>2M/MPE</company>, working with <dotnet>.NET</dotnet> and <react>React</react> to build production-ready systems, integrate IoT devices, and manage complex data flows. I also freelance for clients outside work hours, using tools like Vue, Astro, and Python.",
 				p2: "Graduated in <course>Analysis and Systems Development</course> from <uni>PUCRS</uni>.",
-				p3: "That mindset carries into my own infrastructure: I run a <proxmox>Proxmox</proxmox> homelab and manage cloud instances on <oci>OCI (Oracle Linux)</oci> to self-host most of my personal projects, with the same discipline I'd apply to production: monitoring, containers, and CI/CD.",
+				p3: "I also manage infrastructure for my projects, automate releases and monitor service availability.",
 				p4: "In my free time, I'm usually iterating on new ideas, watching anime, or gaming; always driven by the curiosity of creating practical solutions.",
 			},
 			experience: {
@@ -217,12 +224,19 @@ const resources = {
 				toggleLanguage: "Alternar idioma",
 				clearSearch: "Limpar busca",
 				copyEmailAction: "Copiar e-mail",
+				copied: "Copiado",
+				copyEmailFallback: "Selecione o e-mail para copiar",
 				enlargedImage: "Imagem ampliada",
 				zoomImage: "Ampliar imagem",
 				previousImage: "Imagem anterior",
 				nextImage: "Próxima imagem",
 			},
 			hero: {
+				replay: "Repetir animações",
+				role: "Full-stack com .NET e React",
+				introFluid:
+					"Crio sistemas web, conecto dispositivos e automatizo tarefas repetitivas. Nos meus projetos, também cuido da infraestrutura.",
+				bio: "No <pos>Parió</pos>, integrei a emissão de notas fiscais. Na <office>Eloo Perícias</office>, automatizei a coleta de dados.",
 				taglines: ["Full-Stack Developer", ".NET + React", "Above and Beyond"],
 				introduction:
 					"Desenvolvo sistemas web, integrações e automações para empresas.",
@@ -239,7 +253,7 @@ const resources = {
 				title: "Sobre",
 				p1: "Construo sistemas completos: o código junto com o deploy, a infraestrutura e a segurança em volta, não só features isoladas. Atualmente <role>Desenvolvedor Full-Stack</role> na <company>2M/MPE</company>, com <dotnet>.NET</dotnet> e <react>React</react>, construindo sistemas prontos para produção, integrando dispositivos IoT e gerenciando fluxos de dados complexos. Fora do expediente, também atendo clientes como freelancer, com ferramentas como Vue, Astro e Python.",
 				p2: "Formado em <course>Análise e Desenvolvimento de Sistemas</course> pela <uni>PUCRS</uni>.",
-				p3: "Essa mentalidade se estende pra minha própria infraestrutura: mantenho um homelab com <proxmox>Proxmox</proxmox> e gerencio instâncias na <oci>OCI (Oracle Linux)</oci> pra hospedar a maioria dos meus projetos pessoais, com a mesma disciplina que eu aplicaria em produção: monitoramento, containers e CI/CD.",
+				p3: "Também cuido da infraestrutura dos meus projetos, automatizo publicações e acompanho a disponibilidade dos serviços.",
 				p4: "No meu tempo livre, costumo iterar em novas ideias, assistir anime ou jogar; sempre movido pela curiosidade de criar soluções práticas.",
 			},
 			experience: {

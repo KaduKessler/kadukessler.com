@@ -1,0 +1,340 @@
+.demo-wrap {
+	container-type: inline-size;
+	position: relative;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+}
+.demo {
+	--tone: #65e39a;
+	--base: #0e1516;
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-rows: 9cqw repeat(3, 1fr);
+	gap: 2cqw;
+	background:
+		radial-gradient(
+			ellipse at top left,
+			color-mix(in srgb, var(--tone) 9%, transparent),
+			transparent 75%
+		),
+		var(--base);
+	color: #fafafa;
+	font-size: 3.8cqw;
+	line-height: 1.25;
+	padding: 5cqw 6cqw 6cqw;
+	text-align: left;
+	font-weight: 500;
+}
+.demo.pdv-fiscal {
+	--tone: #ff9851;
+	--base: #13151d;
+}
+.demo-head,
+.demo-row,
+.audience {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.demo-head {
+	font-size: 4.4cqw;
+	font-weight: 650;
+	border-bottom: 1px solid #fff2;
+	padding-bottom: 2cqw;
+}
+.demo-head small,
+.demo-row b,
+.demo i,
+.audience b {
+	color: var(--tone);
+	font-weight: 550;
+}
+.demo-head small {
+	font-size: 3.35cqw;
+}
+.demo-row {
+	background: #ffffff0d;
+	border: 1px solid #ffffff0c;
+	padding: 0 3cqw;
+	border-radius: 1.7cqw;
+}
+.demo > b {
+	background: var(--tone);
+	display: grid;
+	place-items: center;
+	border-radius: 1.5cqw;
+	color: #151412;
+	font-size: 3.55cqw;
+	padding: 0 3cqw;
+}
+.demo.eloo-pericias-site {
+	--tone: #e7bb5c;
+	--base: #0c1827;
+}
+.demo .quote {
+	grid-row: span 2;
+	align-self: center;
+	font:
+		5.65cqw / 1.1 Georgia,
+		serif;
+}
+.demo.eloo-pericias-site > b {
+	justify-self: start;
+}
+.demo.bdk-hub {
+	--tone: #ffbc55;
+	--base: #17120b;
+	grid-template-rows: 9cqw 1fr 7cqw;
+}
+.cinema {
+	border-radius: 2cqw;
+	background:
+		radial-gradient(circle at 70% 47%, #ffdd99 10%, transparent 10.5%),
+		linear-gradient(#382942, #de7542 75%);
+	position: relative;
+	overflow: hidden;
+}
+.cinema:before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	clip-path: polygon(
+		0 26%,
+		20% 67%,
+		36% 35%,
+		60% 76%,
+		85% 53%,
+		100% 22%,
+		100% 100%,
+		0 100%
+	);
+	background: linear-gradient(#774044, #110e15);
+}
+.cinema i {
+	position: absolute;
+	bottom: 2cqw;
+	left: 3cqw;
+	width: 40%;
+	height: 2px;
+	background: var(--tone);
+	transform-origin: left;
+}
+.audience {
+	justify-content: start;
+	font-size: 3.3cqw;
+}
+.audience span {
+	border-radius: 50%;
+	background: var(--tone);
+	color: black;
+	width: 6cqw;
+	aspect-ratio: 1;
+	display: grid;
+	place-items: center;
+}
+.audience span:nth-child(2) {
+	background: #eee;
+}
+.audience span:nth-child(3) {
+	background: #d7bfff;
+	margin-right: 2cqw;
+}
+.audience b {
+	margin-left: auto;
+}
+.demo.eloo-offices {
+	--tone: #ff984d;
+}
+.demo .room {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: end;
+	padding: 6.5cqw 5cqw;
+	font-size: 4cqw;
+	background:
+		linear-gradient(#0008, transparent, #000c),
+		url("/images/projects/eloo-offices-meeting.webp") center / cover;
+}
+.demo .private {
+	background:
+		linear-gradient(#0008, transparent, #000c),
+		url("/images/projects/eloo-offices-private.webp") center / cover;
+}
+.demo.eloo-offices:after {
+	content: "";
+	position: absolute;
+	top: 4cqw;
+	left: 5cqw;
+	width: 29cqw;
+	height: 11cqw;
+	background:
+		url("/images/projects/eloo-offices-wordmark.webp") center / contain
+		no-repeat;
+	mix-blend-mode: screen;
+}
+.demo.eloo-offices > b {
+	position: absolute;
+	bottom: 5cqw;
+	right: 5cqw;
+	padding: 1.6cqw 2cqw;
+}
+.demo.eloo-offices-agenda {
+	--tone: #f1a86d;
+	--base: #000;
+	background: var(--base);
+	color: #f2f2f2;
+}
+.demo.eloo-offices-agenda .demo-head {
+	border-bottom-color: #292929;
+}
+.demo .week {
+	grid-row: span 3;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: 6cqw repeat(3, 1fr);
+	gap: 1px;
+	background: #292929;
+	border: 1px solid #292929;
+	border-radius: 1.5cqw;
+	overflow: hidden;
+	text-align: center;
+	font-size: 3.2cqw;
+}
+.week > span,
+.agenda-cell {
+	background: #000;
+	min-width: 0;
+}
+.week > span {
+	background: #101010;
+	color: #bdbdbd;
+	display: grid;
+	place-items: center;
+}
+.agenda-cell {
+	display: grid;
+	padding: 2px;
+}
+.agenda-cell b {
+	display: grid;
+	place-items: center;
+	background: #254a79;
+	color: #eaf3ff;
+
+	border-radius: 1cqw;
+}
+.agenda-cell:nth-child(8) b {
+	background: #773d19;
+	color: #fff0e2;
+}
+.demo.anthro-lab {
+	--tone: #7cc4ff;
+	--base: #0b1422;
+	grid-template-rows: 9cqw repeat(4, 1fr);
+	gap: 1.6cqw;
+}
+.demo .fix {
+	display: grid;
+	justify-items: end;
+}
+.demo .fix b {
+	grid-area: 1 / 1;
+}
+.demo .fix .error {
+	color: #ff8a8a;
+	opacity: 0;
+}
+.demo.anthro-lab > b {
+	justify-self: end;
+}
+@media (prefers-reduced-motion: no-preference) {
+	/* Bruno's row starts invalid, is corrected, then the export unlocks. */
+	.demo.playing.anthro-lab .needs-fix {
+		animation:
+			demo-show 0.4s ease-out 0.32s backwards,
+			demo-invalid 1.7s ease-out backwards;
+	}
+	.playing .fix .error {
+		animation: demo-hide 1.7s ease-out backwards;
+	}
+	.playing .fix b:not(.error) {
+		animation: demo-reveal 1.7s ease-out backwards;
+	}
+	.demo.playing.anthro-lab > b {
+		animation: demo-unlock 2s ease-out backwards;
+	}
+	@keyframes demo-invalid {
+		0%,
+		80% {
+			border-color: #ff8a8a80;
+			background: #ff8a8a14;
+		}
+	}
+	@keyframes demo-hide {
+		0%,
+		80% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+	@keyframes demo-reveal {
+		0%,
+		80% {
+			opacity: 0;
+			transform: translateY(3px);
+		}
+	}
+	@keyframes demo-unlock {
+		0%,
+		85% {
+			opacity: 0.35;
+			filter: grayscale(1);
+		}
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.playing :is(.demo-row, .quote, .audience span),
+	.playing:not(.eloo-offices) > b {
+		animation: demo-show 0.4s ease-out backwards;
+	}
+	.playing .agenda-cell b {
+		animation: demo-room 0.4s ease-out backwards;
+	}
+	.playing .demo-row:nth-child(3),
+	.playing .agenda-cell:nth-child(8) b,
+	.playing .audience span:nth-child(2) {
+		animation-delay: 0.32s;
+	}
+	.playing .demo-row:nth-child(4),
+	.playing .agenda-cell:nth-child(12) b,
+	.playing .audience span:nth-child(3),
+	.playing:not(.eloo-offices) > b {
+		animation-delay: 0.65s;
+	}
+	.playing .private {
+		animation: demo-room 0.7s ease-in-out 1.1s backwards;
+	}
+	.playing .cinema i {
+		animation: demo-play 2.2s ease-out;
+	}
+	@keyframes demo-show {
+		from {
+			opacity: 0.15;
+			transform: translateY(4px);
+		}
+	}
+	@keyframes demo-room {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes demo-play {
+		from {
+			transform: scaleX(0.2);
+		}
+	}
+}

@@ -30,18 +30,24 @@ export function ThemeToggle() {
 	const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
 		triggerTap?.();
 		const rect = event.currentTarget.getBoundingClientRect();
-		const next = readTheme() === "dark" ? "light" : "dark";
-		runThemeTransition(() => applyTheme(next), {
-			x: rect.left + rect.width / 2,
-			y: rect.top + rect.height / 2,
-		});
+
+		runThemeTransition(
+			() => applyTheme(readTheme() === "dark" ? "light" : "dark"),
+			{
+				x: rect.left + rect.width / 2,
+				y: rect.top + rect.height / 2,
+			},
+			event.detail === 0 || event.currentTarget.closest("[data-subtle]")
+				? "instant"
+				: undefined,
+		);
 	};
 
 	return (
 		<button
 			type="button"
 			onClick={toggleTheme}
-			className="relative flex size-8 cursor-pointer after:absolute after:-inset-1.5 after:content-[''] items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,scale] hover:bg-muted hover:text-foreground active:scale-95"
+			className="group relative flex size-8 cursor-pointer after:absolute after:-inset-1.5 after:content-[''] items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,scale] hover:bg-muted hover:text-foreground active:scale-95"
 			aria-label={t("common.toggleTheme")}
 		>
 			{/* suppressHydrationWarning: theme reads the live <html> class, which
@@ -54,7 +60,7 @@ export function ThemeToggle() {
 					transform: `rotate(${theme === "dark" ? 0 : 90}deg) scale(${theme === "dark" ? 1 : 0.9})`,
 					opacity: theme === "dark" ? 1 : 0,
 				}}
-				className="absolute [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"
+				className="absolute group-focus-visible:transition-none [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"
 			>
 				<Moon className="size-4" />
 			</div>
@@ -64,7 +70,7 @@ export function ThemeToggle() {
 					transform: `rotate(${theme === "light" ? 0 : -90}deg) scale(${theme === "light" ? 1 : 0.9})`,
 					opacity: theme === "light" ? 1 : 0,
 				}}
-				className="absolute [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"
+				className="absolute group-focus-visible:transition-none [transition:transform_0.25s_ease-out,opacity_0.2s_ease-out]"
 			>
 				<Sun className="size-4" />
 			</div>

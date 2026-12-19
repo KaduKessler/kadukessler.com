@@ -13,17 +13,24 @@ function useScrollYProgress() {
 		const update = () => {
 			const scrollable =
 				document.documentElement.scrollHeight - window.innerHeight;
-			setProgress(scrollable > 0 ? window.scrollY / scrollable : 0);
+			setProgress(
+				scrollable > 0
+					? Math.max(0, Math.min(1, window.scrollY / scrollable))
+					: 0,
+			);
 		};
 		const onScroll = () => {
 			cancelAnimationFrame(raf);
 			raf = requestAnimationFrame(update);
 		};
 		update();
+		const size = new ResizeObserver(onScroll);
+		size.observe(document.body);
 		window.addEventListener("scroll", onScroll, { passive: true });
 		window.addEventListener("resize", onScroll);
 		return () => {
 			window.removeEventListener("scroll", onScroll);
+			size.disconnect();
 			window.removeEventListener("resize", onScroll);
 			cancelAnimationFrame(raf);
 		};
@@ -37,7 +44,7 @@ export function ScrollProgress() {
 
 	return (
 		<div
-			className="fixed top-0 left-0 right-0 z-60 h-0.5 origin-left bg-foreground/30 [transition:transform_0.1s_linear]"
+			className="fixed top-0 left-0 right-0 z-60 h-0.5 origin-left bg-foreground/50 [transition:transform_0.1s_linear]"
 			style={{
 				transform: `scaleX(${progress})`,
 			}}
@@ -84,6 +91,7 @@ export function BackToTop() {
 		<div
 			className="fixed right-6 bottom-6 z-40 [transition:opacity_0.2s_ease-out,transform_0.2s_ease-out]"
 			style={{
+				pointerEvents: isVisible ? "auto" : "none",
 				opacity: entered ? 1 : 0,
 				transform: entered
 					? "translateY(0) scale(1)"
@@ -92,6 +100,7 @@ export function BackToTop() {
 		>
 			<button
 				type="button"
+				tabIndex={isVisible ? 0 : -1}
 				onClick={scrollToTop}
 				className="flex size-10 items-center justify-center rounded-full border border-border bg-background/60 text-muted-foreground backdrop-blur-md transition-[color,border-color,scale] hover:border-foreground/20 hover:text-foreground active:scale-95"
 				aria-label={t("common.backToTop")}

@@ -45,12 +45,13 @@
 
   <script>
     (() => {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
+      let dark = true;
+      try {
+        dark = localStorage.getItem('theme') !== 'light';
+      } catch {
+        // Storage can be unavailable in private browsing.
       }
+      document.documentElement.classList.toggle('dark', dark);
     })();
   </script>
 

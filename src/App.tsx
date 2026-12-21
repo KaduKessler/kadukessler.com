@@ -106,13 +106,11 @@ export default function App({
 					/>
 				</PortfolioRoutes>
 			</BrowserRouter>
-			{DataToggle &&
-				(location.pathname !== "/" ||
-					new URLSearchParams(location.search).has("data")) && (
-					<Suspense fallback={null}>
-						<DataToggle />
-					</Suspense>
-				)}
+			{DataToggle && new URLSearchParams(location.search).has("data") && (
+				<Suspense fallback={null}>
+					<DataToggle />
+				</Suspense>
+			)}
 		</ToastProvider>
 	);
 }

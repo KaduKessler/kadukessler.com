@@ -1,12 +1,18 @@
 import {
+	Activity,
 	ArrowUpRight,
+	Calculator,
 	CalendarDays,
 	Check,
+	Download,
 	Eye,
+	Files,
 	Images,
+	Music2,
 	Pause,
 	Play,
 	RotateCcw,
+	Ruler,
 	Volume2,
 	VolumeX,
 } from "lucide-react";
@@ -242,11 +248,33 @@ function Cinema({ p, open }: CardProps) {
 		</article>
 	);
 }
+const compactIcons = {
+	"medidas-pessoais": Ruler,
+	imediato: Activity,
+	"mvp-honorarios": Calculator,
+	"extrator-autos": Download,
+	"eloo-contracheques": Files,
+	"spotify-widget": Music2,
+};
+
 function CompactCard({ p, open }: CardProps) {
+	const Icon = compactIcons[p.slug as keyof typeof compactIcons] ?? Files;
 	return (
 		<WorkLink p={p} open={open}>
 			<div className="compact-preview">
 				<Media p={p} />
+			</div>
+			<div
+				className="compact-mobile-preview"
+				aria-hidden="true"
+				data-project={p.slug}
+			>
+				<Icon size={20} strokeWidth={1.7} />
+				<span>
+					<i />
+					<i />
+					<i />
+				</span>
 			</div>
 			<Caption p={p} />
 		</WorkLink>

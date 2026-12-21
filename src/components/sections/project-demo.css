@@ -249,6 +249,44 @@
 .demo.anthro-lab > b {
 	justify-self: end;
 }
+.demo.imediato {
+	--tone: #4ade80;
+	--base: #0f1113;
+}
+.demo .uptime {
+	gap: 3cqw;
+}
+.demo .days {
+	display: grid;
+	flex: 1;
+	grid-template-columns: repeat(14, 1fr);
+	gap: 0.6cqw;
+	height: 4.4cqw;
+}
+.demo .days i {
+	background: var(--tone);
+	border-radius: 0.5cqw;
+}
+.demo .days i.dip {
+	background: #fb923c;
+}
+.demo .uptime b {
+	min-width: 13cqw;
+	text-align: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+	/* Each day lands in order, so the strip reads as a month filling in. */
+	.playing .days i {
+		animation: demo-room 0.3s ease-out backwards;
+		animation-delay: calc(0.35s + var(--day) * 45ms);
+	}
+	.playing .uptime:nth-child(3) .days i {
+		animation-delay: calc(0.5s + var(--day) * 45ms);
+	}
+	.playing .uptime:nth-child(4) .days i {
+		animation-delay: calc(0.65s + var(--day) * 45ms);
+	}
+}
 @media (prefers-reduced-motion: no-preference) {
 	/* Bruno's row starts invalid, is corrected, then the export unlocks. */
 	.demo.playing.anthro-lab .needs-fix {
@@ -335,6 +373,372 @@
 	@keyframes demo-play {
 		from {
 			transform: scaleX(0.2);
+		}
+	}
+}
+
+/* Scenes for the projects that have no cover worth reading at card size. */
+/* Her site in miniature: cream page, dark green type, gold call to action,
+   her photo cropped from the real hero. */
+.demo.nutri-adelaine {
+	--tone: #d4a64a;
+	--ink: #1d3a2b;
+	display: block;
+	padding: 0;
+	background: #f3f1ea;
+	color: var(--ink);
+}
+.demo .site-nav {
+	position: absolute;
+	inset: 0 0 auto;
+	height: 9cqw;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 5cqw;
+	background: var(--ink);
+	color: #f1ead8;
+	font:
+		600 2.9cqw / 1 Georgia,
+		serif;
+}
+.demo .site-nav small {
+	display: block;
+	margin-top: 0.7cqw;
+	font:
+		500 1.7cqw / 1 ui-monospace,
+		monospace;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: #c9c2ad;
+}
+.demo .site-nav .links {
+	display: flex;
+	gap: 3.5cqw;
+	font:
+		500 2.3cqw / 1 system-ui,
+		sans-serif;
+	color: #d9d3c1;
+}
+.demo .hero {
+	position: absolute;
+	left: 5cqw;
+	top: 15cqw;
+	width: 50cqw;
+}
+.demo .hero small {
+	font:
+		500 1.9cqw / 1 ui-monospace,
+		monospace;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: #8a6a2e;
+}
+.demo .hero strong {
+	display: block;
+	margin: 2cqw 0 3.4cqw;
+	font:
+		700 6.6cqw / 1 Georgia,
+		serif;
+	letter-spacing: -0.02em;
+}
+.demo .cta {
+	display: inline-block;
+	padding: 1.6cqw 3.2cqw;
+	border-radius: 99px;
+	background: var(--tone);
+	color: #1d2a20;
+	font:
+		600 2.6cqw / 1 system-ui,
+		sans-serif;
+}
+/* The hero photo is 828x466: scaled to 92.4cqw wide, she sits between 47 and
+   85cqw, and the page's own nav takes the top 4.7cqw. */
+.demo .portrait {
+	position: absolute;
+	right: 4cqw;
+	top: 9cqw;
+	bottom: 0;
+	width: 38cqw;
+	background:
+		url("/images/projects/nutri-adelaine-cover.webp") -47cqw -4.7cqw / 92.4cqw
+		52cqw no-repeat;
+}
+.demo .chat {
+	position: absolute;
+	right: 3cqw;
+	bottom: 3cqw;
+	width: 42cqw;
+	border-radius: 2cqw;
+	overflow: hidden;
+	background: #efeae2;
+	box-shadow: 0 1.2cqw 4cqw #1d3a2b40;
+	font:
+		500 2.5cqw / 1.3 system-ui,
+		sans-serif;
+}
+.demo .chat-head {
+	display: flex;
+	align-items: center;
+	gap: 1.6cqw;
+	padding: 1.6cqw 2.4cqw;
+	background: #0b6b57;
+	color: #fff;
+	font-weight: 600;
+}
+.demo .avatar {
+	width: 3.4cqw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background:
+		url("/images/projects/nutri-adelaine-cover.webp") -68cqw -12.8cqw / 92.4cqw
+		52cqw;
+	box-shadow: 0 0 0 0.3cqw #ffffff55;
+}
+.demo .chat p {
+	margin: 2cqw 2cqw 2cqw 5cqw;
+	padding: 1.4cqw 2cqw;
+	border-radius: 1.4cqw 0.4cqw 1.4cqw 1.4cqw;
+	background: #d9fdd3;
+	color: #111b21;
+}
+.demo .chat p small {
+	float: right;
+	margin: 0.6cqw 0 0 1.6cqw;
+	font-size: 1.9cqw;
+	color: #53bdeb;
+}
+.demo.eloo-contracheques,
+.demo.extrator-autos {
+	--tone: #9db8ff;
+	--base: #0e1220;
+}
+.demo.extrator-autos {
+	--base: #10131a;
+	font-variant-numeric: tabular-nums;
+}
+.demo .progress {
+	gap: 3cqw;
+}
+.demo .progress > span:first-child {
+	white-space: nowrap;
+}
+.demo .bar {
+	flex: 1;
+	height: 1.3cqw;
+	border-radius: 1cqw;
+	background: #ffffff14;
+	overflow: hidden;
+}
+.demo .bar i {
+	display: block;
+	height: 100%;
+	background: var(--tone);
+	transform-origin: left;
+	transform: scaleX(var(--done, 1));
+}
+.demo .progress b {
+	min-width: 15cqw;
+	text-align: right;
+}
+.demo.medidas-pessoais {
+	--tone: #a9b8ff;
+	--base: #10121c;
+}
+.demo.mvp-honorarios {
+	--tone: #d6a8ff;
+	--base: #150f1c;
+}
+.demo.spotify-widget {
+	--tone: #1ed760;
+	--base: #0c0f0d;
+	grid-template-rows: 9cqw 1fr 6cqw;
+}
+.demo .track {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 4cqw;
+	padding: 3cqw;
+	border-radius: 2cqw;
+	background: #ffffff0d;
+	border: 1px solid #ffffff0c;
+}
+.demo .art {
+	width: 20cqw;
+	aspect-ratio: 1;
+	border-radius: 1.4cqw;
+	background:
+		radial-gradient(circle at 30% 30%, #f9a8d4, transparent 55%),
+		linear-gradient(135deg, #7c3aed, #0ea5e9);
+}
+.demo .track .meta {
+	display: grid;
+	gap: 0.8cqw;
+	font-size: 2.9cqw;
+	color: var(--tone);
+}
+.demo .track strong {
+	font-size: 4.4cqw;
+	color: #fafafa;
+	font-weight: 650;
+}
+.demo .track small {
+	font-size: 3.2cqw;
+	color: #a1a1aa;
+}
+.demo .eq {
+	display: flex;
+	align-items: end;
+	gap: 0.8cqw;
+	height: 6cqw;
+}
+.demo .eq i {
+	width: 1.1cqw;
+	height: 100%;
+	border-radius: 0.4cqw;
+	background: var(--tone);
+	transform-origin: bottom;
+}
+.demo .eq i:nth-child(1) {
+	transform: scaleY(0.45);
+}
+.demo .eq i:nth-child(2) {
+	transform: scaleY(0.9);
+}
+.demo .eq i:nth-child(3) {
+	transform: scaleY(0.6);
+}
+.demo .eq i:nth-child(4) {
+	transform: scaleY(0.75);
+}
+.demo .seek {
+	display: flex;
+	align-items: center;
+	gap: 3cqw;
+	font-size: 2.9cqw;
+	color: #a1a1aa;
+}
+.demo .seek .bar i {
+	transform: scaleX(0.49);
+}
+.demo.transcritor {
+	--tone: #7dd3c0;
+	--base: #0d1414;
+	grid-template-rows: 9cqw repeat(3, 1fr) 8cqw;
+	gap: 1.6cqw;
+}
+.demo .line {
+	justify-content: start;
+	gap: 3cqw;
+	min-width: 0;
+}
+.demo .line small {
+	color: var(--tone);
+	font-size: 3cqw;
+	font-variant-numeric: tabular-nums;
+}
+.demo .line span {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.demo mark {
+	background: #fbbf2426;
+	color: #fcd34d;
+	border-radius: 0.6cqw;
+	padding: 0 0.6cqw;
+	text-decoration: underline wavy #fbbf2480;
+	text-underline-offset: 0.8cqw;
+}
+.demo.transcritor > b {
+	justify-self: end;
+}
+@media (prefers-reduced-motion: no-preference) {
+	/* The visitor reads the page, taps the button, and WhatsApp opens with the
+	   message already written. */
+	.playing .hero strong {
+		animation: demo-show 0.4s ease-out backwards;
+	}
+	.playing .cta {
+		animation: demo-press 1.25s ease-out;
+	}
+	@keyframes demo-press {
+		0%,
+		70% {
+			transform: none;
+			box-shadow: 0 0 0 0 #d4a64a00;
+		}
+		80% {
+			transform: scale(0.94);
+			box-shadow: 0 0 0 1.4cqw #d4a64a55;
+		}
+		100% {
+			box-shadow: 0 0 0 2.4cqw #d4a64a00;
+		}
+	}
+	.playing .chat {
+		animation: demo-chat 0.5s cubic-bezier(0.23, 1, 0.32, 1) 1.2s backwards;
+	}
+	@keyframes demo-chat {
+		from {
+			opacity: 0;
+			transform: translateY(5cqw) scale(0.96);
+		}
+	}
+	.playing .chat p {
+		animation: demo-show 0.35s ease-out 1.6s backwards;
+	}
+	.playing .chat p small {
+		animation: demo-room 0.3s ease-out 2.1s backwards;
+	}
+	/* Bars fill one after another, each to where its row stands. */
+	.playing .progress .bar i {
+		animation: demo-fill 1s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+		animation-delay: calc(0.35s + var(--i) * 0.3s);
+	}
+	@keyframes demo-fill {
+		from {
+			transform: scaleX(0);
+		}
+	}
+	.playing .eq i {
+		animation: demo-eq 0.7s ease-in-out 4 alternate;
+	}
+	.playing .eq i:nth-child(2) {
+		animation-delay: -0.2s;
+	}
+	.playing .eq i:nth-child(3) {
+		animation-delay: -0.45s;
+	}
+	.playing .eq i:nth-child(4) {
+		animation-delay: -0.3s;
+	}
+	@keyframes demo-eq {
+		from {
+			transform: scaleY(0.25);
+		}
+	}
+	.playing .seek .bar i {
+		animation: demo-seek 2.8s linear backwards;
+	}
+	@keyframes demo-seek {
+		from {
+			transform: scaleX(0.3);
+		}
+	}
+	.playing .track {
+		animation: demo-show 0.4s ease-out backwards;
+	}
+	.playing.transcritor mark {
+		animation: demo-flag 1.8s ease-out backwards;
+	}
+	@keyframes demo-flag {
+		0%,
+		75% {
+			background: transparent;
+			color: inherit;
+			text-decoration-color: transparent;
 		}
 	}
 }

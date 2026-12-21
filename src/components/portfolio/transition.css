@@ -1,0 +1,144 @@
+@keyframes recede {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+html[data-portfolio-motion]
+	:is(.flow-origin nav:has(.dock-mark), .flow-destination .project-navigation) {
+	view-transition-name: flow-nav;
+}
+html[data-portfolio-motion]
+	:is(.flow-origin .dock-mark svg, .portfolio-home svg:first-child) {
+	view-transition-name: flow-mark;
+}
+/* B2 keeps the bar and monogram outside the expanding page snapshot. */
+html[data-portfolio-motion="b2"] {
+	--travel: 420ms;
+	--settle: cubic-bezier(0.22, 1, 0.36, 1);
+	--opening: var(--origin);
+}
+html[data-portfolio-motion="b2"][data-direction="back"] {
+	--travel: 330ms;
+}
+@media (max-width: 767px) {
+	html[data-portfolio-motion="b2"] {
+		--opening: var(--mobile-origin);
+	}
+}
+html[data-portfolio-motion="b2"] .flow-destination h1 {
+	view-transition-name: flow-heading;
+}
+html[data-portfolio-motion="b2"][data-connect]
+	:is(#all-projects, #tier-highlights) {
+	view-transition-name: flow-feature;
+}
+html[data-portfolio-motion="b2"]::view-transition-group(flow-feature) {
+	animation-duration: var(--travel);
+	animation-timing-function: var(--settle);
+	overflow: hidden;
+	border-radius: 16px;
+	background: var(--card);
+	box-shadow: 0 0 0 1px #ffffff16;
+	z-index: 2;
+}
+html[data-portfolio-motion="b2"]::view-transition-old(flow-feature),
+html[data-portfolio-motion="b2"]::view-transition-new(flow-feature) {
+	height: 100%;
+	object-fit: none;
+	mix-blend-mode: normal;
+}
+html[data-portfolio-motion="b2"][data-direction="forward"]::view-transition-old(
+	flow-feature
+) {
+	animation: recede 85ms ease-out both;
+}
+html[data-portfolio-motion="b2"][data-direction="back"]::view-transition-new(
+	flow-feature
+) {
+	animation: recede 125ms ease-in 205ms reverse both;
+}
+html[data-portfolio-motion="b2"]::view-transition-group(flow-mark),
+html[data-portfolio-motion="b2"]::view-transition-group(flow-nav) {
+	animation-duration: var(--travel);
+	animation-timing-function: var(--settle);
+	z-index: 5;
+}
+html[data-portfolio-motion="b2"]::view-transition-group(flow-nav) {
+	z-index: 4;
+	background: var(--background);
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px #ffffff18;
+	overflow: hidden;
+}
+html[data-portfolio-motion="b2"]::view-transition-old(flow-nav) {
+	animation: recede 115ms ease-out both;
+}
+html[data-portfolio-motion="b2"]::view-transition-new(flow-nav) {
+	animation: recede 185ms ease-in 100ms reverse both;
+}
+html[data-portfolio-motion="b2"]::view-transition-old(flow-nav),
+html[data-portfolio-motion="b2"]::view-transition-new(flow-nav) {
+	height: 100%;
+	mix-blend-mode: normal;
+}
+@keyframes flow-open {
+	from {
+		clip-path: var(--opening);
+		transform: scale(0.987);
+	}
+	to {
+		clip-path: inset(0 round 0);
+		transform: none;
+	}
+}
+@keyframes flow-settle {
+	from {
+		opacity: 0;
+		transform: translateY(7px) scale(0.993);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+html[data-portfolio-motion="b2"]::view-transition-old(root),
+html[data-portfolio-motion="b2"]::view-transition-new(root) {
+	mix-blend-mode: normal;
+}
+html[data-portfolio-motion="b2"][data-direction="forward"]::view-transition-old(
+	root
+) {
+	animation: recede 180ms ease-out both;
+}
+html[data-portfolio-motion="b2"][data-direction="forward"]::view-transition-new(
+	root
+) {
+	animation: flow-open 360ms var(--settle) 40ms both;
+}
+html[data-portfolio-motion="b2"]::view-transition-new(flow-heading) {
+	animation: flow-settle 200ms var(--settle) 120ms both;
+}
+html[data-portfolio-motion="b2"]::view-transition-new(flow-feature) {
+	object-position: top;
+	animation: flow-settle 260ms var(--settle) 160ms both;
+}
+html[data-portfolio-motion="b2"][data-direction="back"]::view-transition-old(
+	root
+) {
+	z-index: 2;
+	animation:
+		flow-open 330ms cubic-bezier(0.62, 0, 0.78, 0) reverse both,
+		recede 240ms ease-out both;
+}
+html[data-portfolio-motion="b2"][data-direction="back"]::view-transition-new(
+	root
+) {
+	animation: recede 220ms ease-in 80ms reverse both;
+}
+html[data-portfolio-motion="b2"]::view-transition-old(flow-heading),
+html[data-portfolio-motion="b2"]::view-transition-old(flow-feature) {
+	animation: flow-settle 135ms ease-in reverse both;
+}

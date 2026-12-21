@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useRef } from "react";
+import { lazy, type RefObject, Suspense, useEffect, useRef } from "react";
 
 import { useLocation } from "react-router-dom";
 import { Closing, Signature, Tools } from "@/components/dev/editions";
@@ -15,6 +15,12 @@ import { PageMetadata } from "@/components/ui/page-metadata";
 import { BackToTop, ScrollProgress } from "@/components/ui/scroll-utils";
 import { useHomeMotion } from "@/components/ui/use-home-motion";
 import { scrollBehavior } from "@/lib/scroll";
+
+const ProjectPreview =
+	import.meta.env.DEV &&
+	new URLSearchParams(location.search).has("homeProjects")
+		? lazy(() => import("@/prototypes/home-projects"))
+		: null;
 
 const personJsonLd = {
 	"@context": "https://schema.org",
@@ -42,11 +48,17 @@ const personJsonLd = {
 	email: "kadukessler@gmail.com",
 };
 
-export function Home() {
+export function Home({
+	active = true,
+	restore = false,
+}: {
+	active?: boolean;
+	restore?: boolean;
+} = {}) {
 	const { hash } = useLocation();
 	const main = useRef<HTMLElement>(null);
 	useEffect(() => {
-		if (!hash) return;
+		if (!active || restore || !hash) return;
 		const el = document.getElementById(hash.replace("#", ""));
 		if (!el) return;
 		let cancelled = false;
@@ -57,7 +69,7 @@ export function Home() {
 		return () => {
 			cancelled = true;
 		};
-	}, [hash]);
+	}, [hash, active, restore]);
 
 	return (
 		<main
@@ -69,8 +81,14 @@ export function Home() {
 			data-origin
 			className="relative mx-auto flex max-w-2xl flex-col gap-12 px-4 pt-32 pb-16 sm:px-6 md:gap-14 md:pt-40 md:pb-24"
 		>
-			<PageMetadata />
-			<script type="application/ld+json">{JSON.stringify(personJsonLd)}</script>
+			{active && (
+				<>
+					<PageMetadata />
+					<script type="application/ld+json">
+						{JSON.stringify(personJsonLd)}
+					</script>
+				</>
+			)}
 			<Background />
 			<Ambient />
 			<ScrollProgress />
@@ -79,7 +97,13 @@ export function Home() {
 			<OriginHero subtle fluid />
 
 			<div id="projects">
-				<Projects spotlight demos />
+				{ProjectPreview ? (
+					<Suspense fallback={<div className="min-h-screen" />}>
+						<ProjectPreview />
+					</Suspense>
+				) : (
+					<Projects />
+				)}
 			</div>
 
 			<div id="about">

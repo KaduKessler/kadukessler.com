@@ -1,0 +1,220 @@
+.layout-3 > section {
+	min-width: 0;
+	border-top: 1px solid #353535;
+	padding-top: 18px;
+}
+.layout-3 h2,
+.end-contact h2 {
+	font-size: clamp(26px, 3.1vw, 36px);
+	letter-spacing: -0.045em;
+	line-height: 1.15;
+	font-weight: 600;
+}
+.layout-3 :where(h2) span {
+	font:
+		13px "Geist Mono",
+		monospace;
+	color: #969696;
+	margin-right: 16px;
+}
+.paired-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+.paired-card,
+.agenda-feature {
+	background: #151515;
+	border: 1px solid #303030;
+	border-radius: 18px;
+	overflow: hidden;
+	position: relative;
+}
+.paired-card {
+	display: flex;
+	flex-direction: column;
+}
+.paired-card .work-link {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+.paired-card .work-caption {
+	flex: 1;
+	padding: 20px;
+	gap: 10px;
+}
+.paired-card h3 {
+	font-size: 21px;
+	letter-spacing: -0.035em;
+}
+.paired-card :where(.work-caption) small {
+	margin-top: auto;
+	padding: 15px 104px 3px 0;
+}
+.change-media {
+	position: absolute;
+	bottom: 10px;
+	right: 12px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	cursor: pointer;
+	padding: 10px;
+	border-radius: 9px;
+	color: #ddd;
+}
+.change-media:hover {
+	background: #ffffff0c;
+}
+.agenda-feature {
+	display: grid;
+	grid-template-columns: 1fr 1.2fr;
+	align-items: center;
+	background: linear-gradient(115deg, #151515 36%, #211c16);
+	padding: 28px;
+	gap: 30px;
+}
+.agenda-feature .work-link {
+	padding: 14px;
+}
+.agenda-feature .lead-copy h3 {
+	font-size: clamp(27px, 3vw, 34px);
+}
+.booking-sample {
+	background: #111;
+	border-radius: 14px;
+	border: 1px solid #39342f;
+	padding: 20px;
+	min-width: 0;
+}
+.booking-heading,
+.booking-footer,
+.booking-footer button,
+.end-contact a {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+.booking-heading {
+	font-size: 15px;
+	font-weight: 550;
+}
+.booking-heading svg {
+	color: #f6ab63;
+}
+.booking-heading small {
+	margin-left: auto;
+	font-size: 11px;
+	color: #aaa;
+}
+.booking-slots {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 6px;
+	margin: 16px 0;
+}
+.booking-slots span {
+	text-align: center;
+	color: #bbb;
+	font-size: 12px;
+}
+.booking-slots button,
+.booking-footer button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	font-size: 13px;
+	cursor: pointer;
+	border-radius: 8px;
+	background: #242424;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+	transition: background 0.16s ease;
+}
+.booking-slots button:disabled,
+.booking-footer button:disabled {
+	cursor: default;
+	background: #181818;
+	color: #898989;
+}
+.booking-slots button:hover:enabled {
+	background: #483729;
+}
+.booking-slots button[aria-pressed="true"] {
+	box-shadow: inset 0 0 0 1px #ffb56e;
+	background: #432f20;
+	color: #ffbd7e;
+}
+.booking-footer {
+	justify-content: space-between;
+	color: #ccc;
+	font-size: 13px;
+	min-height: 44px;
+}
+.booking-footer strong {
+	display: block;
+	color: #8ee7bb;
+	font-weight: 500;
+}
+.booking-footer button {
+	background: #ffb56e;
+	color: #211504;
+	padding: 0 16px;
+	font-weight: 600;
+}
+.end-contact {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	flex-wrap: wrap;
+	border-top: 1px solid #383838;
+	margin-top: 24px;
+	padding: 42px 0;
+}
+.end-contact a {
+	background: #f7f7f7;
+	color: #111;
+	padding: 12px 20px;
+	border-radius: 30px;
+	font-weight: 550;
+	font-size: 15px;
+}
+@media (max-width: 760px) {
+	.paired-grid,
+	.agenda-feature {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+	.agenda-feature {
+		padding: 12px;
+	}
+	.agenda-feature .work-link {
+		padding: 10px;
+	}
+	.booking-sample {
+		padding: 12px;
+	}
+	.booking-footer {
+		font-size: 12px;
+	}
+	.booking-footer button {
+		padding: 0 10px;
+	}
+	.booking-heading {
+		font-size: 13px;
+	}
+	.paired-card .work-caption {
+		padding: 16px;
+	}
+	.paired-card :where(.work-caption) small {
+		padding-right: 94px;
+	}
+	.change-media {
+		right: 5px;
+		bottom: 6px;
+	}
+}

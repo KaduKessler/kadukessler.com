@@ -1,0 +1,206 @@
+.flow-destination .portfolio-preview {
+	padding-bottom: 60px;
+}
+/* Reserve the longer translation before the browser detects the locale. */
+.flow-destination .split-instructions {
+	display: block;
+	min-height: 2lh;
+}
+@media (max-width: 459px) {
+	.flow-destination .story-stack > p {
+		min-height: 4lh;
+	}
+}
+@media (max-width: 352px) {
+	.flow-destination .story-stack > p {
+		min-height: 5lh;
+	}
+}
+.flow-destination .project-navigation {
+	order: -1;
+	top: 20px;
+	height: 48px;
+	gap: 5px;
+}
+.portfolio-home {
+	display: grid;
+	place-items: center;
+	flex: 0 0 44px;
+	height: 38px;
+	border-radius: 999px;
+	transition: background-color 150ms ease-out;
+}
+.portfolio-home svg {
+	width: 25px;
+}
+.portfolio-home:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: -2px;
+}
+@media (hover: hover) {
+	.portfolio-home:hover {
+		background: var(--muted);
+	}
+}
+.flow-destination .project-navigation > div {
+	max-width: 210px;
+}
+.flow-destination .project-navigation input {
+	font-size: 13px;
+}
+.flow-destination .project-navigation > button {
+	flex-shrink: 0;
+}
+.flow-destination .collection {
+	gap: clamp(30px, 4vw, 48px);
+}
+.flow-destination .sample,
+.flow-destination .booking-sample,
+.flow-destination .cinema-card,
+.detail-zoom,
+.detail-gallery {
+	color: #fafafa;
+}
+.flow-destination .feature-choice button {
+	border: 0;
+}
+.flow-destination .feature-choice button:before {
+	display: none;
+}
+.flow-destination .feature-choice button[aria-pressed="true"] {
+	color: var(--tone);
+	background: color-mix(in srgb, var(--tone) 13%, #181818);
+}
+@media (max-width: 1050px) {
+	.flow-destination .project-navigation > div {
+		max-width: 175px;
+	}
+}
+@media (max-width: 899px) {
+	.flow-destination .project-navigation nav {
+		display: none;
+	}
+	.flow-destination .project-navigation select {
+		display: block;
+		width: 31%;
+	}
+	.flow-destination .project-navigation > div {
+		max-width: none;
+	}
+}
+@media (max-width: 580px) {
+	.flow-destination .project-navigation {
+		top: 14px;
+		gap: 2px;
+	}
+	.flow-destination .project-navigation select {
+		width: 82px;
+		padding-inline: 4px;
+	}
+	.flow-destination .project-navigation input {
+		padding-inline: 27px 18px;
+		font-size: 12px;
+	}
+	.flow-destination .project-navigation:has(input:focus) select {
+		display: none;
+	}
+	.flow-destination .project-navigation > button:after {
+		inset: 0;
+	}
+	.flow-destination .project-navigation > button:has(span) {
+		min-width: 32px;
+		padding: 3px;
+	}
+	.flow-destination .project-navigation > button:has(span) svg {
+		display: none;
+	}
+}
+@media (max-width: 360px) {
+	.flow-destination .project-navigation input:not(:focus)::placeholder {
+		color: transparent;
+	}
+	.flow-destination .project-navigation > div:not(:focus-within) > svg {
+		left: calc(50% - 7.5px);
+		pointer-events: none;
+	}
+	.flow-destination
+		.project-navigation
+		> div:has(input:not(:placeholder-shown))
+		> svg {
+		display: none;
+	}
+	.flow-destination .project-navigation input:not(:placeholder-shown) {
+		padding-left: 6px;
+	}
+}
+html:not(.dark) .flow-destination {
+	& #tier-highlights,
+	& .gallery article,
+	& .paired-card,
+	& .compact-grid .work-link,
+	& .agenda-feature {
+		background: var(--card);
+		border-color: var(--border);
+		color: var(--foreground);
+	}
+	& .feature-choice,
+	& .layout-3 > section,
+	& .end-contact {
+		border-color: var(--border);
+	}
+	& .feature-choice :is(button) {
+		color: #515151;
+	}
+	& .feature-choice :is(button)[aria-pressed="true"] {
+		background: color-mix(in srgb, var(--tone) 25%, white);
+		color: color-mix(in srgb, var(--tone) 35%, #181818);
+	}
+	& .gallery .showcase {
+		color: #fafafa;
+	}
+	& .gallery .eyebrow {
+		color: color-mix(in srgb, var(--accent-local) 38%, #181818);
+	}
+	& .gallery section a:hover {
+		color: var(--foreground);
+	}
+	& .project-intro,
+	& .gallery .story-stack p,
+	& .gallery .headline-stack h3,
+	& .work-caption :is(p),
+	& .agenda-feature .lead-copy p {
+		color: #474747;
+	}
+	& .work-caption small,
+	& .agenda-feature .lead-copy small,
+	& .layout-3 h2 span,
+	& .work-caption :is(svg) {
+		color: #646464;
+	}
+	& .change-media {
+		background: #efefef;
+		color: #303030;
+	}
+	& .paired-card .work-link:hover .work-caption,
+	& .compact-grid .work-link:hover {
+		background: color-mix(in srgb, var(--card-accent, #ccc) 10%, white);
+	}
+	& .work-link:hover .work-caption svg,
+	& .agenda-feature .work-link:hover span {
+		color: color-mix(in srgb, var(--card-accent, #ccc) 40%, #111);
+	}
+	& .end-contact :is(a) {
+		background: #171717;
+		color: #fff;
+	}
+}
+html:not(.dark) .project-detail .detail-copy {
+	color: #444;
+}
+html:not(.dark) .project-detail .detail-copy :is(h2, h3) {
+	color: #181818;
+}
+html:not(.dark) .project-detail .detail-links a:first-child {
+	background: #181818;
+	color: white;
+}

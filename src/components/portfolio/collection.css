@@ -1,0 +1,99 @@
+.collection,
+.collection > section {
+	scroll-margin-top: 78px;
+}
+.collection {
+	display: grid;
+	gap: 48px;
+	min-width: 0;
+}
+.collection h2 {
+	font-size: 22px;
+	letter-spacing: -0.04em;
+	font-weight: 550;
+	margin-bottom: 18px;
+}
+.collection .work-link {
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	transition:
+		border-color 0.18s ease,
+		background-color 0.18s ease;
+}
+.work-caption {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 18px;
+}
+.work-caption h3 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 17px;
+	line-height: 1.25;
+	letter-spacing: -0.025em;
+	font-weight: 600;
+}
+.work-caption svg,
+.lead-copy svg {
+	color: #aaa;
+	transition: transform 0.18s ease-out;
+}
+.work-caption p,
+.lead-copy p {
+	color: #b7b7b7;
+	font-size: 14px;
+	line-height: 1.55;
+	text-wrap: pretty;
+}
+.work-caption small,
+.lead-copy small {
+	font:
+		11px "Geist Mono",
+		monospace;
+	color: #999;
+	margin-top: 6px;
+}
+.work-photo {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+	background: #212121;
+}
+.work-photo img {
+	display: block;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+	transition:
+		opacity 0.24s ease,
+		transform 0.28s ease-out;
+}
+.work-photo img + img {
+	opacity: 0;
+	transform: translateY(6px);
+}
+.lead-copy h3 {
+	font-size: clamp(26px, 3vw, 38px);
+	line-height: 1.1;
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	margin: 12px 0;
+}
+.lead-copy p {
+	font-size: 17px;
+	max-width: 36ch;
+}
+.lead-copy span {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 24px;
+	font-size: 14px;
+	font-weight: 550;
+}

@@ -41,6 +41,20 @@ export type ProjectMeta = {
 	inProduction: boolean;
 	/** What the author personally did; shown on the featured card. */
 	contribution?: string;
+	/** One line on what the project changed for the people using it. */
+	outcome?: string;
+	/** Evidence behind the outcome, shown on highlighted cards. */
+	proof?: string;
+	/** Top tier of the projects page. */
+	highlight: boolean;
+	/** Listed only in the archive table of the projects page. */
+	archived: boolean;
+	/** The case page is long enough to count as a full case study. */
+	caseStudy: boolean;
+	/** What the project delivers, in plain words, for the quick look. */
+	delivers: string[];
+	/** Local screenshots from the case page, for the quick look. */
+	shots: { src: string; alt: string }[];
 };
 
 export type Project = ProjectMeta & {
@@ -84,6 +98,13 @@ function toMeta(
 		featured: project.featured,
 		inProduction: project.inProduction,
 		contribution: project.contribution?.[lang],
+		outcome: project.outcome?.[lang],
+		proof: project.proof?.[lang],
+		highlight: project.highlight,
+		archived: project.archived,
+		caseStudy: project.caseStudy,
+		delivers: project.delivers?.[lang] ?? [],
+		shots: project.digest[lang].shots,
 	};
 }
 

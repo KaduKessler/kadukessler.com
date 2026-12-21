@@ -1,5 +1,4 @@
 import {
-	ArrowRight,
 	ExternalLink,
 	FolderGit2,
 	Lock,
@@ -22,7 +21,7 @@ export function formatPeriod(project: ProjectMeta, present: string) {
 }
 
 /** Per-card hover accent, passed as a custom property set once per card. */
-function accentStyle(project: ProjectMeta) {
+export function accentStyle(project: ProjectMeta) {
 	const accent = projectAccent(project.slug);
 	return accent
 		? ({ "--card-accent": accent } as React.CSSProperties)
@@ -40,39 +39,7 @@ export function TechPill({ name }: { name: string }) {
 	);
 }
 
-/** "+N" pill for the technologies a compact card does not list. */
-function MoreTech({ count }: { count: number }) {
-	if (count <= 0) return null;
-	return (
-		<span className="rounded-md border border-dashed border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">
-			{`+${count}`}
-		</span>
-	);
-}
-
-function ExternalLinkBadge({
-	href,
-	icon: Icon,
-	label,
-}: {
-	href: string;
-	icon: typeof SquareArrowOutUpRight;
-	label: string;
-}) {
-	return (
-		<a
-			href={href}
-			target="_blank"
-			rel="noopener noreferrer"
-			className="relative z-20 -my-1 -mr-1 inline-flex items-center gap-1 rounded px-1 py-1 text-[11px] text-muted-foreground/70 transition-colors hover:text-foreground hover:underline"
-		>
-			<Icon className="size-3" />
-			<LanguageReveal inline>{label}</LanguageReveal>
-		</a>
-	);
-}
-
-function ProjectThumbnail({
+export function ProjectThumbnail({
 	project,
 	aspectClassName,
 	logoPadding = "p-5",
@@ -215,99 +182,81 @@ export function MinimalCard({
 	);
 }
 
-export function GalleryCard({ project }: { project: ProjectMeta }) {
+/** Archive row link: the live site when there is one, else the repository. */
+function ArchiveLink({ project }: { project: ProjectMeta }) {
 	const { t } = useTranslation();
-
+	const href = project.demo ?? project.repo;
+	if (!href) return null;
+	const label = project.demo ? t("projects.viewLive") : t("projects.viewRepo");
+	const Icon = project.demo ? SquareArrowOutUpRight : ExternalLink;
 	return (
-		<div
-			style={accentStyle(project)}
-			className="card-elevated group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
+		<a
+			href={href}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={`${label}: ${project.title}`}
+			title={label}
+			className="inline-grid size-8 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
 		>
-			<Link
-				to={`/projects/${project.slug}`}
-				className="absolute inset-0 z-10 rounded-xl"
-				aria-label={`${project.title}: ${t("projects.viewDetails")}`}
-			/>
+			<Icon className="size-3.5" />
+		</a>
+	);
+}
 
-			<ProjectThumbnail project={project} aspectClassName="aspect-video" />
-
-			<div className="@container flex flex-1 flex-col gap-2.5 p-4">
-				<div className="flex flex-col gap-0.5">
-					<div className="flex items-start justify-between gap-2">
-						<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-							<span
-								title={project.title}
-								className="line-clamp-2 break-words font-medium text-foreground"
+/** Older and smaller projects as a plain table: year, name, type, stack. */
+export function ArchiveTable({ projects }: { projects: ProjectMeta[] }) {
+	const { t } = useTranslation();
+	return (
+		<table className="w-full table-fixed border-collapse text-left text-sm">
+			<thead className="font-mono text-[11px] text-muted-foreground">
+				<tr className="border-b border-border">
+					<th scope="col" className="w-14 py-2 font-normal">
+						{t("projects.year")}
+					</th>
+					<th scope="col" className="py-2 font-normal">
+						{t("projects.project")}
+					</th>
+					<th scope="col" className="hidden py-2 font-normal sm:table-cell">
+						{t("projects.type")}
+					</th>
+					<th scope="col" className="hidden py-2 font-normal md:table-cell">
+						{t("projects.builtWith")}
+					</th>
+					<th scope="col" className="w-10 py-2 font-normal">
+						<span className="sr-only">{t("projects.link")}</span>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				{projects.map((project) => (
+					<tr
+						key={project.slug}
+						data-slug={project.slug}
+						className="border-b border-border/60 transition-colors hover:bg-muted/40"
+					>
+						<td className="py-2.5 font-mono text-xs text-muted-foreground">
+							{project.periodStart.slice(-4)}
+						</td>
+						<td className="py-2.5 pr-3">
+							<Link
+								to={`/projects/${project.slug}`}
+								className="font-medium text-foreground underline-offset-4 hover:underline"
 							>
 								{project.title}
-							</span>
-						</div>
-						{project.inProduction ? (
-							<span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground">
-								<span className="size-1.5 rounded-full bg-emerald-500" />
-								<LanguageReveal inline>
-									{t("projects.inProduction")}
-								</LanguageReveal>
-							</span>
-						) : (
-							project.status === "private" && (
-								<Lock
-									role="img"
-									aria-label={t("projects.privateBadge")}
-									className="mt-0.5 size-3 shrink-0 text-muted-foreground"
-								/>
-							)
-						)}
-					</div>
-					{/* Narrow cards stack type and period (no separator dot) instead
-						    of letting both wrap mid-phrase side by side. The query is on
-						    the card body, not on this column, so private cards (lock
-						    icon beside the title) and public ones switch together. The
-						    270px threshold sits just above the longest PT line in its
-						    one-line form (tight tracking, ~266px incl. the lock column). */}
-					<span className="flex flex-col font-mono text-[11px] text-muted-foreground @[270px]:flex-row @[270px]:items-center @[270px]:gap-1">
-						<span className="break-words">{project.type}</span>
-						<span className="hidden text-muted-foreground/30 @[270px]:inline">
-							·
-						</span>
-						<span className="break-words normal-case tracking-normal">
-							{formatPeriod(project, t("projects.present"))}
-						</span>
-					</span>
-				</div>
-
-				<p className="line-clamp-2 text-[13px] leading-relaxed text-foreground/80">
-					{project.cardSummary ?? project.summary}
-				</p>
-
-				<div className="flex flex-wrap gap-1.5">
-					{project.stack.slice(0, 4).map((tech) => (
-						<TechPill key={tech} name={tech} />
-					))}
-					<MoreTech count={project.stack.length - 4} />
-				</div>
-
-				<div className="mt-auto flex items-center justify-between pt-1">
-					<span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-						<LanguageReveal inline>{t("projects.viewDetails")}</LanguageReveal>
-						<ArrowRight className="size-3 arrow-accent" />
-					</span>
-					{project.demo && (
-						<ExternalLinkBadge
-							href={project.demo}
-							icon={SquareArrowOutUpRight}
-							label={t("projects.viewLive")}
-						/>
-					)}
-					{!project.demo && project.repo && (
-						<ExternalLinkBadge
-							href={project.repo}
-							icon={ExternalLink}
-							label={t("projects.viewRepo")}
-						/>
-					)}
-				</div>
-			</div>
-		</div>
+							</Link>
+						</td>
+						<td className="hidden truncate py-2.5 pr-3 text-muted-foreground sm:table-cell">
+							{project.type}
+						</td>
+						<td className="hidden truncate py-2.5 pr-3 font-mono text-xs text-muted-foreground md:table-cell">
+							{project.stack.slice(0, 3).join(" · ")}
+						</td>
+						<td className="py-1 text-right">
+							<ArchiveLink project={project} />
+						</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
 	);
 }

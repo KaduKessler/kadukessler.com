@@ -32,6 +32,10 @@ async function main() {
 		});
 		for (const route of routes) {
 			const page = await browser.newPage();
+			// Match the first render in i18n.ts regardless of the build machine's locale.
+			await page.evaluateOnNewDocument(() => {
+				localStorage.setItem("i18nextLng", "en");
+			});
 			await page.setRequestInterception(true);
 			page.on("request", (request) => {
 				if (new URL(request.url()).origin === base || request.url().startsWith("data:")) request.continue();
@@ -43,6 +47,13 @@ async function main() {
 			await page.evaluate(() => document.fonts.ready);
 			await page.evaluate((route) => {
 				document.getElementById("root").dataset.prerenderPath = route;
+				// Keep adjacent JSX text nodes separate when the HTML is parsed again.
+				const walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT);
+				while (walker.nextNode()) {
+					const text = walker.currentNode;
+					if (text.previousSibling?.nodeType === Node.TEXT_NODE)
+						text.before(document.createComment(" "));
+				}
 				// Content that depends on today's date (e.g. durations) is added after
 				// mount; it must not be baked into the HTML or it would be stale and
 				// would not match the first client render.

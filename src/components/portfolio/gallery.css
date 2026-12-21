@@ -1,0 +1,623 @@
+.gallery {
+	position: relative;
+	margin: auto;
+	width: min(1080px, 92%);
+	padding: clamp(24px, 5vh, 64px) 0 18px;
+	height: calc(100dvh - 72px);
+	overflow-y: auto;
+	scrollbar-width: thin;
+	font:
+		15px / 1.5 Geist,
+		sans-serif;
+	color: #fafafa;
+}
+html.dark body:has(.gallery) {
+	background: #0a0a0a;
+}
+@scope (.gallery) {
+	:scope svg {
+		width: 17px;
+		height: 17px;
+		flex-shrink: 0;
+	}
+	:scope button {
+		cursor: pointer;
+		transition:
+			background-color 0.16s ease,
+			color 0.16s ease,
+			transform 0.16s ease-out;
+	}
+	:scope button:active {
+		transform: scale(0.97);
+	}
+	:scope button:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+	:scope :focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	:scope header,
+	.bar,
+	.product,
+	.pay,
+	.split,
+	.out,
+	.totals,
+	.switcher,
+	.shots > div,
+	:scope a,
+	.booking-body > div {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	:scope header,
+	.product,
+	.pay,
+	.totals {
+		justify-content: space-between;
+	}
+	:scope header {
+		color: #aaa;
+		font-size: 14px;
+	}
+	:scope :where(header) span,
+	.eyebrow {
+		font:
+			12px "Geist Mono",
+			monospace;
+		letter-spacing: 0.05em;
+	}
+	:scope h1 {
+		font-size: clamp(30px, 4vw, 46px);
+		letter-spacing: -0.045em;
+		font-weight: 600;
+		margin: 28px 0;
+	}
+	:scope article {
+		display: grid;
+		grid-template-columns: 0.87fr 1.3fr;
+		overflow: hidden;
+		background: #131313;
+		border: 1px solid #303030;
+		border-radius: 22px;
+		align-items: center;
+	}
+	:scope section {
+		padding: clamp(24px, 4vw, 50px);
+	}
+	.eyebrow {
+		color: var(--accent-local);
+	}
+	:scope h2 {
+		font-size: clamp(31px, 3.6vw, 44px);
+		letter-spacing: -0.05em;
+		line-height: 1.08;
+		margin: 14px 0 28px;
+		font-weight: 600;
+	}
+	:scope h3 {
+		font-size: 19px;
+		letter-spacing: -0.025em;
+		font-weight: 550;
+	}
+	:scope :where(section) p {
+		color: #bbb;
+		line-height: 1.65;
+		margin: 8px 0 26px;
+		text-wrap: pretty;
+	}
+	:scope a {
+		width: fit-content;
+	}
+	:scope section a {
+		font-size: 14px;
+		font-weight: 550;
+		border-bottom: 1px solid #666;
+		padding: 5px 0;
+	}
+	:scope a:hover {
+		color: var(--accent-local, white);
+	}
+	:scope a svg {
+		transition: transform 0.18s ease-out;
+	}
+	:scope section a:hover svg {
+		transform: translate(2px, -2px);
+	}
+	.showcase {
+		padding: 26px clamp(16px, 3vw, 42px);
+		background: radial-gradient(
+			ellipse at center,
+			color-mix(in srgb, var(--accent-local) 16%, #151515),
+			#191919 85%
+		);
+		min-width: 0;
+	}
+	.switcher,
+	.shots > div {
+		justify-content: center;
+		gap: 4px;
+		flex-wrap: wrap;
+	}
+	.switcher {
+		background: #101010;
+		width: fit-content;
+		margin: auto;
+		padding: 4px;
+		border-radius: 30px;
+	}
+	.switcher button,
+	.shots > div button {
+		padding: 8px 16px;
+		border-radius: 24px;
+		color: #bbb;
+		font-size: 13px;
+	}
+	.switcher button[aria-pressed="true"],
+	.shots > div button[aria-pressed="true"] {
+		background: #373737;
+		color: white;
+	}
+	.switcher button:hover,
+	.shots button:hover {
+		color: white;
+	}
+	.stage {
+		display: grid;
+		align-items: center;
+		min-height: 407px;
+		padding: 20px 0;
+	}
+	.hint {
+		font-size: 13px;
+		color: #c2c2c2;
+		text-align: center;
+		min-height: 40px;
+		text-wrap: balance;
+	}
+	.hint b {
+		color: var(--accent-local);
+		font-weight: 500;
+	}
+	.pos,
+	.chatbox,
+	.nutrition {
+		margin: auto;
+		overflow: hidden;
+		border: 1px solid #ffffff18;
+		border-radius: 16px;
+		box-shadow: 0 16px 38px #0003;
+	}
+	.pos {
+		max-width: 460px;
+		background: #111823;
+		color: #f9fafc;
+		padding: 0 19px 19px;
+	}
+	.bar {
+		font-weight: 600;
+		min-height: 62px;
+	}
+	.bar img {
+		height: 36px;
+		width: 36px;
+		object-fit: contain;
+	}
+	.pos :where(.bar) small {
+		margin-left: auto;
+		color: #ff9d59;
+		background: #ff963414;
+		padding: 4px 10px;
+		border-radius: 7px;
+	}
+	.product {
+		border-top: 1px solid #ffffff14;
+		padding: 10px 0;
+		font-size: 14px;
+		font-weight: 550;
+	}
+	.product > svg {
+		color: #ff984f;
+		width: 23px;
+		height: 23px;
+	}
+	.product div {
+		margin-right: auto;
+	}
+	.product small,
+	.receipt small,
+	.chatbox small {
+		display: block;
+		color: #a6b2c4;
+		font-weight: 400;
+	}
+	.product button,
+	.booking .bar button {
+		background: #ffffff12;
+		display: grid;
+		place-items: center;
+		border-radius: 10px;
+		width: 38px;
+		height: 38px;
+	}
+	.product button:hover {
+		background: #ffffff24;
+	}
+	.product b {
+		min-width: 20px;
+		text-align: center;
+	}
+	.pay {
+		background: #ff9852;
+		color: #20170e;
+		font-weight: 650;
+		padding: 14px 16px;
+		border-radius: 10px;
+		width: 100%;
+		margin-top: 10px;
+	}
+	.pay:hover {
+		background: #ffb47c;
+	}
+	.receipt {
+		min-height: 248px;
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		gap: 9px;
+		text-align: center;
+	}
+	.receipt > svg {
+		color: #62dfb8;
+		width: 38px;
+		height: 38px;
+	}
+	.receipt strong {
+		font-size: 21px;
+	}
+	.receipt .pay {
+		justify-content: center;
+	}
+	.chatbox {
+		max-width: 380px;
+		background: #112326;
+		font-size: 14px;
+	}
+	.chatbox .bar {
+		padding: 9px 18px;
+		background: #1b3136;
+	}
+	.chatbox img {
+		border-radius: 50%;
+		background: #063523;
+	}
+	.chatbox small {
+		color: #8ed4be;
+	}
+	.thread {
+		padding: 16px;
+		background: radial-gradient(#ffffff09 1px, transparent 1px) 0 0 / 12px 12px;
+	}
+	.out,
+	.bubble,
+	.totals {
+		background: #21393e;
+		border-radius: 14px 14px 14px 3px;
+		padding: 12px 14px;
+	}
+	.out {
+		margin-left: auto;
+		width: fit-content;
+		background: #15634e;
+		border-radius: 14px 14px 3px;
+		padding: 10px 12px;
+	}
+	.bubble {
+		margin: 10px 0;
+		text-wrap: pretty;
+	}
+	.split {
+		font-size: 13px;
+		margin-top: 7px;
+	}
+	.split span {
+		margin-left: auto;
+		color: #c2d5d2;
+	}
+	.split button {
+		background: #32554f;
+		color: #a6ffdc;
+		width: 75px;
+		border-radius: 8px;
+		padding: 8px 4px;
+		font-weight: 550;
+	}
+	.split button:hover {
+		background: #406963;
+	}
+	.totals {
+		text-align: center;
+		font-size: 12px;
+		padding: 10px 20px;
+	}
+	.totals strong {
+		display: block;
+		font-size: 17px;
+		color: #91ebbe;
+	}
+	.nutrition {
+		container-type: inline-size;
+		position: relative;
+		background: #f2f0e6;
+		color: #183c30;
+		font-family: Georgia, serif;
+	}
+	.brand {
+		background: #19392c;
+		color: #fffcf2;
+		padding: 14px 6%;
+		line-height: 1.2;
+		font-size: 18px;
+	}
+	.brand small,
+	.intro small {
+		display: block;
+		text-transform: uppercase;
+
+		font:
+			10px Geist,
+			sans-serif;
+		letter-spacing: 0.16em;
+		margin-top: 4px;
+		color: #dfc489;
+	}
+	.landing {
+		position: relative;
+		height: 60cqw;
+		min-height: 245px;
+		overflow: hidden;
+	}
+	.photo {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: 48%;
+		height: 100%;
+		background:
+			url("/images/projects/nutri-adelaine-cover.webp") 87% bottom / auto 111%
+			no-repeat;
+		mask-image: linear-gradient(90deg, transparent, #000 16%);
+	}
+	.intro {
+		position: relative;
+		padding: 0 0 0 6%;
+		display: grid;
+		align-content: center;
+		height: 100%;
+		justify-items: start;
+	}
+	.intro small {
+		color: #79541e;
+		font-size: clamp(8px, 2cqw, 11px);
+	}
+	.intro strong {
+		font-size: clamp(26px, 6.8cqw, 40px);
+		max-width: 52%;
+		line-height: 1.02;
+		letter-spacing: -0.04em;
+		margin: 12px 0 20px;
+	}
+	.intro button {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		border-radius: 30px;
+		background: #d7aa4e;
+		color: #17291b;
+		font:
+			600 clamp(12px, 2.6cqw, 15px) Geist,
+			sans-serif;
+		padding: 12px 15px;
+	}
+	.intro button:hover {
+		background: #e5bd67;
+	}
+	.booking {
+		position: absolute;
+		inset: 0;
+		background: #efeae2;
+		font:
+			14px / 1.5 Geist,
+			sans-serif;
+	}
+	.booking .bar {
+		background: #086754;
+		color: white;
+		padding: 0 16px;
+	}
+	.booking .bar button {
+		margin-left: auto;
+	}
+	.booking-body {
+		padding: 16px 6%;
+	}
+	.booking-body button {
+		border: 1px solid #799d8e;
+		padding: 7px 14px;
+		border-radius: 30px;
+		margin: 10px 0;
+		text-transform: capitalize;
+	}
+	.booking-body button[aria-pressed="true"] {
+		background: #086754;
+		color: white;
+	}
+	.booking-body p {
+		background: #dbf7cc;
+		border-radius: 12px 12px 3px;
+		padding: 12px;
+		margin: 4px 0 10px auto;
+		max-width: 90%;
+		box-shadow: 0 1px 3px #0002;
+	}
+	.shots > button {
+		position: relative;
+		width: 100%;
+		cursor: zoom-in;
+	}
+	.shots img {
+		width: 100%;
+		height: 300px;
+		object-fit: contain;
+		border-radius: 10px;
+	}
+	.shots svg {
+		position: absolute;
+		right: 10px;
+		top: 10px;
+		background: #111c;
+		color: white;
+		width: 36px;
+		height: 36px;
+		padding: 9px;
+		border-radius: 50%;
+	}
+	.shots > div button {
+		padding: 7px 10px;
+		font-size: 12px;
+	}
+	.shots dialog {
+		margin: auto;
+		background: #111;
+		border-radius: 14px;
+		width: 94vw;
+	}
+	.shots dialog::backdrop {
+		background: #000c;
+	}
+	.shots dialog img {
+		height: auto;
+		max-height: 88dvh;
+	}
+	.shots dialog button {
+		position: absolute;
+		right: 0;
+		top: 0;
+		width: 54px;
+		height: 54px;
+	}
+	@keyframes reveal-content {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.appear {
+			animation: reveal-content 0.24s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+		}
+		.bubble {
+			animation-delay: 0.12s;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:scope * {
+			transition: none;
+		}
+	}
+	@media (max-width: 820px) {
+		:scope {
+			max-width: 600px;
+			padding-top: 18px;
+		}
+		:scope section {
+			display: contents;
+		}
+		:scope article .eyebrow {
+			margin: 18px 20px 0;
+		}
+		:scope article h2 {
+			margin: 6px 20px 14px;
+		}
+		.showcase {
+			grid-row: 3;
+		}
+		:scope article h3 {
+			margin: 18px 20px 0;
+		}
+		:scope article section p {
+			margin: 6px 20px;
+		}
+		:scope article section a {
+			margin: 4px 20px 20px;
+		}
+		:scope article {
+			grid-template-columns: 1fr;
+		}
+		:scope h1 {
+			margin: 16px 0;
+			font-size: 29px;
+		}
+		:scope h2 {
+			margin: 6px 0 10px;
+		}
+		:scope h3 {
+			font-size: 17px;
+		}
+		:scope :where(section) p {
+			font-size: 14px;
+			line-height: 1.5;
+			margin: 5px 0 8px;
+		}
+		.showcase {
+			padding: 16px 12px;
+		}
+		.stage {
+			min-height: 0;
+			padding: 16px 0;
+		}
+		.pos {
+			padding: 0 12px 12px;
+		}
+		.product {
+			gap: 6px;
+			font-size: 13px;
+		}
+		.thread {
+			padding: 10px;
+		}
+		.split {
+			gap: 5px;
+		}
+		.shots img {
+			height: 220px;
+		}
+	}
+	@media (max-width: 400px) {
+		.product > svg {
+			display: none;
+		}
+		.booking-body {
+			padding: 10px;
+			font-size: 13px;
+		}
+		.intro button {
+			padding: 10px;
+		}
+		.split {
+			font-size: 12px;
+		}
+		.thread {
+			padding: 7px;
+		}
+		.bubble {
+			padding: 10px;
+		}
+		.nutrition .landing {
+			min-height: 258px;
+		}
+	}
+}

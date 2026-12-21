@@ -124,34 +124,60 @@
 		font-size: 14px;
 	}
 }
-[data-preview-panel]:has(.project-detail) {
-	height: min(88dvh, 820px);
+[data-preview-panel][data-preview-detail] {
+	height: 92svh;
+}
+@media (min-width: 640px) {
+	[data-preview-panel][data-preview-detail] {
+		height: min(88svh, 820px);
+	}
 }
 .detail-gallery {
 	background: #0e0e0e;
 }
 .detail-expand,
-.detail-gallery > img,
 .detail-demo {
-	height: clamp(156px, 34dvh, 340px);
+	height: clamp(156px, 34svh, 340px);
 	width: 100%;
 	display: grid;
 	place-items: center;
 	position: relative;
 	overflow: hidden;
 }
-.detail-gallery img {
+.detail-images {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.detail-images img {
+	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
 	min-height: 0;
+	opacity: 0;
+}
+.detail-images img[data-visible="true"] {
+	opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.detail-images img {
+		transition: opacity 180ms ease-out;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.detail-images img {
+		transition-property: none;
+	}
 }
 .detail-expand {
 	cursor: zoom-in;
 	grid-template-rows: 100%;
 }
 .detail-expand svg,
-.detail-demo small,
 .detail-zoom > button {
 	position: absolute;
 	right: 12px;
@@ -166,10 +192,11 @@
 	height: 40px;
 }
 .detail-demo .demo-wrap {
-	width: min(100%, 60dvh, 600px);
+	width: min(100%, 58svh, 600px);
 }
 .detail-controls,
 .detail-links,
+.detail-secondary,
 .detail-links :is(a, button) {
 	display: flex;
 	align-items: center;
@@ -181,7 +208,7 @@
 	color: #ccc;
 	font-size: 12px;
 	padding: 0 6px;
-	min-height: 48px;
+	height: 48px;
 }
 .detail-controls span {
 	flex: 1;
@@ -208,8 +235,15 @@
 	align-items: center;
 	padding: 52px 10px 0;
 }
-.detail-zoom .detail-gallery > img {
-	height: calc(100dvh - 112px);
+.detail-zoom > button {
+	z-index: 1;
+}
+.detail-zoom-media {
+	justify-self: center;
+	width: min(100%, 1120px);
+}
+.detail-zoom .detail-gallery > .detail-images {
+	height: min(68svh, 680px, calc(100dvh - 112px));
 }
 .detail-copy {
 	padding: clamp(16px, 4vw, 28px);
@@ -238,12 +272,18 @@
 	color: var(--card-accent, #eee);
 }
 .detail-links {
-	margin-top: 22px;
-	padding-top: 16px;
-	border-top: 1px solid #333;
+	flex-shrink: 0;
+	justify-content: space-between;
+	padding: 8px clamp(12px, 3vw, 24px);
+	border-top: 1px solid var(--border);
+	background: var(--card);
 	flex-wrap: wrap;
 	gap: 6px 16px;
 	font-size: 14px;
+}
+.detail-secondary {
+	flex-wrap: wrap;
+	gap: 0 12px;
 }
 .detail-links :is(a, button) {
 	cursor: pointer;
@@ -252,7 +292,7 @@
 .detail-links :is(a, button):hover {
 	text-decoration: underline;
 }
-.detail-links a:first-child {
+.detail-links > a {
 	padding: 0 16px;
 	border-radius: 24px;
 	background: white;
@@ -262,6 +302,32 @@
 .detail-links button {
 	min-width: 114px;
 	justify-content: center;
+}
+@media (max-width: 639px) {
+	.detail-expand,
+	.detail-demo {
+		height: min(34svh, 60vw);
+	}
+	.detail-links {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding-block: 7px 2px;
+	}
+	.detail-links > a {
+		justify-content: center;
+	}
+	.detail-secondary {
+		justify-content: center;
+		column-gap: 10px;
+		font-size: 12px;
+	}
+	.detail-secondary :is(a, button) {
+		min-height: 36px;
+	}
+	.detail-links button {
+		min-width: 0;
+	}
 }
 @media (max-width: 820px) {
 	.project-intro {

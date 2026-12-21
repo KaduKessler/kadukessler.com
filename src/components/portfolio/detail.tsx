@@ -6,30 +6,65 @@ import {
 	Expand,
 	X,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { Dialog } from "radix-ui";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ProjectDemo } from "@/components/sections/project-demo";
 import type { ProjectMeta } from "@/lib/projects";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useCopy } from "./copy";
 import { englishStories, stories } from "./stories";
 
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 function Screens({ p }: { p: ProjectMeta }) {
 	const l = useCopy();
+	const reduced = usePrefersReducedMotion();
 	const [index, setIndex] = useState(0);
+	const [shown, setShown] = useState(0);
+	const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
+	const [zoom, setZoom] = useState(false);
+	const zoomTrigger = useRef<HTMLButtonElement>(null);
 	const start = useRef<[number, number] | null>(null);
+	const swiped = useRef(false);
 	const shots =
 		p.cover && ["eloo-offices", "eloo-pericias-site"].includes(p.slug)
 			? [{ src: p.cover, alt: p.coverAlt || p.title }, ...p.shots]
 			: p.shots;
+	const selected = shots[index]?.src;
+	useLayoutEffect(() => {
+		if (selected && loaded.has(selected)) setShown(index);
+	}, [index, selected, loaded]);
 	if (!shots.length)
 		return (
-			<div className="detail-demo">
-				<ProjectDemo slug={p.slug} play={0} />
-				<small>{l("Simulação", "Demo")}</small>
-			</div>
+			<section className="detail-gallery" aria-label={l("Simulação", "Demo")}>
+				<div className="detail-demo">
+					<ProjectDemo slug={p.slug} play={0} />
+				</div>
+				<div className="detail-controls">
+					<span>{l("Simulação", "Demo")}</span>
+				</div>
+			</section>
 		);
-	const shot = shots[index];
+	const shot = shots[shown];
+	const images = () =>
+		shots.map((item, i) => (
+			<img
+				key={item.src}
+				src={item.src}
+				alt={item.alt}
+				aria-hidden={i !== shown}
+				data-visible={i === shown}
+				decoding="async"
+				loading={i === index ? "eager" : "lazy"}
+				onLoad={() =>
+					setLoaded((current) =>
+						current.has(item.src) ? current : new Set([...current, item.src]),
+					)
+				}
+			/>
+		));
 	const move = (d: number) =>
 		setIndex((i) => (i + d + shots.length) % shots.length);
 	const navigate = (e: React.KeyboardEvent) => {
@@ -50,8 +85,12 @@ function Screens({ p }: { p: ProjectMeta }) {
 			className="detail-gallery"
 			onKeyDown={navigate}
 			onTouchStart={(e) => {
+				swiped.current = false;
 				const t = e.touches[0];
 				start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
+			}}
+			onTouchCancel={() => {
+				start.current = null;
 			}}
 			onTouchEnd={(e) => {
 				const origin = start.current;
@@ -59,18 +98,27 @@ function Screens({ p }: { p: ProjectMeta }) {
 				if (!origin) return;
 				const t = e.changedTouches[0],
 					dx = t.clientX - origin[0];
-				if (Math.abs(dx) > Math.max(44, Math.abs(t.clientY - origin[1]) * 1.5))
+				if (
+					Math.abs(dx) > Math.max(44, Math.abs(t.clientY - origin[1]) * 1.5)
+				) {
+					swiped.current = true;
 					move(dx < 0 ? 1 : -1);
+				}
 			}}
 		>
 			{expanded ? (
-				<img src={shot.src} alt={shot.alt} />
+				<div className="detail-images">{images()}</div>
 			) : (
 				<Dialog.Trigger
+					ref={zoomTrigger}
 					className="detail-expand"
 					aria-label={l("Ampliar tela", "Enlarge screenshot")}
+					onClick={(e) => {
+						if (swiped.current && e.detail > 0) e.preventDefault();
+						swiped.current = false;
+					}}
 				>
-					<img src={shot.src} alt={shot.alt} />
+					<span className="detail-images">{images()}</span>
 					<Expand size={18} />
 				</Dialog.Trigger>
 			)}
@@ -85,7 +133,7 @@ function Screens({ p }: { p: ProjectMeta }) {
 					</button>
 				)}
 				<span aria-live="polite">
-					{index + 1} / {shots.length} · {shot.alt}
+					{shown + 1} / {shots.length} · {shot.alt}
 				</span>
 				{shots.length > 1 && (
 					<button
@@ -100,31 +148,77 @@ function Screens({ p }: { p: ProjectMeta }) {
 		</section>
 	);
 	return (
-		<Dialog.Root>
+		<Dialog.Root open={zoom} onOpenChange={setZoom}>
 			{gallery(false)}
-			<Dialog.Portal>
-				<Dialog.Overlay className="fixed inset-0 z-[80] bg-black/95" />
-				<Dialog.Content
-					className="detail-zoom"
-					onKeyDown={navigate}
-					aria-describedby={undefined}
-				>
-					<Dialog.Title className="sr-only">{p.title}</Dialog.Title>
-					<Dialog.Close
-						aria-label={l("Fechar ampliação", "Close enlarged view")}
-					>
-						<X />
-					</Dialog.Close>
-					{gallery(true)}
-				</Dialog.Content>
-			</Dialog.Portal>
+			<AnimatePresence>
+				{zoom && (
+					<Dialog.Portal forceMount>
+						<Dialog.Overlay asChild forceMount>
+							<motion.div
+								data-detail-zoom-layer=""
+								className="fixed inset-0 z-[80] bg-black/95"
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: reduced ? 0 : 0.18, ease: EASE_OUT }}
+							/>
+						</Dialog.Overlay>
+						<Dialog.Content
+							asChild
+							forceMount
+							onInteractOutside={(event) => {
+								if (
+									event.target instanceof Node &&
+									zoomTrigger.current?.contains(event.target)
+								)
+									event.preventDefault();
+							}}
+							onKeyDown={(event) => {
+								if (event.key === "Escape") {
+									event.preventDefault();
+									event.stopPropagation();
+									setZoom(false);
+									return;
+								}
+								navigate(event);
+							}}
+							aria-describedby={undefined}
+						>
+							<motion.div
+								data-detail-zoom-layer=""
+								className="detail-zoom"
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: reduced ? 0 : 0.18, ease: EASE_OUT }}
+							>
+								<Dialog.Title className="sr-only">{p.title}</Dialog.Title>
+								<Dialog.Close
+									data-detail-zoom-close=""
+									aria-label={l("Fechar ampliação", "Close enlarged view")}
+								>
+									<X />
+								</Dialog.Close>
+								<motion.div
+									className="detail-zoom-media"
+									initial={{ scale: reduced ? 1 : 0.97 }}
+									animate={{ scale: 1 }}
+									exit={{ scale: reduced ? 1 : 0.98 }}
+									transition={{ duration: reduced ? 0 : 0.18, ease: EASE_OUT }}
+								>
+									{gallery(true)}
+								</motion.div>
+							</motion.div>
+						</Dialog.Content>
+					</Dialog.Portal>
+				)}
+			</AnimatePresence>
 		</Dialog.Root>
 	);
 }
 
 export function Detail({ project: p }: { project: ProjectMeta }) {
 	const l = useCopy();
-	const [copy, setCopy] = useState(l("Copiar link", "Copy link"));
 	const [problem, role] = (l("pt", "en") === "pt" ? stories : englishStories)[
 		p.slug
 	] ?? [p.outcome, p.summary];
@@ -142,43 +236,46 @@ export function Detail({ project: p }: { project: ProjectMeta }) {
 						<li key={line}>{line}</li>
 					))}
 				</ul>
-				<div className="detail-links">
-					<Link to={`/projects/${p.slug}`}>
-						{l("Ver estudo completo", "View case study")}{" "}
-						<ArrowUpRight size={15} />
-					</Link>
-					{p.demo && (
-						<a href={p.demo} target="_blank" rel="noreferrer">
-							{l("Visitar site", "Visit site")}
-						</a>
-					)}
-					{p.repo && (
-						<a href={p.repo} target="_blank" rel="noreferrer">
-							{l("Repositório", "Repository")}
-						</a>
-					)}
-					<button
-						type="button"
-						aria-live="polite"
-						onClick={async () => {
-							try {
-								await navigator.clipboard.writeText(location.href);
-								setCopy(l("Link copiado", "Link copied"));
-							} catch {
-								setCopy(
-									l(
-										"Copie o endereço no navegador",
-										"Copy the URL from the address bar",
-									),
-								);
-							}
-						}}
-					>
-						<Copy size={15} />
-						{copy}
-					</button>
-				</div>
 			</div>
 		</div>
+	);
+}
+
+export function DetailActions({ project: p }: { project: ProjectMeta }) {
+	const l = useCopy();
+	const [copy, setCopy] = useState(l("Copiar link", "Copy link"));
+	return (
+		<footer className="detail-links">
+			<Link to={`/projects/${p.slug}`}>
+				{l("Ver estudo completo", "View case study")} <ArrowUpRight size={15} />
+			</Link>
+			<div className="detail-secondary">
+				{p.demo && (
+					<a href={p.demo} target="_blank" rel="noreferrer">
+						{l("Visitar site", "Visit site")}
+					</a>
+				)}
+				{p.repo && (
+					<a href={p.repo} target="_blank" rel="noreferrer">
+						{l("Repositório", "Repository")}
+					</a>
+				)}
+				<button
+					type="button"
+					aria-live="polite"
+					onClick={async () => {
+						try {
+							await navigator.clipboard.writeText(location.href);
+							setCopy(l("Link copiado", "Link copied"));
+						} catch {
+							setCopy(l("Falha ao copiar", "Copy failed"));
+						}
+					}}
+				>
+					<Copy size={15} />
+					{copy}
+				</button>
+			</div>
+		</footer>
 	);
 }

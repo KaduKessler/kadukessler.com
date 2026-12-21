@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ProjectQuickLook } from "@/components/sections/project-quick-look";
 import type { ProjectMeta } from "@/lib/projects";
-import { Detail } from "./detail";
+import { Detail, DetailActions } from "./detail";
 import { Interactive } from "./interactive";
 export type Group = { id: string; label: string; items: ProjectMeta[] };
 export type LayoutProps = {
@@ -77,6 +77,7 @@ export function Collection({
 				slug={active ? slug : null}
 				projects={projects}
 				Content={Detail}
+				Footer={DetailActions}
 				onSlugChange={setSlug}
 				returnFocus={trigger}
 			/>

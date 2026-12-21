@@ -602,6 +602,13 @@ body:has([data-preview-panel][data-state="closed"]):not(
 	pointer-events: auto;
 }
 [data-preview-panel][data-state="closed"],
-[data-preview-overlay][data-state="closed"] {
+[data-preview-overlay][data-state="closed"],
+[data-detail-zoom-layer][data-state="closed"] {
 	/* biome-ignore lint/complexity/noImportantStyles: Radix assigns pointer-events inline during exit. */ pointer-events: none !important;
+}
+body:has([role="dialog"][data-detail-zoom-layer][data-state="closed"]):not(
+		:has([role="dialog"][data-detail-zoom-layer][data-state="open"])
+	)
+	[data-preview-panel][data-state="open"] {
+	/* biome-ignore lint/complexity/noImportantStyles: Radix releases the outer layer when the inner dialog unmounts. */ pointer-events: auto !important;
 }

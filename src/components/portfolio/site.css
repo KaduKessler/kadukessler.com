@@ -264,7 +264,7 @@ html:not(.dark) .project-detail .detail-copy {
 html:not(.dark) .project-detail .detail-copy :is(h2, h3) {
 	color: #181818;
 }
-html:not(.dark) .project-detail .detail-links a:first-child {
+html:not(.dark) .detail-links > a {
 	background: #181818;
 	color: white;
 }

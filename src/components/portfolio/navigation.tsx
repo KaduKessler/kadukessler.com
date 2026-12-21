@@ -6,7 +6,7 @@ import {
 	useState,
 } from "react";
 import { flushSync } from "react-dom";
-import { Routes, useLocation } from "react-router-dom";
+import { Routes, useLocation, useNavigationType } from "react-router-dom";
 import "./transition.css";
 
 type Pages = {
@@ -26,10 +26,6 @@ function setOrigin() {
 		"--origin",
 		`inset(${y}px ${Math.max(0, innerWidth - rect.right)}px ${bottom}px ${rect.left}px round 14px)`,
 	);
-	root.style.setProperty(
-		"--mobile-origin",
-		`inset(${y}px 0 ${bottom}px 0 round 12px)`,
-	);
 	return rect.bottom > 0 && rect.top < innerHeight;
 }
 
@@ -41,12 +37,14 @@ export function PortfolioRoutes({
 	children: ReactNode;
 }) {
 	const requested = useLocation();
+	const navigationType = useNavigationType();
 	const [display, setDisplay] = useState(requested);
 	const [pages, setPages] = useState(initial);
 	const { Home, Projects } = pages;
 	const path = pathOf(display.pathname);
 	const positions = useRef({ home: 0, projects: 0 });
 	const homeEntry = useRef<string | null>(null);
+	const handledAnchor = useRef<string | null>(null);
 	const previous = useRef<HTMLElement | null>(null);
 	const connected = useRef(false);
 	const running = useRef<ViewTransition | null>(null);
@@ -73,7 +71,8 @@ export function PortfolioRoutes({
 				updated.Home = (await import("../pages/home")).Home;
 			if (cancelled) return;
 			const forward = path === "/" && next === "/projects";
-			const back = path === "/projects" && next === "/" && !!Home;
+			const back = path === "/projects" && next === "/";
+			const directReturn = back && !Home;
 			if (path === "/" && next !== "/") {
 				homeEntry.current = display.key;
 				positions.current.home = window.scrollY;
@@ -85,25 +84,36 @@ export function PortfolioRoutes({
 							);
 			}
 			if (path === "/projects") positions.current.projects = window.scrollY;
+			const projectsTop =
+				forward && navigationType === "PUSH" ? 0 : positions.current.projects;
 			function swap() {
 				if (cancelled) return;
+				if (directReturn && requested.hash)
+					handledAnchor.current = requested.key;
 				flushSync(() => {
 					setPages(updated);
 					setDisplay(requested);
 				});
 				if (next === "/projects" || next === "/") {
-					const y =
-						next === "/projects"
-							? positions.current.projects
-							: positions.current.home;
+					const y = next === "/projects" ? projectsTop : positions.current.home;
 					const restoring = next === "/" && requested.key === homeEntry.current;
-					if (!requested.hash || next === "/projects" || back || restoring)
+					if (directReturn && requested.hash) {
+						const anchor = document.getElementById(requested.hash.slice(1));
+						anchor?.scrollIntoView({ behavior: "instant" });
+						anchor?.focus({ preventScroll: true });
+					} else if (
+						!requested.hash ||
+						next === "/projects" ||
+						back ||
+						restoring
+					) {
 						window.scrollTo({ top: y, behavior: "instant" });
+					}
 					if (forward)
 						document
 							.querySelector<HTMLElement>(".portfolio-home")
 							?.focus({ preventScroll: true });
-					if (back || restoring)
+					if ((back && !directReturn) || restoring)
 						(
 							previous.current?.closest("a") ??
 							document.getElementById("all-projects")
@@ -125,7 +135,7 @@ export function PortfolioRoutes({
 			root.toggleAttribute(
 				"data-connect",
 				connected.current &&
-					positions.current.projects < 80 &&
+					projectsTop < 80 &&
 					(!Projects || !!document.getElementById("tier-highlights")),
 			);
 			const motion = document.startViewTransition(swap);
@@ -146,7 +156,7 @@ export function PortfolioRoutes({
 		return () => {
 			cancelled = true;
 		};
-	}, [requested, display, path, pages, Home, Projects]);
+	}, [requested, display, path, pages, Home, Projects, navigationType]);
 
 	return (
 		<>
@@ -154,7 +164,10 @@ export function PortfolioRoutes({
 				<div className="flow-origin" hidden={path !== "/"}>
 					<Home
 						active={path === "/"}
-						restore={display.key === homeEntry.current}
+						restore={
+							display.key === homeEntry.current ||
+							display.key === handledAnchor.current
+						}
 					/>
 				</div>
 			)}

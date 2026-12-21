@@ -90,13 +90,13 @@ export function Home({
 				</>
 			)}
 			<Background />
-			<Ambient />
+			<Ambient active={active} />
 			<ScrollProgress />
 			<FloatingNav refined />
 			<HomeMotion fluid main={main} />
 			<OriginHero subtle fluid />
 
-			<div id="projects">
+			<div id="projects" tabIndex={-1}>
 				{ProjectPreview ? (
 					<Suspense fallback={<div className="min-h-screen" />}>
 						<ProjectPreview />

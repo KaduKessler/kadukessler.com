@@ -10,9 +10,16 @@ html[data-portfolio-motion]
 	:is(.flow-origin nav:has(.dock-mark), .flow-destination .project-navigation) {
 	view-transition-name: flow-nav;
 }
-html[data-portfolio-motion]
-	:is(.flow-origin .dock-mark svg, .portfolio-home svg:first-child) {
+html[data-portfolio-motion] .flow-origin .dock-mark svg {
 	view-transition-name: flow-mark;
+}
+@media (hover: hover) and (pointer: fine) {
+	html[data-portfolio-motion]
+		.portfolio-home:hover:not(:focus-visible)
+		.portfolio-home-mark
+		svg {
+		view-transition-name: flow-mark;
+	}
 }
 /* B2 keeps the bar and monogram outside the expanding page snapshot. */
 html[data-portfolio-motion="b2"] {
@@ -23,12 +30,7 @@ html[data-portfolio-motion="b2"] {
 html[data-portfolio-motion="b2"][data-direction="back"] {
 	--travel: 330ms;
 }
-@media (max-width: 767px) {
-	html[data-portfolio-motion="b2"] {
-		--opening: var(--mobile-origin);
-	}
-}
-html[data-portfolio-motion="b2"] .flow-destination h1 {
+html[data-portfolio-motion="b2"][data-connect] .flow-destination h1 {
 	view-transition-name: flow-heading;
 }
 html[data-portfolio-motion="b2"][data-connect]
@@ -141,4 +143,35 @@ html[data-portfolio-motion="b2"][data-direction="back"]::view-transition-new(
 html[data-portfolio-motion="b2"]::view-transition-old(flow-heading),
 html[data-portfolio-motion="b2"]::view-transition-old(flow-feature) {
 	animation: flow-settle 135ms ease-in reverse both;
+}
+html[data-portfolio-motion="b2"][data-direction="back"]:not(
+	[data-connect]
+)::view-transition-old(root) {
+	animation: recede var(--travel) ease-out both;
+}
+html[data-portfolio-motion="b2"][data-direction="back"]:not(
+	[data-connect]
+)::view-transition-new(root) {
+	animation: recede var(--travel) ease-out reverse both;
+}
+@media (max-width: 767px) {
+	html[data-portfolio-motion="b2"] {
+		--travel: 220ms;
+	}
+	html[data-portfolio-motion="b2"][data-direction="back"] {
+		--travel: 180ms;
+	}
+	html[data-portfolio-motion="b2"][data-connect]
+		:is(.flow-destination h1, #all-projects, #tier-highlights) {
+		view-transition-name: none;
+	}
+	html[data-portfolio-motion="b2"][data-direction]::view-transition-old(root) {
+		animation: recede var(--travel) ease-out both;
+	}
+	html[data-portfolio-motion="b2"][data-direction]::view-transition-new(root) {
+		animation: recede var(--travel) ease-out reverse both;
+	}
+	html[data-portfolio-motion="b2"]::view-transition-new(flow-nav) {
+		animation: recede var(--travel) ease-out reverse both;
+	}
 }

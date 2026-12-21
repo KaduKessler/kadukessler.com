@@ -320,7 +320,7 @@ function DesktopNav({
 			<div className="flex items-center gap-1 ml-1 pl-1 border-l border-border/40">
 				{action}
 				<LanguageToggle />
-				<ThemeToggle />
+				<ThemeToggle effect="fade" />
 			</div>
 		</nav>
 	);
@@ -464,7 +464,7 @@ function MobileNav({
 				<div className="flex items-center gap-1 pl-2 shrink-0 border-l border-border/40 ml-2">
 					{action}
 					<LanguageToggle />
-					<ThemeToggle />
+					<ThemeToggle effect="fade" />
 				</div>
 			</nav>
 

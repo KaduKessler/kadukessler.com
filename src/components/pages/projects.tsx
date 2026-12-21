@@ -1,13 +1,15 @@
-import { Search, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
+import { Ambient } from "@/components/dev/explore";
 import {
 	splitTiers,
 	TieredProjects,
 	TierNav,
 } from "@/components/sections/projects-tiers";
 import { Background } from "@/components/ui/background";
+import { LanguageReveal } from "@/components/ui/language-reveal";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { Monogram } from "@/components/ui/monogram";
 import { PageMetadata } from "@/components/ui/page-metadata";
@@ -45,6 +47,13 @@ export function ProjectsPage({
 		[pt],
 	);
 	const [query, setQuery] = useState("");
+	const [searchOpen, setSearchOpen] = useState(false);
+	const searchInput = useRef<HTMLInputElement>(null);
+	const searchTrigger = useRef<HTMLButtonElement>(null);
+	useEffect(() => {
+		if (searchOpen && shown)
+			searchInput.current?.focus({ preventScroll: true });
+	}, [searchOpen, shown]);
 	const navigate = useNavigate();
 	useEffect(() => {
 		if (!shown || !fromHome) return;
@@ -123,26 +132,32 @@ export function ProjectsPage({
 				</>
 			)}
 			<Background />
+			<Ambient active={shown} />
 			<main
 				data-refined=""
 				className="portfolio-preview relative mx-auto flex flex-col px-4 sm:px-6"
 			>
 				<h1 className="text-4xl font-semibold tracking-tighter sm:text-5xl">
-					{t("projects.title")}
+					<LanguageReveal inline>{t("projects.title")}</LanguageReveal>
 					<span className="project-intro">
-						{pt
-							? "Experimente os projetos e veja o que desenvolvi em cada um."
-							: "Try the projects and explore what I built for each one."}
+						<LanguageReveal inline>
+							{pt
+								? "Experimente os projetos e veja o que desenvolvi em cada um."
+								: "Try the projects and explore what I built for each one."}
+						</LanguageReveal>
 					</span>
 				</h1>
 				<div className="project-navigation sticky top-3 z-30 flex items-center gap-1 rounded-full border border-border bg-background/90 p-1 text-xs font-medium shadow-sm backdrop-blur-md">
 					<Link
 						className="portfolio-home"
 						to={fromHome ? "/" : "/#projects"}
-						aria-label={t("common.backHome")}
-						title={t("common.backHome")}
+						aria-label={pt ? "Voltar à página inicial" : "Back to home"}
+						title={pt ? "Voltar à página inicial" : "Back to home"}
 					>
-						<Monogram />
+						<ArrowLeft className="portfolio-home-arrow" size={20} aria-hidden />
+						<span className="portfolio-home-mark" aria-hidden="true">
+							<Monogram />
+						</span>
 					</Link>
 					<TierNav tiers={tiers} className="hidden flex-1 md:flex" />
 					<select
@@ -165,12 +180,35 @@ export function ProjectsPage({
 							</option>
 						))}
 					</select>
-					<div className="relative flex h-full min-w-0 flex-1 items-center rounded-full bg-muted/60 md:max-w-60">
+					<button
+						ref={searchTrigger}
+						type="button"
+						className="project-search-toggle"
+						aria-label={
+							searchOpen
+								? pt
+									? "Fechar busca"
+									: "Close search"
+								: t("projects.searchPlaceholder")
+						}
+						aria-expanded={searchOpen}
+						aria-controls="project-search"
+						data-filtered={!!query}
+						onClick={() => setSearchOpen(!searchOpen)}
+					>
+						{searchOpen ? <X size={17} /> : <Search size={17} />}
+					</button>
+					<div
+						id="project-search"
+						data-open={searchOpen}
+						className="project-search relative flex h-full min-w-0 flex-1 items-center rounded-full bg-muted/60 md:max-w-60"
+					>
 						<Search
 							size={15}
 							className="absolute left-3 text-muted-foreground"
 						/>
 						<input
+							ref={searchInput}
 							type="search"
 							placeholder={t("projects.searchPlaceholder")}
 							aria-label={t("projects.searchPlaceholder")}
@@ -183,6 +221,15 @@ export function ProjectsPage({
 							}}
 							onKeyDown={(e) => {
 								if (e.key === "Escape") setQuery("");
+								if (
+									e.key === "Escape" &&
+									searchOpen &&
+									searchTrigger.current?.offsetWidth
+								) {
+									e.preventDefault();
+									setSearchOpen(false);
+									searchTrigger.current.focus({ preventScroll: true });
+								}
 							}}
 							className="size-full rounded-full pr-8 pl-9 [&::-webkit-search-cancel-button]:hidden"
 						/>
@@ -197,8 +244,10 @@ export function ProjectsPage({
 							</button>
 						)}
 					</div>
-					<LanguageToggle />
-					<ThemeToggle />
+					<div className="project-controls flex shrink-0 items-center gap-1 border-l border-border/40 pl-1">
+						<LanguageToggle />
+						<ThemeToggle effect="fade" />
+					</div>
 				</div>
 				<p role="status" className="sr-only">
 					{results.length === 1

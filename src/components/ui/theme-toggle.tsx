@@ -1,13 +1,17 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { applyTheme, runThemeTransition } from "@/lib/theme-transition";
+import {
+	applyTheme,
+	runThemeTransition,
+	type ThemeFx,
+} from "@/lib/theme-transition";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
 const readTheme = () =>
 	document.documentElement.classList.contains("dark") ? "dark" : "light";
 
-export function ThemeToggle() {
+export function ThemeToggle({ effect }: { effect?: ThemeFx }) {
 	const { t } = useTranslation();
 	const [theme, setTheme] = useState<"dark" | "light">(() =>
 		typeof window === "undefined" ? "dark" : readTheme(),
@@ -37,9 +41,7 @@ export function ThemeToggle() {
 				x: rect.left + rect.width / 2,
 				y: rect.top + rect.height / 2,
 			},
-			event.detail === 0 || event.currentTarget.closest("[data-subtle]")
-				? "instant"
-				: undefined,
+			event.detail === 0 ? "instant" : effect,
 		);
 	};
 

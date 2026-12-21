@@ -28,21 +28,52 @@
 	flex: 0 0 44px;
 	height: 38px;
 	border-radius: 999px;
-	transition: background-color 150ms ease-out;
 }
-.portfolio-home svg {
-	width: 25px;
+.portfolio-home > * {
+	grid-area: 1 / 1;
 }
-.portfolio-home:focus-visible {
+.portfolio-home-mark {
+	width: 24px;
+	opacity: 0;
+}
+.project-navigation
+	:is(.portfolio-home, .project-search-toggle, select):focus-visible {
 	outline: 2px solid var(--ring);
 	outline-offset: -2px;
 }
-@media (hover: hover) {
-	.portfolio-home:hover {
-		background: var(--muted);
+@media (prefers-reduced-motion: no-preference) {
+	.project-navigation :is(.portfolio-home, .project-search-toggle, select) {
+		transition:
+			background-color 150ms ease-out,
+			color 150ms ease-out;
+	}
+	.portfolio-home > * {
+		transition:
+			opacity 150ms ease-out,
+			transform 150ms ease-out;
 	}
 }
-.flow-destination .project-navigation > div {
+@media (hover: hover) and (pointer: fine) {
+	.project-navigation :is(.portfolio-home, .project-search-toggle):hover {
+		background: var(--muted);
+	}
+	.project-navigation select:enabled:hover {
+		background: color-mix(in srgb, var(--foreground) 11%, var(--background));
+	}
+	.portfolio-home:hover:not(:focus-visible) .portfolio-home-arrow {
+		opacity: 0;
+		transform: translateX(-3px);
+	}
+	.portfolio-home:hover:not(:focus-visible) .portfolio-home-mark {
+		opacity: 1;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.portfolio-home:hover:not(:focus-visible) .portfolio-home-arrow {
+		transform: none;
+	}
+}
+.flow-destination .project-navigation > .project-search {
 	max-width: 210px;
 }
 .flow-destination .project-navigation input {
@@ -50,6 +81,12 @@
 }
 .flow-destination .project-navigation > button {
 	flex-shrink: 0;
+}
+.flow-destination .project-navigation > .project-controls {
+	margin-left: 0;
+}
+.project-controls > button::after {
+	inset-inline: 0;
 }
 .flow-destination .collection {
 	gap: clamp(30px, 4vw, 48px);
@@ -72,7 +109,7 @@
 	background: color-mix(in srgb, var(--tone) 13%, #181818);
 }
 @media (max-width: 1050px) {
-	.flow-destination .project-navigation > div {
+	.flow-destination .project-navigation > .project-search {
 		max-width: 175px;
 	}
 }
@@ -84,53 +121,80 @@
 		display: block;
 		width: 31%;
 	}
-	.flow-destination .project-navigation > div {
+	.flow-destination .project-navigation > .project-search {
 		max-width: none;
 	}
+}
+.project-search-toggle {
+	display: none;
 }
 @media (max-width: 580px) {
 	.flow-destination .project-navigation {
 		top: 14px;
 		gap: 2px;
-	}
-	.flow-destination .project-navigation select {
-		width: 82px;
 		padding-inline: 4px;
 	}
-	.flow-destination .project-navigation input {
-		padding-inline: 27px 18px;
-		font-size: 12px;
+	.flow-destination .project-navigation select {
+		flex-shrink: 0;
+		width: auto;
+		max-width: 84px;
+		min-height: 38px;
+		padding-inline: 6px;
 	}
-	.flow-destination .project-navigation:has(input:focus) select {
-		display: none;
-	}
-	.flow-destination .project-navigation > button:after {
+	.flow-destination .project-navigation > button::after {
 		inset: 0;
 	}
-	.flow-destination .project-navigation > button:has(span) {
-		min-width: 32px;
-		padding: 3px;
+	.project-search-toggle {
+		position: relative;
+		display: grid;
+		place-items: center;
+		margin-inline-start: auto;
+		width: 36px;
+		height: 38px;
+		border-radius: 999px;
+		color: var(--foreground);
+		cursor: pointer;
 	}
-	.flow-destination .project-navigation > button:has(span) svg {
-		display: none;
-	}
-}
-@media (max-width: 360px) {
-	.flow-destination .project-navigation input:not(:focus)::placeholder {
-		color: transparent;
-	}
-	.flow-destination .project-navigation > div:not(:focus-within) > svg {
-		left: calc(50% - 7.5px);
-		pointer-events: none;
+	.project-search-toggle[aria-expanded="true"] {
+		background: var(--muted);
 	}
 	.flow-destination
 		.project-navigation
-		> div:has(input:not(:placeholder-shown))
-		> svg {
+		> .project-search-toggle[data-filtered="true"][aria-expanded="false"]::after {
+		content: "";
+		position: absolute;
+		inset: 5px 5px auto auto;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+	.flow-destination .project-navigation > .project-search {
+		position: absolute;
+		inset: calc(100% + 6px) -1px auto;
+		height: 46px;
+		border: 1px solid var(--border);
+		background: var(--background);
+		box-shadow: 0 4px 12px #0002;
+	}
+	.flow-destination .project-navigation > .project-search[data-open="false"] {
 		display: none;
 	}
-	.flow-destination .project-navigation input:not(:placeholder-shown) {
-		padding-left: 6px;
+	.flow-destination .project-search input {
+		font-size: 16px;
+	}
+	.flow-destination .project-search button {
+		inset-inline-end: 4px;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+	}
+}
+@media (max-width: 360px) {
+	.flow-destination .project-navigation select {
+		max-width: 76px;
+		padding-inline: 4px;
 	}
 }
 html:not(.dark) .flow-destination {

@@ -21,6 +21,7 @@ import {
 	useContext,
 	useEffect,
 	useId,
+	useLayoutEffect,
 	useRef,
 	useState,
 } from "react";
@@ -520,14 +521,23 @@ function CompactCard({ project }: { project: ProjectMeta }) {
 /* ------------------------------------------------------------------ */
 
 /** Archive table with a cover preview that follows a mouse over the rows. */
-function PreviewTable({ projects }: { projects: ProjectMeta[] }) {
+function PreviewTable({
+	projects,
+	active,
+}: {
+	projects: ProjectMeta[];
+	active: boolean;
+}) {
 	const reduce = useReducedMotion();
 	const [slug, setSlug] = useState<string | null>(null);
 	const x = useMotionValue(0);
 	const y = useMotionValue(0);
 	const sx = useSpring(x, { stiffness: 500, damping: 40 });
 	const sy = useSpring(y, { stiffness: 500, damping: 40 });
-	const project = projects.find((p) => p.slug === slug);
+	const project = active ? projects.find((p) => p.slug === slug) : undefined;
+	useEffect(() => {
+		if (!active) setSlug(null);
+	}, [active]);
 	return (
 		<div
 			onPointerMove={(e) => {
@@ -536,12 +546,27 @@ function PreviewTable({ projects }: { projects: ProjectMeta[] }) {
 					"tr[data-slug]",
 				);
 				const next = row?.dataset.slug ?? null;
-				x.set(e.clientX + 18);
-				y.set(e.clientY + 18);
+				const gap = 18;
+				const width = 224;
+				const height = 128;
+				const left = Math.max(
+					8,
+					e.clientX + gap + width <= innerWidth - 8
+						? e.clientX + gap
+						: e.clientX - gap - width,
+				);
+				const top = Math.max(
+					8,
+					e.clientY + gap + height <= innerHeight - 8
+						? e.clientY + gap
+						: e.clientY - gap - height,
+				);
+				x.set(left);
+				y.set(top);
 				// Opening: start at the cursor instead of springing in from 0,0.
 				if (next && !slug) {
-					sx.jump(e.clientX + 18);
-					sy.jump(e.clientY + 18);
+					sx.jump(left);
+					sy.jump(top);
 				}
 				setSlug(next);
 			}}
@@ -581,47 +606,140 @@ function Archive({
 	searching: boolean;
 }) {
 	const { t } = useTranslation();
-	const reduce = useReducedMotion();
 	const [opened, setOpened] = useState(false);
-	const open = opened || searching;
+	const [searchClosed, setSearchClosed] = useState(false);
+	const open = searching ? !searchClosed : opened;
+	useEffect(() => {
+		if (!searching) setSearchClosed(false);
+	}, [searching]);
 	const id = useId();
+	const trigger = useRef<HTMLButtonElement>(null);
+	const region = useRef<HTMLDivElement>(null);
+	const tableContent = useRef<HTMLDivElement>(null);
+	const [contentHeight, setContentHeight] = useState<number>();
+	useLayoutEffect(() => {
+		const content = tableContent.current;
+		if (!content) return;
+		const measure = () => setContentHeight(content.offsetHeight);
+		measure();
+		const resize = new ResizeObserver(measure);
+		resize.observe(content);
+		return () => resize.disconnect();
+	}, []);
+	const framePending = useRef(false);
+	const framing = useRef(false);
+	const frameArchive = () => {
+		if (
+			!framePending.current ||
+			!region.current ||
+			trigger.current?.getAttribute("aria-expanded") !== "true"
+		)
+			return;
+		framePending.current = false;
+		const inset =
+			(document.querySelector(".project-navigation")?.getBoundingClientRect()
+				.bottom ?? 52) + 12;
+		const overflow =
+			region.current.getBoundingClientRect().bottom - innerHeight + 12;
+		const heading = trigger.current.closest("section") ?? trigger.current;
+		const available = heading.getBoundingClientRect().top - inset;
+		const distance = Math.min(overflow, available);
+		if (distance <= 0) return;
+		const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		framing.current = !reduced;
+		window.scrollBy({
+			top: distance,
+			behavior: reduced ? "instant" : "smooth",
+		});
+	};
+	useEffect(() => {
+		if (!open) return;
+		const cancel = () => {
+			framePending.current = false;
+			framing.current = false;
+		};
+		const endScroll = () => {
+			framing.current = false;
+		};
+		window.addEventListener("wheel", cancel, { passive: true });
+		window.addEventListener("touchmove", cancel, { passive: true });
+		window.addEventListener("scrollend", endScroll);
+		return () => {
+			window.removeEventListener("wheel", cancel);
+			window.removeEventListener("touchmove", cancel);
+			window.removeEventListener("scrollend", endScroll);
+		};
+	}, [open]);
+	const close = () => {
+		framePending.current = false;
+		if (framing.current) {
+			window.scrollTo({ top: window.scrollY, behavior: "instant" });
+			framing.current = false;
+		}
+		if (region.current?.contains(document.activeElement))
+			trigger.current?.focus();
+		if (searching) setSearchClosed(true);
+		else setOpened(false);
+	};
 	return (
-		<div className="flex flex-col">
+		<fieldset
+			aria-labelledby="tier-archive-title"
+			className="flex min-w-0 flex-col"
+			onKeyDown={(event) => {
+				if (!open || event.key !== "Escape") return;
+				event.preventDefault();
+				close();
+			}}
+		>
 			<button
+				ref={trigger}
 				type="button"
 				aria-expanded={open}
-				aria-controls={open ? id : undefined}
-				disabled={searching}
-				onClick={() => setOpened((o) => !o)}
-				className="flex min-h-12 cursor-pointer items-center justify-between rounded-xl border border-dashed border-border px-4 text-sm text-muted-foreground transition-colors hover:border-muted-foreground/40 hover:text-foreground disabled:cursor-default disabled:hover:border-border disabled:hover:text-muted-foreground"
+				aria-controls={id}
+				onClick={() => {
+					if (open) close();
+					else {
+						framePending.current = true;
+						if (searching) setSearchClosed(false);
+						else setOpened(true);
+						if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+							requestAnimationFrame(frameArchive);
+					}
+				}}
+				className="flex min-h-12 cursor-pointer items-center justify-between rounded-xl border border-dashed border-border px-4 text-sm text-muted-foreground transition-colors hover:border-muted-foreground/40 hover:text-foreground"
 			>
 				{open
 					? t("projects.hideArchive")
 					: t("projects.showArchive", { count: projects.length })}
 				<ChevronDown
 					className={cn(
-						"size-4 transition-transform duration-200",
+						"size-4 transition-transform duration-200 motion-reduce:transition-none",
 						open && "rotate-180",
 					)}
 				/>
 			</button>
-			<AnimatePresence initial={false}>
-				{open && (
-					<motion.div
-						id={id}
-						initial={{ height: 0, opacity: 0 }}
-						animate={{ height: "auto", opacity: 1 }}
-						exit={{ height: 0, opacity: 0 }}
-						transition={{ duration: reduce ? 0 : 0.25, ease: EASE_OUT }}
-						className="overflow-hidden"
-					>
-						<div className="pt-3">
-							<PreviewTable projects={projects} />
-						</div>
-					</motion.div>
+			<div
+				id={id}
+				ref={region}
+				inert={!open}
+				style={{ height: open ? (contentHeight ?? "auto") : 0 }}
+				onTransitionEnd={(event) => {
+					if (
+						event.target === event.currentTarget &&
+						event.propertyName === "height"
+					)
+						frameArchive();
+				}}
+				className={cn(
+					"overflow-hidden transition-[height,opacity] duration-[250ms] ease-out motion-reduce:transition-none",
+					open ? "opacity-100" : "opacity-0",
 				)}
-			</AnimatePresence>
-		</div>
+			>
+				<div ref={tableContent} className="pt-3">
+					<PreviewTable projects={projects} active={open} />
+				</div>
+			</div>
+		</fieldset>
 	);
 }
 

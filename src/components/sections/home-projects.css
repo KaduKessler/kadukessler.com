@@ -41,23 +41,6 @@
 	line-height: 1.55;
 	text-wrap: pretty;
 }
-.hp-card h3 {
-	padding-right: 26px;
-}
-.hp-card > button {
-	position: absolute;
-	top: 0;
-	margin-top: 56.25%;
-	right: 3px;
-	width: 44px;
-	height: 48px;
-	place-items: center;
-	cursor: pointer;
-	color: var(--muted-foreground);
-}
-.hp-card > button:hover {
-	color: var(--foreground);
-}
 .hp-live,
 .hp-row {
 	grid-column: 1 / -1;
@@ -134,9 +117,6 @@
 		font-size: 21px;
 		letter-spacing: -0.04em;
 	}
-	& .hp-card:first-child > button {
-		height: 56px;
-	}
 	& .hp-card:has(a:is(:hover, :focus-visible)) {
 		border-color: color-mix(in srgb, var(--tint) 56%, var(--border));
 	}
@@ -162,20 +142,9 @@
 			& a > div:last-child {
 				padding: 20px 24px;
 			}
-			& h3 {
-				padding: 0;
-			}
-			& > button {
-				margin: 0;
-				top: 0;
-				height: 44px;
-			}
 		}
 		& .hp-card:first-child .demo-wrap {
 			order: 1;
-		}
-		& .hp-card:first-child > button {
-			right: 50%;
 		}
 		& .hp-card:first-child p {
 			font-size: 14px;
@@ -319,48 +288,15 @@
 }
 
 .hp-list[data-variant="C3"] {
-	& .hp-card > button {
-		border-radius: 12px;
-		display: grid;
-	}
-	& .hp-card > button svg {
-		box-sizing: content-box;
-		padding: 7px;
-		border-radius: 50%;
-	}
-	& .hp-card > button:is(:hover, :focus-visible) svg {
-		background: var(--muted);
-	}
-	& .hp-card > button:focus-visible {
-		outline: 2px solid var(--ring);
-		outline-offset: -5px;
-	}
 	& .hp-card a:focus-visible {
 		border-radius: 15px;
 	}
-	@media (min-width: 640px) {
-		& .hp-card:first-child > button {
-			right: calc(50% + 4px);
-			top: 3px;
-		}
-	}
 	@media (prefers-reduced-motion: reduce) {
-		& .hp-card > button {
-			display: none;
-		}
 		& a:hover svg {
 			transform: none;
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		& .hp-card > button svg {
-			transition:
-				background-color 0.16s ease,
-				transform 0.16s ease;
-		}
-		& .hp-card > button:active svg {
-			transform: rotate(-35deg);
-		}
 		& .playing.saldin .demo-row:nth-child(2) {
 			animation-delay: 0.12s;
 		}

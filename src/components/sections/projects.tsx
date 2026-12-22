@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -184,8 +184,36 @@ export function HomeCard({
 	mini: boolean;
 }) {
 	const l = useCopy();
-	const [play, replay] = useState(0);
-
+	const card = useRef<HTMLElement>(null);
+	const [play, setPlay] = useState(0);
+	// A replay never cuts off a demo that is still running.
+	const replay = () => {
+		const running = card.current
+			?.querySelector(".demo-wrap")
+			?.getAnimations({ subtree: true })
+			.some((animation) => animation.playState === "running");
+		if (!running) setPlay((previous) => previous + 1);
+	};
+	// Without a mouse, the demo replays after the card leaves the screen.
+	useEffect(() => {
+		const element = card.current;
+		if (mini || !element || matchMedia("(hover: hover)").matches) return;
+		let seen = false;
+		let left = false;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) left = seen;
+				else if (entry.intersectionRatio >= 0.45) {
+					if (left) setPlay((previous) => previous + 1);
+					seen = true;
+					left = false;
+				}
+			},
+			{ threshold: [0, 0.45] },
+		);
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, [mini]);
 	const title = (
 		<h3>
 			{p.title}
@@ -196,8 +224,20 @@ export function HomeCard({
 	const to = { pathname: `/projects/${p.slug}` };
 
 	return (
-		<article className={compact ? "hp-row" : "hp-card"} style={accentStyle(p)}>
-			<Link to={to}>
+		<article
+			ref={card}
+			className={compact ? "hp-row" : "hp-card"}
+			style={accentStyle(p)}
+		>
+			<Link
+				to={to}
+				onPointerEnter={(e) => {
+					if (!mini && e.pointerType === "mouse") replay();
+				}}
+				onFocus={(e) => {
+					if (!mini && e.currentTarget.matches(":focus-visible")) replay();
+				}}
+			>
 				{mini ? (
 					<Miniature slug={p.slug} />
 				) : (
@@ -211,17 +251,6 @@ export function HomeCard({
 					{summary}
 				</div>
 			</Link>
-			{!compact && (
-				<button
-					type="button"
-					className="motion-reduce:hidden"
-					title={l("Repetir demonstração", "Replay demo")}
-					aria-label={`${l("Reproduzir novamente", "Replay")} · ${p.title}`}
-					onClick={() => replay((v) => v + 1)}
-				>
-					<RotateCcw size={15} />
-				</button>
-			)}
 		</article>
 	);
 }

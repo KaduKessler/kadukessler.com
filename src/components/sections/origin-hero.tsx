@@ -2,6 +2,7 @@ import { BriefcaseBusiness, Github, Mail, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { useCopy } from "@/components/portfolio/copy";
 import {
 	CopyEmailButton,
 	CopyEmailStatus,
@@ -9,6 +10,7 @@ import {
 } from "@/components/ui/copy-email";
 import { Monogram } from "@/components/ui/monogram";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { useLooseLogo } from "./loose-logo";
 import "./origin.css";
 
 const email = "kadukessler@gmail.com";
@@ -33,12 +35,15 @@ export function OriginHero({
 	const logo = useRef<SVGSVGElement>(null);
 	const mail = useRef<HTMLAnchorElement>(null);
 	const copyEmail = useCopyEmail(email, mail);
+	const loose = useLooseLogo(logo);
+	const l = useCopy();
 	useEffect(() => {
 		const id = setInterval(() => setNow(new Date()), 15000);
 		return () => clearInterval(id);
 	}, []);
 	return (
 		<section className="origin">
+			{loose.letters}
 			<div
 				className={`flex items-center ${fluid ? "gap-4 sm:gap-7" : "gap-3 sm:gap-5"}`}
 			>
@@ -46,32 +51,15 @@ export function OriginHero({
 					type="button"
 					className="origin-logo"
 					disabled={reduced}
-					aria-label={t("hero.replay")}
-					onClick={() => {
-						const paths = logo.current?.querySelectorAll("path");
-						if (!paths) return;
-						paths.forEach((path, index) => {
-							const position = getComputedStyle(path).translate;
-							for (const animation of path.getAnimations()) {
-								if (animation.id === "replay-logo") animation.cancel();
-							}
-							path.animate(
-								[
-									{
-										translate: position === "none" ? "0px" : position,
-										easing: "cubic-bezier(0.23,1,0.32,1)",
-									},
-									{
-										translate: index ? "15px" : "-11px",
-										offset: 0.36,
-										easing: "cubic-bezier(.2,.76,.22,1)",
-									},
-									{ translate: "0px" },
-								],
-								{ id: "replay-logo", duration: 250 },
-							);
-						});
-					}}
+					aria-label={
+						loose.loose
+							? l("Juntar as letras da logo", "Put the logo back together")
+							: l(
+									"Logo: cinco cliques soltam as letras",
+									"Logo: five clicks shake the letters loose",
+								)
+					}
+					onClick={loose.click}
 				>
 					<Monogram svgRef={logo} />
 				</button>

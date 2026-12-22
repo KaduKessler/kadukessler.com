@@ -286,3 +286,9 @@ main[data-subtle] .origin-panel > div:nth-child(n) {
 	border: 0;
 	border-radius: 10px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	.origin-logo path {
+		transition: translate 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+}

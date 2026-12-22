@@ -1,0 +1,17 @@
+.loose-letter {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 95;
+	overflow: visible;
+	cursor: grab;
+	touch-action: none;
+}
+/* Squashes against whatever it hit. */
+.loose-letter path {
+	transform-box: fill-box;
+	transform-origin: center bottom;
+}
+.loose-letter:active {
+	cursor: grabbing;
+}

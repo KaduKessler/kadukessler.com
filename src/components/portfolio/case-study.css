@@ -325,7 +325,7 @@
 .case-details summary::-webkit-details-marker {
 	display: none;
 }
-.case-details[open] summary svg {
+.case-details[open]:not([data-closing]) summary svg {
 	rotate: 180deg;
 }
 .case-details .prose {
@@ -352,6 +352,30 @@
 		color: var(--foreground);
 	}
 }
+/* The space and the text move in case-details.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+	.case-details summary svg {
+		transition:
+			rotate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+			translate 180ms ease-out,
+			color 180ms ease-out;
+	}
+	.case-details summary:active svg {
+		translate: 0 3px;
+	}
+	.case-details[open]:not([data-closing]) summary:active svg {
+		translate: 0 -3px;
+	}
+	@media (hover: hover) {
+		.case-details summary:hover:not(:active) svg {
+			translate: 0 2px;
+		}
+		.case-details[open]:not([data-closing]) summary:hover:not(:active) svg {
+			translate: 0 -2px;
+		}
+	}
+}
+
 /* Receipt simulation: paper on purpose, so it stands apart from the hero. */
 .nota {
 	max-width: 330px;

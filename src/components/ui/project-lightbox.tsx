@@ -1,5 +1,10 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import {
+	AnimatePresence,
+	MotionConfig,
+	motion,
+	useIsPresent,
+} from "motion/react";
 import { type ComponentProps, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
@@ -26,6 +31,7 @@ function Lightbox({
 	const image = images[index];
 	const total = images.length;
 	const hasMany = total > 1;
+	const present = useIsPresent();
 
 	const step = useCallback(
 		(direction: 1 | -1) => {
@@ -34,14 +40,17 @@ function Lightbox({
 		[index, total, onIndexChange],
 	);
 
-	// Move focus into the dialog and give it back to the trigger on close.
+	// Move focus into the dialog and give it back to the trigger as it starts to
+	// close, not when it is gone.
 	useEffect(() => {
+		if (!present) return;
 		const trigger = document.activeElement as HTMLElement | null;
 		closeRef.current?.focus();
 		return () => trigger?.focus();
-	}, []);
+	}, [present]);
 
 	useEffect(() => {
+		if (!present) return;
 		const handleKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "Escape") onClose();
 			if (e.key === "ArrowRight") step(1);
@@ -60,7 +69,7 @@ function Lightbox({
 		};
 		window.addEventListener("keydown", handleKeyDown);
 		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [onClose, step]);
+	}, [onClose, step, present]);
 
 	return (
 		<motion.div
@@ -82,6 +91,7 @@ function Lightbox({
 				const delta = end - start;
 				if (Math.abs(delta) > 50) step(delta < 0 ? 1 : -1);
 			}}
+			inert={!present}
 			className="fixed inset-0 z-100 flex cursor-zoom-out items-center justify-center bg-background/95 p-4 backdrop-blur-sm sm:p-10"
 		>
 			<button

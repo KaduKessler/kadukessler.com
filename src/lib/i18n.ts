@@ -45,9 +45,9 @@ const resources = {
 			},
 			hero: {
 				replay: "Replay animations",
-				role: "Full-stack with .NET and React",
+				role: "Full-stack developer",
 				introFluid:
-					"I build web applications, connect devices, and automate repetitive tasks. I also run the infrastructure behind my own projects.",
+					"I develop web systems, integrations, and automations for businesses.",
 				bio: "I integrated electronic invoicing into <pos>Parió</pos> and automated data collection for <office>Eloo Perícias</office>.",
 				introduction:
 					"I develop web systems, integrations, and automations for businesses.",
@@ -240,9 +240,9 @@ const resources = {
 			},
 			hero: {
 				replay: "Repetir animações",
-				role: "Full-stack com .NET e React",
+				role: "Desenvolvedor full-stack",
 				introFluid:
-					"Crio sistemas web, conecto dispositivos e automatizo tarefas repetitivas. Nos meus projetos, também cuido da infraestrutura.",
+					"Desenvolvo sistemas web, integrações e automações para empresas.",
 				bio: "No <pos>Parió</pos>, integrei a emissão de notas fiscais. Na <office>Eloo Perícias</office>, automatizei a coleta de dados.",
 				taglines: ["Full-Stack Developer", ".NET + React", "Above and Beyond"],
 				introduction:

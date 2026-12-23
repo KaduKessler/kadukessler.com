@@ -2,6 +2,7 @@ import type { Case } from "./types";
 
 export const saldin: Case = {
 	stack: ["React", "FastAPI", "PostgreSQL", "Gemini"],
+	role: ["Criação e desenvolvimento", "Concept and development"],
 	headline: [
 		"Você conta o gasto. Ele registra.",
 		"Mention an expense and it’s logged.",

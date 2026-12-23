@@ -20,6 +20,7 @@ import { Monogram } from "@/components/ui/monogram";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import type { Project, ProjectMeta } from "@/lib/projects";
 import { CaseDetails } from "./case-details";
+import { CaseFlow } from "./case-flow";
 import type { Case, Shot } from "./cases/types";
 import { useCopy } from "./copy";
 import { demos } from "./demos";
@@ -45,7 +46,7 @@ const ProjectLightbox = lazy(() =>
 );
 
 /** The screenshots are already on the page, beside the text they explain. */
-const inDetails = { img: () => null };
+const inDetails = { img: () => null, CaseFlow };
 
 const SECTIONS = ["problema", "feito", "resultado"];
 
@@ -197,6 +198,12 @@ export function CaseStudy({
 						<div>
 							<dt>{t("projects.status")}</dt>
 							<dd className="case-live">{t("projects.inProduction")}</dd>
+						</div>
+					)}
+					{study.role && (
+						<div>
+							<dt>{l("Meu papel", "My role")}</dt>
+							<dd>{l(...study.role)}</dd>
 						</div>
 					)}
 					<div>

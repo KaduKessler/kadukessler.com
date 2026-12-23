@@ -47,7 +47,7 @@ try {
 	await page.goto(`${base}/projects/pdv-fiscal`, { waitUntil: "networkidle0" });
 	assert.equal(await page.$eval("h1", (el) => el.textContent), "Parió PDV");
 	assert.equal(await page.$eval(".case", (el) => getComputedStyle(el).opacity), "1");
-	assert.ok((await page.$eval(".case", (el) => el.textContent)).includes("fiscal"));
+	assert.ok((await page.$eval(".case", (el) => el.textContent)).includes("One receipt per charge"));
 	await page.goto(`${base}/`, { waitUntil: "networkidle0" });
 	const fallback = await page.evaluate(() => {
 		const reveals = [...document.querySelectorAll(".prerender-reveal, .prerender-image")];

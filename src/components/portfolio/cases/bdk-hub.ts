@@ -2,6 +2,10 @@ import type { Case } from "./types";
 
 export const bdkHub: Case = {
 	stack: ["React", "Hono", "PostgreSQL", "LiveKit"],
+	role: [
+		"Criação, desenvolvimento e manutenção",
+		"Concept, development and upkeep",
+	],
 	headline: [
 		"Um lugar para a comunidade assistir junto.",
 		"A place for the community to watch together.",

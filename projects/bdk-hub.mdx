@@ -37,73 +37,64 @@ delivers:
     - "Perfil de cada membro com horas em call, recordes e medalhas que sobem de nível"
 draft: false
 contentEn: |
-  ## Outcome and my contribution
+  ### Badges at two speeds
 
-  Members can watch multiple streams together, control the volume of each one and invite friends to private rooms. I built the web app, API and bots and manage releases.
+  The bot marks who has been active, and every 2 minutes only those people are recalculated. Overnight, the full calculation checks everyone. In October 2026, a profile took about 20 ms and the full check about 8 s.
 
-  ## Context
+  **In exchange:** a badge can take up to 2 minutes to show up, and both paths must give the same result. A command compares the two.
 
-  I run a small Discord server for friends. It started as a bot and grew into one site that gathers everything the community uses: login with the Discord account, restricted to server members, and a set of apps on top of it.
+  <CaseFlow
+    caption="How badges reach the profile"
+    paths={[
+      ["During the day", "The bot marks who has been active", "Every 2 minutes, only those people are recalculated", "The profile shows the new badge"],
+      ["Overnight", "The whole history is read", "Everyone is recalculated", "Anything that differs is corrected"],
+    ]}
+  />
 
-  ## What I built
+  ### The server checks quality too
 
-  - Watch-together rooms (open or private, with invite and moderation): several screens at once, camera inline or separate, stereo sound, per-person volume, grid and spotlight layouts, fullscreen and a quality meter. Video and audio go through LiveKit (SFU), so each broadcaster uploads once and the server distributes it
-  - Server-side checks on what each screen sends, with a 720p limit that unlocks 1080p for members who use the server tag
-  - Member profile with role, messages, call hours, personal records and badges with levels, progress and a celebration when one goes up
-  - Bardo, a Discord music bot that plays music in multiple voice rooms at once
-  - Read-only Discord bot that records messages, calls, roles and the tag; badges are recalculated from that history, with a terminal tool that proves the two calculation paths match
-  - Minecraft page showing server status and Java and Bedrock addresses, shown only when a server is configured
-  - Moderation tools for managing badges, rooms and announcements, with an audit trail
-  - Usage tab in the admin with a timeline of the watch-together rooms, a single visitor entry on one centered poster, and installable app icons
-  - Sign-in that works right after someone joins the server, without waiting for the member cache to refresh
-  - Automated checks and releases for the application and bots
+  Video and audio go through LiveKit, which receives each screen once and distributes it to the room. At first, the 720p limit existed only on the site, with no guarantee from the server. Now the server checks, every minute, what each screen is really sending.
+
+  **In exchange:** the check is not instant. Someone over the limit can stay on air for up to a minute.
+
+  ### The newest format comes last
+
+  In automatic mode, H.264 and VP9 come before AV1, because older phones still struggle to play it. If the graphics card helps with none of them, VP8 is used, the lightest one for the processor.
+
+  **In exchange:** AV1 is only picked on its own when the card does not offer the other two.
 
   ![Room with two screens live and the broadcast, camera, people and room controls](/images/projects/bdk-hub-sala.webp)
   ![Member profile with role, stats, pinned badges and personal records](/images/projects/bdk-hub-perfil.webp)
   ![Minecraft page: server online, address to copy and how to join on Java and Bedrock](/images/projects/bdk-hub-minecraft.webp)
 
-  Screens captured against a simulated API, with fictional data and generated avatars.
-
-  ## Focus
-
-  Keeping video calls responsive while processing community activity in the background and managing permissions.
-
-  ## Note
-
-  In active development, version 0.x. Repository is private and access is limited to server members.
 contentPt: |
-  ## Resultado e minha participação
+  ### Medalhas em dois ritmos
 
-  Os membros podem acompanhar várias transmissões, controlar o volume de cada uma e convidar amigos para salas privadas. Desenvolvi a aplicação web, a API e os bots e cuido das atualizações.
+  O bot marca quem teve atividade, e a cada 2 minutos só essas pessoas são recalculadas. De madrugada, o cálculo completo confere todo mundo. Em outubro de 2026, um perfil levava cerca de 20 ms, e a conferência completa, cerca de 8 s.
 
-  ## Contexto
+  **Em troca:** a medalha pode demorar até 2 minutos para aparecer, e os dois caminhos precisam dar o mesmo resultado. Um comando compara os dois.
 
-  Eu mantenho um servidor de Discord de amigos. Começou como um bot e virou um site que reúne tudo que a comunidade usa: login com a conta do Discord, restrito aos membros do servidor, e um conjunto de aplicações em cima disso.
+  <CaseFlow
+    caption="Como as medalhas chegam ao perfil"
+    paths={[
+      ["Durante o dia", "O bot marca quem teve atividade", "A cada 2 minutos, só essas pessoas são recalculadas", "O perfil mostra a medalha nova"],
+      ["De madrugada", "O histórico inteiro é lido", "Todas as pessoas são recalculadas", "O que estiver diferente é corrigido"],
+    ]}
+  />
 
-  ## O que construí
+  ### O servidor também confere a qualidade
 
-  - Salas para assistir junto (abertas ou privativas, com convite e moderação): várias telas ao mesmo tempo, câmera no balão ou separada, som estéreo, volume por pessoa, grade e destaque, tela cheia e medidor de qualidade. Vídeo e áudio passam pelo LiveKit (SFU), então cada transmissor envia uma vez e o servidor distribui
-  - Conferência no servidor do que cada tela envia, com limite de 720p que libera 1080p para quem usa a tag do servidor
-  - Perfil do membro com cargo, mensagens, horas em call, recordes pessoais e medalhas com nível, progresso e comemoração quando uma sobe
-  - Bardo, bot de música do Discord que toca em várias salas de voz ao mesmo tempo
-  - Bot do Discord somente leitura que registra mensagens, calls, cargos e a tag; as medalhas são recalculadas a partir desse histórico, com uma ferramenta de terminal que prova que os dois caminhos de cálculo batem
-  - Página de Minecraft com estado do servidor e endereços Java e Bedrock, exibida só quando há servidor configurado
-  - Ferramentas para moderar salas, editar medalhas e publicar avisos, com histórico de alterações
-  - Aba de uso no admin com a linha do tempo das salas para assistir junto, entrada de visitante unificada num cartaz centralizado e ícones do app instalável
-  - Login que funciona logo depois de a pessoa entrar no servidor, sem esperar o cache de membros atualizar
-  - Verificações e publicação automatizadas da aplicação e dos bots
+  Vídeo e áudio passam pelo LiveKit, que recebe cada tela uma vez e distribui para a sala. No começo, o limite de 720p existia só no site, sem garantia do servidor. Agora ele confere, a cada minuto, o que cada tela envia de fato.
+
+  **Em troca:** a conferência não é instantânea. Quem passa do limite pode ficar até um minuto no ar.
+
+  ### O formato mais novo fica por último
+
+  No modo automático, H.264 e VP9 vêm antes do AV1, porque celulares mais antigos ainda não o reproduzem com folga. Se a placa de vídeo não ajuda em nenhum deles, entra o VP8, o mais leve para o processador.
+
+  **Em troca:** o AV1 só é escolhido sozinho quando a placa não oferece os outros dois.
 
   ![Sala com duas telas no ar e os controles de transmissão, câmera, pessoas e sala](/images/projects/bdk-hub-sala.webp)
   ![Perfil do membro com cargo, números, medalhas fixadas e recordes pessoais](/images/projects/bdk-hub-perfil.webp)
   ![Página de Minecraft: servidor no ar, endereço para copiar e como entrar pelo Java e pelo Bedrock](/images/projects/bdk-hub-minecraft.webp)
-
-  Telas capturadas contra uma API simulada, com dados fictícios e avatares gerados.
-
-  ## Foco
-
-  Manter as transmissões fluidas enquanto o sistema processa a atividade da comunidade em segundo plano e gerencia permissões.
-
-  ## Nota
-
-  Em desenvolvimento ativo, versão 0.x. O repositório é privado e o acesso é restrito aos membros do servidor.
 ---

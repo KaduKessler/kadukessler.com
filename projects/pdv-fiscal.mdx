@@ -41,91 +41,64 @@ delivers:
     - "Cancelamento dentro dos 30 minutos legais, pelo próprio sistema"
 draft: false
 contentEn: |
-  ## Outcome and my contribution
+  ### One receipt per charge
 
-  The restaurant now issues NFC-e through its existing POS in daily use. I joined an existing system and implemented fiscal emission and cancellation through server-side functions. The fiscal flow was validated in the SEFAZ test environment, with classifications reviewed by the client’s accountant.
+  A bill can be split, and each charge issues its own receipt with only the items paid in it. If the receipt looked at the whole order, a retry or a partial payment could get mixed up with the previous one.
 
-  ## Context
+  Issuing runs on Supabase Edge Functions, so the tax credentials never reach the browser.
 
-  A restaurant needed to start issuing fiscal notes to comply with a legal deadline. I integrated fiscal note emission into the point-of-sale system the restaurant already used, and kept evolving it. It now runs in production, in daily use.
+  **In exchange:** when a charge arrives incomplete, the server refuses to issue the receipt instead of guessing what is missing.
 
-  ## What I built
+  ### When in doubt, the receipt waits
 
-  The result is a point-of-sale system in daily use that issues valid fiscal notes (NFC-e), validated in SEFAZ's test environment before going live. My part: building the fiscal integration and keeping the system evolving.
+  A product with no tax classification does not get a default code, because a dish made in the kitchen could go out as a resale item. The cashier sees the reason right away.
 
-  ### Fiscal emission
+  **In exchange:** the product record has to be completed first, and the receipt stays pending until then.
 
-  - Order-to-note flow (table, counter and delivery), through payment and NFC-e emission via FocusNFe
-  - Fiscal classification (NCM, CFOP, CSOSN, origin) reviewed and approved by the client's accountant
-  - Emission and cancellation running in Supabase Edge Functions (Deno), so credentials never reach the browser
-  - Real DANFE shown to the customer after payment, with access key and QR code
-  - Cancellation within the legal 30-minute window, with its own panel and pending-status tracking
-  - Sale details in the finance module with items, delivery and fiscal note (PDF, XML and access key)
+  ### The original record never changes
 
-  ### Daily operation
+  Every attempt to issue or cancel creates a new record, accepted or not. A refusal does not vanish, and the original receipt stays intact for checking. In the finance area, each sale keeps the receipt’s PDF, XML and access key together.
 
-  - Quick order screen as the home page: debit card, right-click to remove an item, per-item surcharge, discount and surcharge at checkout with a value lock, charge now or send to delivery
-  - Delivery kanban with real-time status, drag between columns, order editing and cancelling, default delivery fee and one-tap charging, backed by its own database
-  - Cash register with a blind count on closing; counter ticket numbers follow the register opening
+  **In exchange:** the list has to tell attempts from outcomes. A refused cancellation must not hide a receipt that is still valid.
 
-  ### Safe delivery
-
-  - Fiscal credentials per environment, a production lock, the environment recorded on every NFC-e (a cancellation uses the note's own environment), and data reset restricted to admin and blocked in production
-  - Automated releases and a test environment where staff can rehearse sales without issuing real receipts
-  - Interface revised: sidebar, contrast, keyboard focus, one consistent theme and a phone-friendly admin
-  - Account creation adjusted with no impact on real users
+  <CaseFlow
+    caption="The path of a receipt, from charge to outcome"
+    paths={[
+      ["When it goes through", "The server checks the items and the payment", "SEFAZ, the tax authority, authorizes it", "The customer gets the receipt with a QR code"],
+      ["When something is refused", "The cashier sees the reason", "The receipt joins the pending list", "Once corrected, it is issued again"],
+    ]}
+  />
 
   ![Quick order screen: top sellers, menu and one-tap checkout. Amounts are masked](/images/projects/pario-pdv-pedido-rapido.webp)
 
-  ## Focus
-
-  Getting the fiscal side right in a system already in use, on a real legal deadline and with the accountant's sign-off, and then keeping a live system safe to change.
-
-  ## Note
-
-  Active, ongoing engagement. Repository is private and belongs to the client.
 contentPt: |
-  ## Resultado e minha participação
+  ### Uma nota por cobrança
 
-  O restaurante hoje emite NFC-e pelo próprio PDV no uso diário. Entrei em um sistema que já existia e implementei emissão e cancelamento fiscal por funções no servidor. O fluxo foi validado no ambiente de testes da SEFAZ, com as classificações revisadas pelo contador do cliente.
+  A conta pode ser dividida, e cada cobrança gera a própria nota, só com os itens pagos nela. Se a nota olhasse para o pedido inteiro, uma nova tentativa ou um pagamento parcial poderia se misturar com o anterior.
 
-  ## Contexto
+  A emissão roda em Supabase Edge Functions, então as credenciais fiscais não chegam ao navegador.
 
-  Um restaurante precisava começar a emitir nota fiscal pra cumprir um prazo legal. Integrei a emissão fiscal ao PDV que o restaurante já usava e segui evoluindo o sistema. Hoje ele roda em produção, em uso diário.
+  **Em troca:** se a cobrança chega incompleta, o servidor recusa a emissão em vez de deduzir o que falta.
 
-  ## O que construí
+  ### Na dúvida, a nota espera
 
-  O resultado é um sistema de PDV em uso diário que emite nota fiscal válida (NFC-e), validado no ambiente de testes da SEFAZ antes de entrar no ar. Minha parte: construir a integração fiscal e seguir evoluindo o sistema.
+  Um produto sem classificação fiscal não recebe um código padrão, porque um prato feito na cozinha poderia sair como revenda. O caixa vê o motivo na hora.
 
-  ### Emissão fiscal
+  **Em troca:** o cadastro precisa ser completado antes, e a nota fica pendente até lá.
 
-  - Fluxo de pedido até a nota (mesa, balcão e delivery), passando por pagamento e emissão de NFC-e via FocusNFe
-  - Classificação fiscal (NCM, CFOP, CSOSN, origem) revisada e aprovada pelo contador do cliente
-  - Emissão e cancelamento em Supabase Edge Functions (Deno), então as credenciais nunca chegam ao navegador
-  - DANFE real exibido ao cliente após o pagamento, com chave de acesso e QR code
-  - Cancelamento dentro da janela legal de 30 minutos, com painel próprio e acompanhamento de pendência
-  - Detalhes da venda no financeiro com itens, entrega e nota fiscal (PDF, XML e chave de acesso)
+  ### O registro original não muda
 
-  ### Operação diária
+  Cada tentativa de emitir ou cancelar cria um registro novo, aceita ou não. Uma recusa não some, e a nota original continua intacta para conferência. No financeiro, cada venda reúne o PDF, o XML e a chave de acesso da nota.
 
-  - Tela rápida de pedido como página inicial: cartão de débito, botão direito para tirar um item, acréscimo por item, desconto e acréscimo na cobrança com trava de valor, e cobrar na hora ou enviar ao delivery
-  - Kanban de delivery com status em tempo real, arrastar entre colunas, edição e cancelamento de pedido, taxa de entrega padrão e cobrança em um toque, apoiado num banco próprio
-  - Caixa com conferência cega no fechamento; a senha do balcão segue a abertura do caixa
+  **Em troca:** a lista precisa separar tentativa de resultado. Um cancelamento recusado não pode esconder uma nota que ainda vale.
 
-  ### Entrega segura
-
-  - Credenciais fiscais por ambiente, trava de produção, ambiente registrado em cada NFC-e (o cancelamento usa o ambiente da própria nota) e reset de dados restrito a admin e bloqueado em produção
-  - Publicação automatizada e ambiente de testes para a equipe simular vendas sem emitir notas reais
-  - Interface revisada: sidebar, contraste, foco de teclado, tema único e admin legível no celular
-  - Ajuste na criação de contas, sem impacto em usuário real
+  <CaseFlow
+    caption="O caminho da nota, da cobrança ao resultado"
+    paths={[
+      ["Quando dá certo", "O servidor confere os itens e o pagamento", "A SEFAZ autoriza", "O cliente recebe a nota com QR code"],
+      ["Quando algo é recusado", "O motivo aparece para o caixa", "A nota entra na lista de pendentes", "Depois da correção, é emitida de novo"],
+    ]}
+  />
 
   ![Tela rápida de pedido: mais pedidos, cardápio e cobrança em um toque. Valores ocultados](/images/projects/pario-pdv-pedido-rapido.webp)
-
-  ## Foco
-
-  Acertar a parte fiscal em um sistema já em uso, com prazo legal real e aprovação do contador, e depois manter um sistema no ar seguro de alterar.
-
-  ## Nota
-
-  Contrato ativo e em andamento. O repositório é privado e pertence ao cliente.
 ---

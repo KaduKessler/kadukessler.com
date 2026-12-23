@@ -13,7 +13,7 @@ cardSummary:
   pt: "Assistente financeiro no Telegram e web: leitura de nota e divisão de conta."
 periodStart: "07.2025"
 status: "private"
-stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "aiogram"]
+stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "aiogram", "Gemini"]
 cover: "/images/projects/saldin-cover.webp"
 coverAlt:
   en: "Saldin login screen"
@@ -41,65 +41,62 @@ delivers:
     - "Cobra cada um por Pix, sem integração com banco"
 draft: false
 contentEn: |
-  ## Context
+  ### Paying the card bill is not a new expense
 
-  Tracking expenses usually means a spreadsheet, which is hard to keep up to date. The idea: log a purchase by just describing it in a chat, text, voice, or photo, and let the app work out the details. Also solves a recurring real problem: splitting a shared purchase with friends straight from the scanned receipt.
+  A card purchase already counts as an expense. Paying the bill only takes money out of the bank and reduces the debt. If it counted too, the report would show the same expense twice.
 
-  ## What I built
+  **In exchange:** Saldin does not follow full double-entry bookkeeping.
 
-  - Expense/income logging via chat (text, audio, or photo), interpreted by multimodal AI (Gemini) with function calling that picks the right account on its own and asks for clarification when ambiguous
-  - Receipt reading (Brazilian NFCe/DANFE): scans the QR code or accepts the access key typed in, extracts items automatically via a per-state adapter, with AI vision as a fallback when there's no QR code
-  - Bill splitting: assigns items per participant from a scanned receipt, calculates settlement, and generates a Pix charge (copy-paste BR Code + QR, generated locally, no banking integration)
-  - Installments and recurring bills, with a scheduler job that materializes daily occurrences and catches up on restart
-  - Financial engine validated against Firefly III and a real budgeting reference, covering balance effects for accounts, cards, and installments down to the cent
-  - Full transaction history with month navigation, filters, inline editing that reverts and reapplies balance effects correctly
-  - Planning view for category limits, financial goals, and upcoming recurring commitments, kept separate from day-to-day tracking
-  - Same business logic shared between the Telegram bot and the web dashboard
-  - Responsive web dashboard with its own mobile layout (bottom nav, stacked cards), not just a scaled-down desktop view
-  - Bank statement import: the Nubank CSV (account and card) is recognized by its header, a compact review screen works on phones, and an import history lets a whole batch be undone. A Pix to your own confirmed account is suggested as a transfer, and investment applications and redemptions are treated as transfers too
-  - Chat answers as structured cards (financial analysis, debtor lists, balances, limits and goals) instead of plain text
-  - Account management and an audit trail for administrative actions
-  - Per-user limit and a daily cap on AI calls, with the exact token usage of each call and a summary in the admin
+  <CaseFlow
+    caption="Example with a R$ 100 card purchase"
+    paths={[
+      ["On purchase", "The card debt goes up R$ 100", "The month’s spending goes up R$ 100"],
+      ["On paying the bill", "The bank balance and the debt go down R$ 100", "The month’s spending stays the same"],
+    ]}
+  />
+
+  ### Statements are checked line by line
+
+  Blocking a repeated file was simpler, but it kept people from going back to a line they had skipped the first time. Now only lines already confirmed show up as duplicates.
+
+  **In exchange:** the whole file is processed again on every upload.
+
+  ### The QR code is read on the device
+
+  The QR code is read on the device itself, without sending the image to an external service. If the main reader fails, another takes over.
+
+  **In exchange:** the app carries two readers.
 
   ![Bill-splitting screen: participants, items assigned per person, and Pix charges](/images/projects/saldin-split.webp)
   ![Chat logging a real expense through natural conversation, with an undo option](/images/projects/saldin-chat.webp)
 
-  ## Focus
-
-  Making expense tracking frictionless enough to survive daily use, while keeping the financial logic (installments, recurrence, balance effects) correct down to the cent.
-
-  ## Note
-
-  Still in active development. Repository is private.
 contentPt: |
-  ## Contexto
+  ### Pagar a fatura não é um gasto novo
 
-  Controlar gastos costuma pedir uma planilha, difícil de manter em dia. A ideia: registrar uma compra só descrevendo ela numa conversa, texto, áudio ou foto, e deixar o app resolver os detalhes. Também resolve um problema real recorrente: dividir compra com amigos direto da nota fiscal escaneada.
+  A compra no cartão já conta como gasto. O pagamento da fatura só tira dinheiro do banco e reduz a dívida. Se também contasse, o relatório mostraria o mesmo gasto duas vezes.
 
-  ## O que construí
+  **Em troca:** o Saldin não segue a contabilidade de partidas dobradas completa.
 
-  - Registro de gasto/receita via chat (texto, áudio ou foto), interpretado por IA multimodal (Gemini) com function calling que escolhe a conta certa sozinho e pede esclarecimento quando ambíguo
-  - Leitura de nota fiscal (NFCe/DANFE): escaneia o QR code ou aceita a chave de acesso digitada, extrai os itens automaticamente via adapter por estado, com IA vision como fallback quando não tem QR code
-  - Divisão de conta: atribui itens por participante a partir da nota escaneada, calcula o settlement e gera cobrança via Pix (BR Code copia-e-cola + QR, gerado localmente, sem integração bancária)
-  - Parcelamento e contas recorrentes, com job de scheduler que materializa ocorrências diárias e recupera atrasos ao reiniciar
-  - Motor financeiro validado contra o Firefly III e uma referência real de orçamento, cobrindo efeito de saldo em contas, cartões e parcelas até o centavo
-  - Histórico completo de transações com navegação por mês, filtros, edição inline que reverte e reaplica o efeito de saldo corretamente
-  - Tela de planejamento pra limite por categoria, metas financeiras e próximos compromissos recorrentes, separada do uso do dia a dia
-  - Mesma lógica de negócio compartilhada entre o bot do Telegram e o painel web
-  - Painel web responsivo com layout mobile próprio (navegação inferior, cards empilhados), não só uma versão desktop redimensionada
-  - Importação de extratos: o CSV do Nubank (conta e cartão) é reconhecido pelo cabeçalho, uma tela de revisão compacta funciona no celular e um histórico de importações permite desfazer um lote inteiro. Um Pix para a própria conta já confirmada vem sugerido como transferência, e aplicação e resgate de investimento também viram transferência
-  - Respostas do chat em cartões estruturados (análise financeira, listas de devedores, saldos, limites e metas) em vez de texto corrido
-  - Gestão de contas com histórico de ações administrativas
-  - Limite por usuário e teto diário de chamadas de IA, com o consumo exato de tokens de cada chamada e um resumo no admin
+  <CaseFlow
+    caption="Exemplo com uma compra de R$ 100 no cartão"
+    paths={[
+      ["Na compra", "A dívida do cartão sobe R$ 100", "O gasto do mês sobe R$ 100"],
+      ["No pagamento da fatura", "O saldo do banco e a dívida caem R$ 100", "O gasto do mês não muda"],
+    ]}
+  />
+
+  ### O extrato é conferido linha por linha
+
+  Bloquear um arquivo repetido era mais simples, mas impedia voltar a uma linha ignorada no primeiro envio. Agora só as linhas já confirmadas aparecem como duplicadas.
+
+  **Em troca:** o arquivo inteiro é processado de novo a cada envio.
+
+  ### O QR code é lido no aparelho
+
+  O QR code é lido no próprio aparelho, sem enviar a imagem para um serviço externo. Se o leitor principal falha, outro assume.
+
+  **Em troca:** o aplicativo carrega dois leitores.
 
   ![Tela de divisão de conta: participantes, itens atribuídos por pessoa e cobranças via Pix](/images/projects/saldin-split.webp)
   ![Chat registrando um gasto real numa conversa natural, com opção de desfazer](/images/projects/saldin-chat.webp)
-
-  ## Foco
-
-  Deixar o registro de gasto fluido o suficiente pra sobreviver ao uso diário, mantendo a lógica financeira (parcelas, recorrência, efeito de saldo) correta até o centavo.
-
-  ## Nota
-
-  Ainda em desenvolvimento ativo. Repositório é privado.
 ---

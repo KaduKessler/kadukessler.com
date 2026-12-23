@@ -2,6 +2,10 @@ import type { Case } from "./types";
 
 export const pdvFiscal: Case = {
 	stack: ["Vue 3", "Supabase", "FocusNFe"],
+	role: [
+		"Integração fiscal e evolução do sistema",
+		"Tax receipt integration and ongoing development",
+	],
 	headline: ["Do pedido à nota fiscal.", "From order to tax receipt."],
 	problem: [
 		"O restaurante tinha um prazo legal para começar a emitir nota fiscal. Integrei a nota ao PDV que a equipe já usava e segui evoluindo o sistema.",

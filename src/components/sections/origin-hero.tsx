@@ -30,7 +30,8 @@ export function OriginHero({
 	const [visitor, setVisitor] = useState(false);
 	const [over, hover] = useState(false);
 	const local = subtle && (visitor || over);
-	const [now, setNow] = useState(() => new Date());
+	// Set after mount: a time saved in the prerendered HTML would be the build's.
+	const [now, setNow] = useState<Date>();
 	const reduced = usePrefersReducedMotion();
 	const logo = useRef<SVGSVGElement>(null);
 	const mail = useRef<HTMLAnchorElement>(null);
@@ -38,6 +39,7 @@ export function OriginHero({
 	const loose = useLooseLogo(logo);
 	const l = useCopy();
 	useEffect(() => {
+		setNow(new Date());
 		const id = setInterval(() => setNow(new Date()), 15000);
 		return () => clearInterval(id);
 	}, []);
@@ -144,21 +146,25 @@ export function OriginHero({
 												: "Your time"
 											: t("hero.localTime")
 									} `}
-									<time suppressHydrationWarning>
-										{local
-											? now.toLocaleTimeString("pt-BR", {
-													hour: "2-digit",
-													minute: "2-digit",
-												})
-											: clock.format(now)}
-									</time>
+									{now && (
+										<time data-client-only>
+											{local
+												? now.toLocaleTimeString("pt-BR", {
+														hour: "2-digit",
+														minute: "2-digit",
+													})
+												: clock.format(now)}
+										</time>
+									)}
 								</button>
 							) : (
 								<>
 									{t("hero.localTime")}
-									<time className="ml-1" suppressHydrationWarning>
-										{clock.format(now)}
-									</time>
+									{now && (
+										<time className="ml-1" data-client-only>
+											{clock.format(now)}
+										</time>
+									)}
 								</>
 							)}
 						</small>

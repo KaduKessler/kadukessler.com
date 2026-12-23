@@ -42,6 +42,40 @@ try {
 		await page.close();
 		console.log(`OK ${route} (HTML, EN, PT, console)`);
 	}
+	for (const [route, lang, title, heading] of [
+		["/missing", "en", "Page not found | Kadu Kessler", "Page not found"],
+		["/projects/missing", "pt", "Página não encontrada | Kadu Kessler", "Página não encontrada"],
+	]) {
+		const response = await fetch(`${base}${route}`);
+		const html = await response.text();
+		assert.equal(response.status, 404, route);
+		assert.ok(html.includes('content="noindex"') && !html.includes('rel="canonical"') && !html.includes("og:title"), `${route} metadata`);
+		const missing = await browser.newPage();
+		// Every heading ever drawn: the home must not show up first, nor a blank page in between.
+		await missing.evaluateOnNewDocument((lang) => {
+			localStorage.setItem("i18nextLng", lang);
+			window.seen = [];
+			const look = () => {
+				if (document.readyState !== "loading") window.seen.push(document.querySelector("main h2")?.textContent ?? "blank");
+				requestAnimationFrame(look);
+			};
+			look();
+		}, lang);
+		await missing.goto(`${base}${route}`, { waitUntil: "networkidle0" });
+		assert.deepEqual(await missing.evaluate(() => [...new Set(window.seen)]), [heading], route);
+		assert.equal(await missing.title(), title, route);
+		assert.equal(await missing.$$eval("meta[name=robots]", (els) => els.length), 1, route);
+		await missing.click("main a[href='/']");
+		await missing.waitForFunction(() => location.pathname === "/" && !document.querySelector("meta[name=robots]") && document.querySelector(".origin time"));
+		await missing.close();
+	}
+	console.log("OK 404: own page in both languages, no flash, noindex, way back home");
+	assert.ok(!/<time[^>]*>\d\d:\d\d/.test(await (await fetch(`${base}/`)).text()), "the home must not keep the build's time");
+	const menu = await browser.newPage();
+	await menu.goto(`${base}/projects`, { waitUntil: "networkidle0" });
+	assert.equal(await menu.$eval(".project-navigation select", (el) => el.selectedOptions[0].text), "Seções");
+	await menu.close();
+	console.log("OK clock and section menu");
 	const page = await browser.newPage();
 	await page.setJavaScriptEnabled(false);
 	await page.goto(`${base}/projects/pdv-fiscal`, { waitUntil: "networkidle0" });
@@ -99,7 +133,7 @@ try {
 	await interactivePage.waitForSelector("[role='dialog']", { hidden: true });
 	console.log("OK lightbox: on-demand module, open, reopen, Tab, Escape, close and focus restoration");
 	await interactivePage.click("a[href='/projects']");
-	await interactivePage.waitForFunction(() => location.pathname === "/projects" && document.title === "Projects | Kadu Kessler");
+	await interactivePage.waitForFunction(() => location.pathname === "/projects" && document.title === "Projetos | Kadu Kessler");
 	assert.equal(await interactivePage.$$eval("link[rel=canonical]", (els) => els.length), 1);
 	await interactivePage.click("a[href='/#projects']");
 	await interactivePage.waitForFunction(() => location.pathname === "/" && document.title === "Kadu Kessler | Full-Stack Developer");

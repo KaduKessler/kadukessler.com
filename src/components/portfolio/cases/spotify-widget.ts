@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const spotifyWidget: Case = {
-	stack: ["TypeScript", "React", "Fastify", "SQLite"],
 	headline: [
 		"A música de agora, no seu perfil do GitHub.",
 		"The song playing now, on your GitHub profile.",
@@ -72,8 +71,8 @@ export const spotifyWidget: Case = {
 			"Open source and running on my profile.",
 		],
 		body: [
-			"A instalação sobe em um contêiner que se configura sozinho na primeira vez. Depois, a instância é de quem a hospeda.",
-			"It installs as a container that sets itself up on the first run. From then on, the instance belongs to whoever hosts it.",
+			"A instalação se configura sozinha na primeira vez. Depois, a instância é de quem a hospeda.",
+			"It sets itself up on the first run. From then on, the instance belongs to whoever hosts it.",
 		],
 	},
 };

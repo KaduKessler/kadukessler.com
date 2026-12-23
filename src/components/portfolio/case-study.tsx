@@ -206,10 +206,6 @@ export function CaseStudy({
 							<dd>{l(...study.role)}</dd>
 						</div>
 					)}
-					<div>
-						<dt>{l("Feito com", "Built with")}</dt>
-						<dd>{study.stack.join(" · ")}</dd>
-					</div>
 					{(p.demo || p.repo) && (
 						<div>
 							<dt>{p.demo ? l("No ar", "Live") : l("Código", "Code")}</dt>

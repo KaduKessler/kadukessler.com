@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const elooContracheques: Case = {
-	stack: ["Rust", "Tauri", "Svelte"],
 	headline: [
 		"Contracheques de vários portais numa pasta em ordem.",
 		"Payslips from several portals in one tidy folder.",
@@ -53,8 +52,8 @@ export const elooContracheques: Case = {
 			"In use, with automatic updates.",
 		],
 		body: [
-			"Minha primeira versão, em Python, atendia um portal. Refiz tudo em Rust, agora com vários portais na mesma ferramenta.",
-			"My first version, in Python, covered one portal. I rebuilt it all in Rust, now with several portals in the same tool.",
+			"Minha primeira versão atendia um portal. Refiz tudo, agora com vários portais na mesma ferramenta.",
+			"My first version covered one portal. I rebuilt it all, now with several portals in the same tool.",
 		],
 	},
 };

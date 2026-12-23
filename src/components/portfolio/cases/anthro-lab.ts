@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const anthroLab: Case = {
-	stack: ["Python", "Django", "React", "TypeScript"],
 	headline: [
 		"Da planilha ao WHO Anthro, sem digitar de novo.",
 		"From spreadsheet to WHO Anthro, with no retyping.",

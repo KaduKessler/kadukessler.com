@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const agenda: Case = {
-	stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
 	headline: [
 		"Dois clientes nunca disputam a mesma sala.",
 		"Two clients never end up in the same room.",

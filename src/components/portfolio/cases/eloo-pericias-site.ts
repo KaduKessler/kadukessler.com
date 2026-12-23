@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const elooPericias: Case = {
-	stack: ["Astro", "Tailwind CSS", "TypeScript"],
 	headline: [
 		"Credenciais à vista, contato a um toque.",
 		"Credentials in plain sight, contact one tap away.",

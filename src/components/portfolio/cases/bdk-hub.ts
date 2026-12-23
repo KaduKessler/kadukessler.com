@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const bdkHub: Case = {
-	stack: ["React", "Hono", "PostgreSQL", "LiveKit"],
 	role: [
 		"Criação, desenvolvimento e manutenção",
 		"Concept, development and upkeep",
@@ -50,8 +49,8 @@ export const bdkHub: Case = {
 		{
 			title: ["Transmissão que não pesa", "Streaming that stays light"],
 			body: [
-				"Vídeo e áudio passam pelo LiveKit. Quem transmite envia uma vez, e o servidor distribui para a sala.",
-				"Video and audio go through LiveKit. Each broadcaster uploads once, and the server distributes it to the room.",
+				"Quem transmite envia a tela uma vez só, e o servidor distribui para a sala.",
+				"Each broadcaster sends the screen just once, and the server distributes it to the room.",
 			],
 			points: [
 				[
@@ -123,8 +122,8 @@ export const bdkHub: Case = {
 			{
 				title: ["Publicação automática", "Automated releases"],
 				body: [
-					"Verificações e atualizações automatizadas da aplicação e dos bots.",
-					"Automated checks and releases for the application and the bots.",
+					"Verificações e atualizações automatizadas do site e dos bots.",
+					"Automated checks and releases for the site and the bots.",
 				],
 			},
 		],
@@ -135,8 +134,8 @@ export const bdkHub: Case = {
 			"From a Discord bot to the whole community’s site.",
 		],
 		body: [
-			"Desenvolvi a aplicação web, a API e os bots e cuido das atualizações. O projeto segue em desenvolvimento, com código privado.",
-			"I built the web app, API and bots and manage releases. The project is still in development, with private code.",
+			"Desenvolvi o site e os bots e cuido das atualizações. O projeto segue em desenvolvimento, com código privado.",
+			"I built the site and the bots, and I manage releases. The project is still in development, with private code.",
 		],
 	},
 };

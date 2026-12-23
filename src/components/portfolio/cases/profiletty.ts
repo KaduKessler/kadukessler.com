@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const profiletty: Case = {
-	stack: ["TypeScript", "Node.js", "SVG"],
 	headline: [
 		"Seu perfil do GitHub com cara de terminal.",
 		"Your GitHub profile, terminal style.",
@@ -27,8 +26,8 @@ export const profiletty: Case = {
 		{
 			title: ["O resultado é uma imagem", "The result is an image"],
 			body: [
-				"O cartão é um SVG guardado no seu próprio repositório. Não há servidor, chave nem rastreamento.",
-				"The card is an SVG kept in your own repository. There is no server, key or tracking.",
+				"O cartão é uma imagem guardada no seu próprio repositório. Não há servidor, chave nem rastreamento.",
+				"The card is an image kept in your own repository. There is no server, key or tracking.",
 			],
 			media: {
 				src: "/images/projects/profiletty-cover.webp",

@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const elooOffices: Case = {
-	stack: ["WordPress", "Elementor", "SEO"],
 	headline: [
 		"O coworking que se conhece antes da visita.",
 		"A coworking space you know before you visit.",

@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const extratorAutos: Case = {
-	stack: ["Python", "JavaScript", "OCR"],
 	headline: [
 		"Cole a lista e receba um PDF por processo.",
 		"Paste the list and get one PDF per case.",
@@ -34,8 +33,8 @@ export const extratorAutos: Case = {
 			{
 				title: ["Texto pesquisável", "Searchable text"],
 				body: [
-					"O OCR cria uma cópia com busca dos PDFs digitalizados. O original não muda.",
-					"OCR creates a searchable copy of scanned PDFs. The original does not change.",
+					"PDFs digitalizados ganham uma cópia com busca. O original não muda.",
+					"Scanned PDFs get a searchable copy. The original does not change.",
 				],
 			},
 			{

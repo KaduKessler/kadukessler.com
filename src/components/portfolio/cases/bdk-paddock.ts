@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const bdkPaddock: Case = {
-	stack: [".NET", "JavaScript", "SQLite", "Docker"],
 	headline: [
 		"O fim de semana de corrida, na hora de cada um.",
 		"Race weekend, on everyone’s own clock.",

@@ -24,8 +24,6 @@ export type Chapter = {
 };
 
 export type Case = {
-	/** What matters most to a reader; the full list is in the details. */
-	stack: string[];
 	/** What Kadu did in it, in a few words. */
 	role?: Text;
 	headline: Text;

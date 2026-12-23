@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const amigopet: Case = {
-	stack: ["HTML", "CSS", "JavaScript", "Bootstrap"],
 	headline: [
 		"Um petshop inteiro, da ração ao banho.",
 		"A whole pet shop, from food to grooming.",
@@ -51,8 +50,8 @@ export const amigopet: Case = {
 			"From cart to booking, all of it can be tried.",
 		],
 		body: [
-			"O site segue no ar, com a interação escrita em JavaScript puro. O código é público.",
-			"The site is still live, with its interaction written in plain JavaScript. The code is public.",
+			"O site segue no ar. O código é público.",
+			"The site is still live. The code is public.",
 		],
 	},
 };

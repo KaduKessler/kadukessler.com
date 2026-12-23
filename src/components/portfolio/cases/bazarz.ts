@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const bazarz: Case = {
-	stack: ["Next.js", "TypeScript", "Directus"],
 	headline: [
 		"O comércio de um servidor de DayZ, organizado.",
 		"Trade on a DayZ server, organized.",

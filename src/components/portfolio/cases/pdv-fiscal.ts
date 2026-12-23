@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const pdvFiscal: Case = {
-	stack: ["Vue 3", "Supabase", "FocusNFe"],
 	role: [
 		"Integração fiscal e evolução do sistema",
 		"Tax receipt integration and ongoing development",
@@ -20,8 +19,8 @@ export const pdvFiscal: Case = {
 			],
 			points: [
 				[
-					"Emissão e cancelamento no servidor: as credenciais nunca chegam ao navegador",
-					"Issuing and cancelling run on the server, so credentials never reach the browser",
+					"As chaves de acesso à emissão nunca passam pelo computador do caixa",
+					"The access keys for issuing never pass through the checkout computer",
 				],
 				[
 					"Classificação fiscal revisada e aprovada pelo contador do cliente",
@@ -108,8 +107,8 @@ export const pdvFiscal: Case = {
 			{
 				title: ["Ambientes separados", "Separate environments"],
 				body: [
-					"Credenciais por ambiente e trava de produção. Cada nota registra onde foi emitida.",
-					"Credentials per environment and a production lock. Each receipt records where it was issued.",
+					"Testes e operação real usam acessos separados. Cada nota registra onde foi emitida.",
+					"Tests and real operation use separate access. Each receipt records where it was issued.",
 				],
 			},
 			{
@@ -122,8 +121,8 @@ export const pdvFiscal: Case = {
 			{
 				title: ["Interface revisada", "Revised interface"],
 				body: [
-					"Contraste, foco de teclado e um painel administrativo legível no celular.",
-					"Contrast, keyboard focus and an admin panel that reads well on a phone.",
+					"Melhor contraste, uso pelo teclado e um painel administrativo legível no celular.",
+					"Better contrast, keyboard use and an admin panel that reads well on a phone.",
 				],
 			},
 		],

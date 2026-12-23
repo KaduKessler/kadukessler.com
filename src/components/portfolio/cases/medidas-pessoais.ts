@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const medidasPessoais: Case = {
-	stack: ["NestJS", "React", "PostgreSQL", "Docker"],
 	headline: [
 		"Suas medidas uma vez só. Depois, um código.",
 		"Your measurements just once. Then, a code.",
@@ -36,8 +35,8 @@ export const medidasPessoais: Case = {
 		{
 			title: ["A loja recebe o tamanho", "The store gets the size"],
 			body: [
-				"Com o código, a loja consulta as medidas pela API e sugere o tamanho. Se o cliente mudar um número, o código continua o mesmo.",
-				"With the code, the store reads the measurements through the API and suggests a size. If the customer changes a number, the code stays the same.",
+				"Com o código, a loja consulta as medidas e sugere o tamanho. Se o cliente mudar um número, o código continua o mesmo.",
+				"With the code, the store reads the measurements and suggests a size. If the customer changes a number, the code stays the same.",
 			],
 			media: {
 				demo: [
@@ -49,8 +48,8 @@ export const medidasPessoais: Case = {
 		{
 			title: ["Uma loja de exemplo para testar", "A sample store to try it"],
 			body: [
-				"Montei uma loja parceira fictícia sobre a API pública. No site no ar, dá para informar um código e ver o produto com o tamanho marcado.",
-				"I built a fictional partner store on top of the public API. On the live site you can enter a code and see the product with its size picked.",
+				"Montei uma loja parceira fictícia. No site no ar, dá para informar um código e ver o produto com o tamanho marcado.",
+				"I built a fictional partner store. On the live site you can enter a code and see the product with its size picked.",
 			],
 			media: {
 				src: "/images/projects/medidas-pessoais-tamanho.webp",
@@ -76,8 +75,8 @@ export const medidasPessoais: Case = {
 			"A college assignment treated as a product.",
 		],
 		body: [
-			"O sistema está no ar com documentação da API, publicação automática e página de disponibilidade. O código é público.",
-			"The system is live with API documentation, automatic releases and a status page. The code is public.",
+			"O sistema está no ar, com documentação para as lojas e página de disponibilidade. O código é público.",
+			"The system is live, with documentation for stores and a status page. The code is public.",
 		],
 	},
 };

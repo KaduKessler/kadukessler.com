@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const honorarioCerto: Case = {
-	stack: ["Next.js", "TypeScript", "Tailwind CSS"],
 	headline: [
 		"Uma calculadora de honorários com base na tabela da OAB.",
 		"A legal fee calculator based on the official fee table.",

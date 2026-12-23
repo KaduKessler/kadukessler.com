@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const saldin: Case = {
-	stack: ["React", "FastAPI", "PostgreSQL", "Gemini"],
 	role: ["Criação e desenvolvimento", "Concept and development"],
 	headline: [
 		"Você conta o gasto. Ele registra.",
@@ -88,15 +87,15 @@ export const saldin: Case = {
 			{
 				title: ["Parcelas e recorrências", "Installments and recurring bills"],
 				body: [
-					"Entram sozinhas no dia certo, mesmo se o servidor reiniciar.",
-					"They post on the right day, even if the server restarts.",
+					"Entram sozinhas no dia certo, mesmo se o sistema reiniciar.",
+					"They post on the right day, even if the system restarts.",
 				],
 			},
 			{
 				title: ["Extrato importado", "Statement import"],
 				body: [
-					"O CSV do Nubank passa por uma revisão, e um lote inteiro pode ser desfeito.",
-					"The Nubank CSV goes through a review, and a whole batch can be undone.",
+					"O extrato do Nubank passa por uma revisão, e um lote inteiro pode ser desfeito.",
+					"The Nubank statement goes through a review, and a whole batch can be undone.",
 				],
 			},
 			{
@@ -114,8 +113,8 @@ export const saldin: Case = {
 			"Live, from the bot to the dashboard.",
 		],
 		body: [
-			"Desenvolvi o bot, a API e o painel do Saldin. Ele segue em desenvolvimento, com código privado.",
-			"I built Saldin’s bot, API and dashboard. It is still in development, with private code.",
+			"Desenvolvi o bot e o painel do Saldin. Ele segue em desenvolvimento, com código privado.",
+			"I built Saldin’s bot and dashboard. It is still in development, with private code.",
 		],
 	},
 };

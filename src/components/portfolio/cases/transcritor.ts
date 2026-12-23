@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const transcritor: Case = {
-	stack: ["Python", "PySide6", "Whisper", "SQLite"],
 	headline: [
 		"Vários áudios viram texto sem sair do computador.",
 		"Many recordings become text without leaving the computer.",

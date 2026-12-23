@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const imediato: Case = {
-	stack: ["Go", "React", "TypeScript", "Docker"],
 	headline: [
 		"O servidor está bem? A resposta cabe no celular.",
 		"Is the server fine? The answer fits on a phone.",

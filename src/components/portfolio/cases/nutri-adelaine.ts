@@ -1,7 +1,6 @@
 import type { Case } from "./types";
 
 export const nutriAdelaine: Case = {
-	stack: ["Astro", "TypeScript", "Tailwind CSS"],
 	headline: [
 		"Da primeira dúvida à consulta.",
 		"From first question to first visit.",
@@ -52,8 +51,8 @@ export const nutriAdelaine: Case = {
 		{
 			title: ["A marca é dela", "The brand is hers"],
 			body: [
-				"Cores, logo e fotos vêm da identidade da Adelaine, sem template pronto. A página é estática e quase não usa JavaScript, por isso abre rápido até no celular.",
-				"Colors, logo and photos come from Adelaine’s own identity, with no off-the-shelf template. The page is static with almost no JavaScript, so it opens fast even on a phone.",
+				"Cores, logo e fotos vêm da identidade da Adelaine, sem template pronto. A página é leve e abre rápido até no celular.",
+				"Colors, logo and photos come from Adelaine’s own identity, with no off-the-shelf template. The page is light and opens fast even on a phone.",
 			],
 			media: {
 				src: "/images/projects/nutri-adelaine-inicio.webp",

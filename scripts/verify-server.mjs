@@ -8,7 +8,8 @@ for (let attempt = 0; ; attempt++) {
 	try { await fetch(base); break; }
 	catch (error) { if (attempt === 25) throw error; await new Promise((resolve) => setTimeout(resolve, 200)); }
 }
-const routes = ["/", "/projects", ...fs.readdirSync(path.join(root, "projects"), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => `/projects/${entry.name}`)];
+const pages = ["/", "/projects", ...fs.readdirSync(path.join(root, "projects"), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => `/projects/${entry.name}`)];
+const routes = pages.flatMap((page) => [page, page === "/" ? "/en" : `/en${page}`]);
 for (const route of routes) {
 	const response = await fetch(`${base}${route}`);
 	assert.equal(response.status, 200, route);
@@ -17,7 +18,7 @@ for (const route of routes) {
 }
 assert.equal((await fetch(`${base}/projects/pdv-fiscal/`)).status, 200);
 assert.equal((await fetch(`${base}/projects`, { method: "HEAD" })).status, 200);
-assert.equal((await fetch(`${base}/missing`)).status, 404);
+for (const missing of ["/missing", "/en/missing"]) assert.equal((await fetch(`${base}${missing}`)).status, 404);
 assert.equal((await fetch(`${base}/.server/server.mjs`)).status, 404);
 const asset = fs.readdirSync(path.join(root, "assets")).find((file) => file.endsWith(".js"));
 const response = await fetch(`${base}/assets/${asset}`);

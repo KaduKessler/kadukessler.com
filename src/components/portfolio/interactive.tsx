@@ -309,12 +309,16 @@ export function Interactive({ items, open }: LayoutProps) {
 		</>
 	);
 }
-export function ContactLink() {
+/** On a project page, the message already says which project it is about. */
+export function ContactLink({ project }: { project?: string }) {
 	const l = useCopy();
+	const subject = project
+		? `?subject=${encodeURIComponent(l(`Sobre o projeto ${project}`, `About the ${project} project`))}`
+		: "";
 	return (
 		<footer className="end-contact">
 			<h2>{l("Tem um projeto em mente?", "Have a project in mind?")}</h2>
-			<a href="mailto:kadukessler@gmail.com">
+			<a href={`mailto:kadukessler@gmail.com${subject}`}>
 				{l("Vamos conversar", "Get in touch")} <ArrowUpRight size={18} />
 			</a>
 		</footer>

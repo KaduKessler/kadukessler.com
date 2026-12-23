@@ -19,13 +19,13 @@ import { MDXContent } from "@/components/ui/mdx-content";
 import { Monogram } from "@/components/ui/monogram";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import type { Project, ProjectMeta } from "@/lib/projects";
-import { scrollBehavior } from "@/lib/scroll";
 import { CaseDetails } from "./case-details";
 import type { Case, Shot } from "./cases/types";
 import { useCopy } from "./copy";
 import { demos } from "./demos";
 import { ContactLink } from "./interactive";
 import { ListContext } from "./list-context";
+import { useSection } from "./use-section";
 // The same list, in the same order, as the projects page: with a part missing,
 // the build loads the shared files first and the rules override each other wrongly.
 import "./gallery.css";
@@ -45,7 +45,9 @@ const ProjectLightbox = lazy(() =>
 );
 
 /** The screenshots are already on the page, beside the text they explain. */
-const withoutImages = { img: () => null };
+const inDetails = { img: () => null };
+
+const SECTIONS = ["problema", "feito", "resultado"];
 
 /** Where a whole desktop screen stops being readable. */
 const PHONE = "(max-width: 560px)";
@@ -102,6 +104,7 @@ export function CaseStudy({
 		const timer = setTimeout(() => setSettling(false), 900);
 		return () => clearTimeout(timer);
 	}, []);
+	const [section, goTo] = useSection(SECTIONS, ".case-details");
 	const [zoom, setZoom] = useState<number | null>(null);
 	const [zoomed, setZoomed] = useState(false);
 	const Demo = demos[p.slug];
@@ -113,13 +116,10 @@ export function CaseStudy({
 		src: (onPhone && phone?.src) || src,
 		alt: l(...alt),
 	}));
-	const sections = [
-		[
-			"problema",
-			l(...(study.problemLabel ?? (["Problema", "Problem"] as const))),
-		],
-		["feito", l("O que fiz", "What I did")],
-		["resultado", l("Resultado", "Result")],
+	const labels = [
+		l(...(study.problemLabel ?? (["Problema", "Problem"] as const))),
+		l("O que fiz", "What I did"),
+		l("Resultado", "Result"),
 	];
 	const back =
 		list === "/"
@@ -158,17 +158,14 @@ export function CaseStudy({
 						</span>
 					</Link>
 					<div className="case-sections">
-						{sections.map(([id, label]) => (
+						{SECTIONS.map((id, i) => (
 							<button
 								key={id}
 								type="button"
-								onClick={() =>
-									document
-										.getElementById(id)
-										?.scrollIntoView({ behavior: scrollBehavior() })
-								}
+								aria-current={section === id ? "location" : undefined}
+								onClick={() => goTo(id)}
 							>
-								{label}
+								{labels[i]}
 							</button>
 						))}
 					</div>
@@ -228,12 +225,12 @@ export function CaseStudy({
 				</dl>
 
 				<section id="problema" className="case-statement">
-					<h2>{sections[0][1]}</h2>
+					<h2>{labels[0]}</h2>
 					<p>{l(...study.problem)}</p>
 				</section>
 
 				<section id="feito" className="case-work">
-					<h2>{sections[1][1]}</h2>
+					<h2>{labels[1]}</h2>
 					{study.chapters.map((chapter) => {
 						const { media } = chapter;
 						return (
@@ -305,7 +302,7 @@ export function CaseStudy({
 				</section>
 
 				<section id="resultado" className="case-result">
-					<h2>{sections[2][1]}</h2>
+					<h2>{labels[2]}</h2>
 					<strong>{l(...study.result.title)}</strong>
 					<p>{l(...study.result.body)}</p>
 				</section>
@@ -316,7 +313,7 @@ export function CaseStudy({
 							<strong>{l("Tecnologias", "Technologies")}:</strong>{" "}
 							{p.stack.join(", ")}.
 						</p>
-						<MDXContent code={p.content} components={withoutImages} />
+						<MDXContent code={p.content} components={inDetails} />
 					</div>
 				</CaseDetails>
 
@@ -338,7 +335,7 @@ export function CaseStudy({
 						<ProjectDemo slug={next.slug} play={0} still={returned} />
 					)}
 				</Link>
-				<ContactLink />
+				<ContactLink project={p.title} />
 			</main>
 		</div>
 	);

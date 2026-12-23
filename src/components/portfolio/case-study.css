@@ -24,7 +24,9 @@
 	margin-left: 6px;
 }
 .case-sections button {
+	position: relative;
 	height: 38px;
+	min-width: 44px;
 	white-space: nowrap;
 	padding-inline: 14px;
 	border-radius: 999px;
@@ -33,6 +35,37 @@
 	transition:
 		color 150ms ease-out,
 		background-color 150ms ease-out;
+}
+.case-sections button[aria-current] {
+	color: var(--foreground);
+}
+.case-sections button[aria-current]::before {
+	content: "";
+	position: absolute;
+	bottom: 5px;
+	left: 50%;
+	width: 18px;
+	height: 2px;
+	translate: -50%;
+	border-radius: 1px;
+	background: var(--foreground);
+}
+/* The page that opens already shows where it is. */
+html[data-portfolio-motion] .case-sections button {
+	transition: none;
+}
+/* Touch areas of 44px, side by side, in a bar that stays 48px tall. */
+.case-navigation .portfolio-home {
+	position: relative;
+}
+.case-navigation .portfolio-home::after,
+.case-sections button::after {
+	content: "";
+	position: absolute;
+	inset: -3px 0;
+}
+.case-navigation .project-controls > button:last-child::after {
+	inset-inline: -4px -8px;
 }
 @media (hover: hover) {
 	.case-sections button:hover {
@@ -123,12 +156,12 @@
 .case-links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 2px 18px;
+	gap: 23px 18px;
 }
 .case-links a {
 	display: inline-flex;
-	min-height: 32px;
-	margin-block: -5.5px;
+	min-height: 44px;
+	margin-block: -11.5px;
 	align-items: center;
 	gap: 4px;
 	text-decoration: underline;
@@ -594,8 +627,12 @@
 	}
 	.case-navigation button[aria-label^="PT:"],
 	.case-navigation button[aria-label^="EN:"] {
-		min-width: 32px;
+		min-width: 39px;
 		padding-inline: 4px;
+	}
+	.case-navigation button[aria-label^="PT:"]::after,
+	.case-navigation button[aria-label^="EN:"]::after {
+		inset-inline: -6px -1px;
 	}
 	.case-navigation button[aria-label^="PT:"] svg,
 	.case-navigation button[aria-label^="EN:"] svg {
@@ -603,6 +640,12 @@
 	}
 }
 @media (max-width: 359px) {
+	.case-navigation .portfolio-home {
+		flex-basis: 36px;
+	}
+	.case-navigation .portfolio-home::after {
+		left: -8px;
+	}
 	.case-sections button {
 		padding-inline: 2px;
 		font-size: 11px;

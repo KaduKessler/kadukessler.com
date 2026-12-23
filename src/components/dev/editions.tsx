@@ -83,6 +83,7 @@ export function Closing({ author }: Props) {
 			<h2>
 				{author ? l("Vamos conversar?", "Let’s talk.") : t("contact.title")}
 			</h2>
+			{author && <p>{t("contact.description")}</p>}
 			<div className="address">
 				<a ref={address} href={`mailto:${email}`}>
 					{email}

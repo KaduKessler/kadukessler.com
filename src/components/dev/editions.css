@@ -302,6 +302,11 @@ main[data-subtle] .closing h2 {
 	font-size: clamp(28px, 6vw, 42px);
 	line-height: 1.15;
 }
+main[data-subtle] .closing h2 + p {
+	max-width: 44ch;
+	margin: 0;
+	text-wrap: balance;
+}
 main[data-subtle] .closing .address {
 	align-items: center;
 	display: grid;

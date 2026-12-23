@@ -374,6 +374,11 @@ html[data-portfolio-motion] .case-sections button {
 .case-details .prose > :first-child {
 	margin-top: 0;
 }
+/* O plugin de texto põe crases em volta do código. */
+.case-details .prose code::before,
+.case-details .prose code::after {
+	content: none;
+}
 .case-details .prose p:empty {
 	display: none;
 }

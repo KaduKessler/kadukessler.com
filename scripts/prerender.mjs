@@ -8,10 +8,12 @@ import puppeteer from "puppeteer";
 import { preview } from "vite";
 import { projects } from "../.velite/index.js";
 
-const routes = ["/", "/projects", ...projects.filter((project) => !project.draft).map((project) => `/projects/${project.slug}`)];
+const routes = ["/", "/projects", ...projects.filter((project) => !project.draft).map((project) => `/projects/${project.slug}`), "/404"];
 
 function outputPathFor(route) {
 	if (route === "/") return path.join("dist", "index.html");
+	// The server sends this file for every unknown address.
+	if (route === "/404") return path.join("dist", "404.html");
 	return path.join("dist", route.replace(/^\//, ""), "index.html");
 }
 
@@ -34,6 +36,9 @@ function cleanSnapshot(route) {
 			if (["/images/kadu_logo.svg", "/images/kadu_logo_white.svg"].includes(link.getAttribute("href"))) link.remove();
 		}
 	}
+	if (route === "/404") {
+		for (const element of document.head.querySelectorAll("link[rel='canonical'], meta[name='description'], meta[property^='og:'], meta[property^='twitter:']")) element.remove();
+	}
 	const coverPreload = document.head.querySelector("link[rel='preload'][as='image'][fetchpriority='high']");
 	const fontPreload = document.head.querySelector("link[rel='preload'][as='font']");
 	if (coverPreload && fontPreload) document.head.insertBefore(coverPreload, fontPreload);
@@ -51,7 +56,7 @@ function cleanSnapshot(route) {
 }
 
 const HIDE = `<script>(()=>{let l;try{l=new URLSearchParams(location.search).get("lng")||localStorage.getItem("i18nextLng")}catch{}l=l||navigator.language||"";if(l.startsWith("pt"))document.documentElement.classList.add("lang-swap")})()</script><style>.lang-swap #root{visibility:hidden}</style>`;
-const SWAP = `<script>(()=>{const h=document.documentElement,t=document.getElementById("root-pt"),r=document.getElementById("root");if(h.classList.contains("lang-swap")&&r.dataset.prerenderPath===(location.pathname.replace(/\\/+$/,"")||"/")){r.replaceChildren(t.content);r.dataset.lang="pt";h.lang="pt-BR"}h.classList.remove("lang-swap");t.remove()})()</script>`;
+const SWAP = `<script>(()=>{const h=document.documentElement,t=document.getElementById("root-pt"),r=document.getElementById("root");if(h.classList.contains("lang-swap")&&["/404",location.pathname.replace(/\\/+$/,"")||"/"].includes(r.dataset.prerenderPath)){r.replaceChildren(t.content);r.dataset.lang="pt";h.lang="pt-BR"}h.classList.remove("lang-swap");t.remove()})()</script>`;
 
 // Ships the Portuguese page next to the English one. Without it, visitors in
 // Portuguese see the English text first and the layout jumps when it changes.

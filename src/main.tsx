@@ -8,15 +8,18 @@ async function start() {
 	if (!rootElement) return;
 
 	const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+	// The server answers unknown addresses with this page already drawn.
+	const missing = rootElement.dataset.prerenderPath === "/404";
 	// React takes ownership of the metadata embedded in the HTTP snapshot.
 	if (
+		missing ||
 		pathname === "/" ||
 		pathname === "/projects" ||
 		pathname.startsWith("/projects/")
 	) {
 		document.head
 			.querySelectorAll(
-				"title, meta[name='description'], link[rel='canonical'], meta[property^='og:'], meta[property^='twitter:']",
+				"title, meta[name='description'], meta[name='robots'], link[rel='canonical'], meta[property^='og:'], meta[property^='twitter:']",
 			)
 			.forEach((element) => {
 				element.remove();
@@ -33,11 +36,15 @@ async function start() {
 	const initialProjectDetail = pathname.startsWith("/projects/")
 		? (await import("./components/pages/project-detail")).ProjectDetail
 		: undefined;
+	const initialNotFound = missing
+		? (await import("./components/ui/not-found")).NotFound
+		: undefined;
 	const app = (
 		<App
 			initialHome={initialHome}
 			initialProjectsPage={initialProjectsPage}
 			initialProjectDetail={initialProjectDetail}
+			initialNotFound={initialNotFound}
 		/>
 	);
 
@@ -46,6 +53,9 @@ async function start() {
 		rootElement.dataset.prerenderPath === pathname
 	) {
 		hydrateRoot(rootElement, app);
+	} else if (missing) {
+		// Same page, drawn over the saved one: clearing it first would flash.
+		createRoot(rootElement).render(app);
 	} else {
 		rootElement.replaceChildren();
 		document.head.querySelector("link[rel='canonical']")?.remove();

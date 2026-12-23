@@ -1,5 +1,6 @@
 import { type ComponentType, lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route } from "react-router-dom";
+import { NotFoundPage } from "@/components/ui/not-found-context";
 import { ToastProvider } from "@/components/ui/toast";
 import { BLOG_ENABLED } from "@/lib/flags";
 import { applyDetectedLanguage } from "@/lib/i18n";
@@ -39,73 +40,78 @@ export default function App({
 	initialHome: InitialHome,
 	initialProjectsPage: InitialProjectsPage,
 	initialProjectDetail: InitialProjectDetail,
+	initialNotFound: InitialNotFound,
 }: {
 	initialHome?: ComponentType;
 	initialProjectsPage?: ComponentType;
 	initialProjectDetail?: ComponentType;
+	initialNotFound?: ComponentType;
 }) {
 	useEffect(() => {
 		applyDetectedLanguage();
 	}, []);
 
+	const notFound = InitialNotFound ? (
+		<InitialNotFound />
+	) : (
+		<Suspense fallback={null}>
+			<NotFound />
+		</Suspense>
+	);
+
 	return (
 		<ToastProvider>
-			<BrowserRouter>
-				<PortfolioRoutes
-					initial={{ Home: InitialHome, Projects: InitialProjectsPage }}
-				>
-					<Route
-						path="/projects/:slug"
-						element={
-							InitialProjectDetail ? (
-								<InitialProjectDetail />
-							) : (
-								<Suspense fallback={null}>
-									<ProjectDetail />
-								</Suspense>
-							)
-						}
-					/>
-					{Lab && (
+			<NotFoundPage value={notFound}>
+				<BrowserRouter>
+					<PortfolioRoutes
+						initial={{ Home: InitialHome, Projects: InitialProjectsPage }}
+					>
 						<Route
-							path="/lab"
+							path="/projects/:slug"
 							element={
-								<Suspense fallback={null}>
-									<Lab />
-								</Suspense>
+								InitialProjectDetail ? (
+									<InitialProjectDetail />
+								) : (
+									<Suspense fallback={null}>
+										<ProjectDetail />
+									</Suspense>
+								)
 							}
 						/>
-					)}
-					{BLOG_ENABLED && (
-						<>
+						{Lab && (
 							<Route
-								path="/blog"
+								path="/lab"
 								element={
 									<Suspense fallback={null}>
-										<Blog />
+										<Lab />
 									</Suspense>
 								}
 							/>
-							<Route
-								path="/blog/:slug"
-								element={
-									<Suspense fallback={null}>
-										<BlogPost />
-									</Suspense>
-								}
-							/>
-						</>
-					)}
-					<Route
-						path="*"
-						element={
-							<Suspense fallback={null}>
-								<NotFound />
-							</Suspense>
-						}
-					/>
-				</PortfolioRoutes>
-			</BrowserRouter>
+						)}
+						{BLOG_ENABLED && (
+							<>
+								<Route
+									path="/blog"
+									element={
+										<Suspense fallback={null}>
+											<Blog />
+										</Suspense>
+									}
+								/>
+								<Route
+									path="/blog/:slug"
+									element={
+										<Suspense fallback={null}>
+											<BlogPost />
+										</Suspense>
+									}
+								/>
+							</>
+						)}
+						<Route path="*" element={notFound} />
+					</PortfolioRoutes>
+				</BrowserRouter>
+			</NotFoundPage>
 			{DataToggle && new URLSearchParams(location.search).has("data") && (
 				<Suspense fallback={null}>
 					<DataToggle />

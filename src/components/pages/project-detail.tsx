@@ -1,7 +1,9 @@
+import { useContext } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { CaseStudy } from "@/components/portfolio/case-study";
 import { cases } from "@/components/portfolio/cases";
+import { NotFoundPage } from "@/components/ui/not-found-context";
 import { PageMetadata } from "@/components/ui/page-metadata";
 import {
 	getAllProjects,
@@ -43,11 +45,12 @@ function ProjectHead({ project }: { project: ProjectMeta }) {
 }
 
 export function ProjectDetail() {
+	const notFound = useContext(NotFoundPage);
 	const { i18n } = useTranslation();
 	const { slug = "" } = useParams();
 	const lang = i18n.language.startsWith("pt") ? "pt" : "en";
 	const project = getProjectBySlug(slug, lang);
-	if (!project) return <Navigate to="/projects" replace />;
+	if (!project) return notFound;
 	const study = cases[slug];
 	// Stops the build: every project needs its page in portfolio/cases.
 	if (!study) throw new Error(`No case study for ${slug}`);

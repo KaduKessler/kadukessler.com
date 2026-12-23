@@ -6,11 +6,38 @@ import {
 	useSpring,
 	useTransform,
 } from "motion/react";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useCopy } from "@/components/portfolio/copy";
 import { useTouchHaptics } from "@/lib/use-touch-haptics";
 
+// Seeded, so the stars stay in place when React replaces the prerendered page.
+let seed = 404;
+function random() {
+	seed = (seed * 16807) % 2147483647;
+	return seed / 2147483647;
+}
+const place = () => ({ top: `${random() * 100}%`, left: `${random() * 100}%` });
+const stars = {
+	bg: Array.from({ length: 100 }, (_, i) => ({
+		id: `bg-${i}`,
+		...place(),
+		size: random() > 0.8 ? 2 : 1,
+	})),
+	mid: Array.from({ length: 40 }, (_, i) => ({
+		id: `mid-${i}`,
+		...place(),
+		duration: 2 + random() * 4,
+	})),
+	fg: Array.from({ length: 20 }, (_, i) => ({
+		id: `fg-${i}`,
+		...place(),
+		duration: 10 + random() * 10,
+	})),
+};
+
 function NotFoundInner() {
+	const l = useCopy();
 	const { triggerTap } = useTouchHaptics();
 	const mouseX = useMotionValue(0);
 	const mouseY = useMotionValue(0);
@@ -38,32 +65,15 @@ function NotFoundInner() {
 		return () => window.removeEventListener("mousemove", handleMouseMove);
 	}, [mouseX, mouseY]);
 
-	const stars = useMemo(
-		() => ({
-			bg: [...Array(100)].map((_, i) => ({
-				id: `bg-${i}`,
-				top: `${Math.random() * 100}%`,
-				left: `${Math.random() * 100}%`,
-				size: Math.random() > 0.8 ? 2 : 1,
-			})),
-			mid: [...Array(40)].map((_, i) => ({
-				id: `mid-${i}`,
-				top: `${Math.random() * 100}%`,
-				left: `${Math.random() * 100}%`,
-				duration: 2 + Math.random() * 4,
-			})),
-			fg: [...Array(20)].map((_, i) => ({
-				id: `fg-${i}`,
-				top: `${Math.random() * 100}%`,
-				left: `${Math.random() * 100}%`,
-				duration: 10 + Math.random() * 10,
-			})),
-		}),
-		[],
-	);
-
 	return (
-		<div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#020202] px-4 text-center select-none antialiased font-sans cursor-default">
+		<main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#020202] px-4 text-center select-none antialiased font-sans cursor-default">
+			<title>
+				{l(
+					"Página não encontrada | Kadu Kessler",
+					"Page not found | Kadu Kessler",
+				)}
+			</title>
+			<meta name="robots" content="noindex" />
 			{/* --- PARALLAX BACKGROUND (STARS ONLY) --- */}
 
 			{/* LAYER 1: Deep Background Stars */}
@@ -155,7 +165,7 @@ function NotFoundInner() {
 						<div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1 backdrop-blur-md">
 							<Target className="size-3 text-white/40 animate-pulse" />
 							<span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">
-								Location Lost
+								{l("Fora de rota", "Off course")}
 							</span>
 						</div>
 					</div>
@@ -164,10 +174,13 @@ function NotFoundInner() {
 				<div className="flex flex-col gap-8 pt-6 text-white">
 					<div className="flex flex-col gap-2">
 						<h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
-							Signal Lost.
+							{l("Página não encontrada", "Page not found")}
 						</h2>
-						<p className="max-w-95 text-white/30 text-xs sm:text-base font-light leading-relaxed tracking-wide">
-							The requested resource has drifted beyond our event horizon.
+						<p className="mx-auto max-w-95 text-white/70 text-sm sm:text-base leading-relaxed tracking-wide">
+							{l(
+								"O endereço pode ter mudado ou não existe.",
+								"The address may have changed or doesn’t exist.",
+							)}
 						</p>
 					</div>
 
@@ -178,7 +191,7 @@ function NotFoundInner() {
 							className="group relative flex h-12 items-center gap-3 rounded-xl bg-white px-8 text-[11px] font-extrabold uppercase tracking-[0.2em] text-black transition-[scale,background-color,color] hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.1)]"
 						>
 							<Home className="size-3.5" />
-							Initiate Homecoming
+							{l("Voltar ao início", "Back to home")}
 						</Link>
 					</div>
 				</div>
@@ -186,15 +199,15 @@ function NotFoundInner() {
 
 			{/* STATIC FOOTER (System UI) */}
 			<div className="absolute bottom-10 left-0 right-0 flex justify-center px-4 pointer-events-none z-40">
-				<div className="flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.5em] text-white/40">
+				<div className="flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.5em] text-white/60">
 					<span className="relative flex size-1.5 items-center justify-center">
 						<span className="absolute size-full rounded-full bg-white/10 animate-ping" />
 						<span className="size-1 rounded-full bg-white/30" />
 					</span>
-					System_Offline | Deep_Space_Sector | Error_404
+					{l("Espaço profundo | Erro 404", "Deep space | Error 404")}
 				</div>
 			</div>
-		</div>
+		</main>
 	);
 }
 

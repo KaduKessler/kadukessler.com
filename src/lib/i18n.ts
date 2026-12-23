@@ -40,7 +40,6 @@ const resources = {
 				copied: "Copied",
 				copyEmailFallback: "Select the address to copy",
 				enlargedImage: "Enlarged image",
-				zoomImage: "Enlarge image",
 				previousImage: "Previous image",
 				nextImage: "Next image",
 			},
@@ -165,18 +164,11 @@ const resources = {
 				viewRepo: "Repository",
 				timeline: "Timeline",
 				status: "Status",
-				links: "Links",
-				references: "References",
 				viewAllCount: "View all projects ({{total}})",
 				empty: "No projects yet.",
 				searchPlaceholder: "Search projects...",
 				privateBadge: "Private repository",
 				inProduction: "In production",
-				myPart: "My part:",
-				publicBadge: "Public",
-				noPublicLink:
-					"No public repository or demo. This page is the only reference available.",
-				back: "Back to projects",
 				highlights: "Highlights",
 				forClients: "For clients",
 				onMyOwn: "On my own",
@@ -244,7 +236,6 @@ const resources = {
 				copied: "Copiado",
 				copyEmailFallback: "Selecione o e-mail para copiar",
 				enlargedImage: "Imagem ampliada",
-				zoomImage: "Ampliar imagem",
 				previousImage: "Imagem anterior",
 				nextImage: "Próxima imagem",
 			},
@@ -369,18 +360,11 @@ const resources = {
 				viewRepo: "Repositório",
 				timeline: "Linha do tempo",
 				status: "Status",
-				links: "Links",
-				references: "Referências",
 				viewAllCount: "Ver todos os projetos ({{total}})",
 				empty: "Nenhum projeto ainda.",
 				searchPlaceholder: "Buscar projetos...",
 				privateBadge: "Repositório privado",
 				inProduction: "Em produção",
-				myPart: "Minha parte:",
-				publicBadge: "Público",
-				noPublicLink:
-					"Sem repositório ou demo pública. Esta página é a única referência disponível.",
-				back: "Voltar pra projetos",
 				highlights: "Destaques",
 				forClients: "Para clientes",
 				onMyOwn: "Por conta própria",
@@ -413,15 +397,14 @@ const resources = {
 	},
 };
 
-// lng is pinned to the prerendered fallback so the client's first hydration
-// pass matches the static HTML exactly (dist/ ships pre-rendered English
-// per scripts/prerender.mjs). The visitor's real language is detected and
-// applied afterward, from a client-only effect (see applyDetectedLanguage
-// below) so it's a normal post-hydration update instead of a mismatch
-// React has to reconcile on mount.
+// lng starts as the language of the prerendered HTML on screen, so the client's
+// first hydration pass matches it exactly. scripts/prerender.mjs ships both
+// languages and marks the Portuguese one with data-lang. The visitor's choice
+// is confirmed afterward, from a client-only effect (see applyDetectedLanguage
+// below), so any difference is a normal update instead of a mismatch.
 i18n.use(initReactI18next).init({
 	resources,
-	lng: "en",
+	lng: document.getElementById("root")?.dataset.lang ?? "en",
 	fallbackLng: "en",
 	interpolation: {
 		escapeValue: false,

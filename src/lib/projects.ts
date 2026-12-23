@@ -31,11 +31,6 @@ export type ProjectMeta = {
 	logo?: string;
 	logoDark?: string;
 	logoAlt?: string;
-	wideMedia: boolean;
-	/** Cover is used on cards and previews only, not on the case page. */
-	coverCardOnly: boolean;
-	/** Shows content images in a window frame, with their alt text as caption. */
-	screenFrame: boolean;
 	references?: ProjectReference[];
 	featured: boolean;
 	inProduction: boolean;
@@ -91,9 +86,6 @@ function toMeta(
 		logo: project.logo,
 		logoDark: project.logoDark,
 		logoAlt: project.logoAlt?.[lang],
-		wideMedia: project.wideMedia,
-		coverCardOnly: project.coverCardOnly,
-		screenFrame: project.screenFrame,
 		references: project.references,
 		featured: project.featured,
 		inProduction: project.inProduction,

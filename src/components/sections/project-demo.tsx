@@ -1,5 +1,5 @@
 import { useInView } from "motion/react";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import "./project-demo.css";
 
@@ -19,10 +19,23 @@ const slugs = [
 	"mvp-honorarios",
 	"spotify-widget",
 	"transcritor",
+	"amigopet",
+	"bazarz",
+	"bdk-paddock",
+	"profiletty",
 ];
 export const hasDemo = (slug: string) => slugs.includes(slug);
 
-export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
+export function ProjectDemo({
+	slug,
+	play,
+	still = false,
+}: {
+	slug: string;
+	play: number;
+	/** Shows the final state without playing. */
+	still?: boolean;
+}) {
 	const ref = useRef<HTMLDivElement>(null);
 	const seen = useInView(ref, { once: true, amount: 0.45 });
 	const { i18n } = useTranslation();
@@ -57,9 +70,9 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 				return (
 					<>
 						{head(l("Jantar de sexta", "Friday dinner"), money(200))}
-						{row(l("Amigo 1", "Friend 1"), money(70))}
-						{row(l("Amigo 2", "Friend 2"), money(60))}
-						{row(l("Eu", "Me"), money(70))}
+						{row("Bia", money(70))}
+						{row("Rafa", money(70))}
+						{row(l("Eu", "Me"), money(60))}
 					</>
 				);
 			case "pdv-fiscal":
@@ -202,8 +215,8 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 							</span>
 							<p>
 								{l(
-									"Olá, Adelaine! Quero agendar uma consulta.",
-									"Hi Adelaine! I'd like to book a consultation.",
+									"Olá, Adelaine! Encontrei seu site e…",
+									"Hi, Adelaine! I found your website and…",
 								)}
 								<small>✓✓</small>
 							</p>
@@ -213,10 +226,24 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 			case "eloo-contracheques":
 				return (
 					<>
-						{head(l("Contracheques", "Payslips"), l("3 portais", "3 portals"))}
-						{progress("Maria · Portal A", "12 PDFs", 0)}
-						{progress("Maria · Portal B", "8 PDFs", 1)}
-						{progress("João · Portal A", l("3 novos", "3 new"), 2)}
+						{head("Maria, 2025", l("10 de 12", "10 of 12"))}
+						<div className="demo-months">
+							{l(
+								"Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez",
+								"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+							)
+								.split(" ")
+								.map((month, i) => (
+									<span
+										key={month}
+										data-lost={i === 2 || i === 7}
+										style={{ "--i": i } as React.CSSProperties}
+									>
+										{month}
+										<i>{i === 2 || i === 7 ? "✕" : "✓"}</i>
+									</span>
+								))}
+						</div>
 					</>
 				);
 			case "extrator-autos":
@@ -225,7 +252,7 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 				return (
 					<>
 						{head(l("Fila", "Queue"), l("3 processos", "3 cases"))}
-						{progress("5001234-12.2024", "PDF + HTML", 0)}
+						{progress("5001234-12.2024", "PDF", 0)}
 						{progress("5004567-88.2023", "62%", 1, 0.62)}
 						{progress("5007890-01.2025", l("Na fila", "Queued"), 2, 0)}
 					</>
@@ -238,8 +265,8 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 							l("Loja parceira", "Partner store"),
 							l("Camisa social", "Dress shirt"),
 						)}
-						{row(l("Código do cliente", "Customer code"), "MP-7K2Q")}
-						{row(l("Tórax · Cintura", "Chest · Waist"), "96 · 82 cm")}
+						{row(l("Código do cliente", "Customer code"), "MED-7K2QX")}
+						{row(l("Tórax · Cintura", "Chest · Waist"), "92 · 82 cm")}
 						<b>{l("Tamanho recomendado: M", "Recommended size: M")}</b>
 					</>
 				);
@@ -250,14 +277,14 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 					<>
 						{head("Honorário Certo", "OAB/RS 2026")}
 						{row(
-							l("Ação de cobrança", "Debt collection"),
-							l("R$ 3.500,00", "R$ 3,500.00"),
+							l("Divórcio consensual", "Consensual divorce"),
+							l("R$ 11.145,00", "R$ 11,145.00"),
 						)}
-						{row(l("Complexidade alta", "High complexity"), "+20%")}
+						{row(l("Prazo apertado", "Tight deadline"), "+5%")}
 						<b>
 							{l(
-								"Honorário sugerido: R$ 4.200,00",
-								"Suggested fee: R$ 4,200.00",
+								"Honorário sugerido: R$ 11.702,25",
+								"Suggested fee: R$ 11,702.25",
 							)}
 						</b>
 					</>
@@ -321,27 +348,111 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 					</>
 				);
 			}
+			case "amigopet":
+				return (
+					<>
+						{head(l("Carrinho", "Cart"), l("2 itens", "2 items"))}
+						{row(l("Ração para cães", "Dog food"), money(47))}
+						{row(l("Biscoitos para gatos", "Cat treats"), money(25))}
+						<b>
+							{l("Total com entrega", "Total with delivery")}: {money(87)}
+						</b>
+					</>
+				);
+			case "bazarz":
+				return (
+					<>
+						{head(l("Catálogo", "Catalog"), "DayZ")}
+						{row(l("Caixa de pregos", "Box of nails"), "R$ 100k")}
+						{row("Cooler PC", "R$ 20kk")}
+						<b>{l("Item reservado ✓", "Item reserved ✓")}</b>
+					</>
+				);
+			case "bdk-paddock":
+				// The countdown to the next session, as at the top of the panel.
+				return (
+					<>
+						{head(l("GP da Holanda", "Dutch Grand Prix"), "Zandvoort")}
+						<div className="countdown">
+							{[
+								["13", l("dias", "days")],
+								["12", l("horas", "hours")],
+								["20", "min"],
+							].map(([value, unit]) => (
+								<span key={unit}>
+									<strong>{value}</strong>
+									<small>{unit}</small>
+								</span>
+							))}
+						</div>
+						{row(l("Corrida", "Race"), l("dom, 10:00", "Sun, 10:00"))}
+					</>
+				);
+			case "profiletty":
+				return (
+					<>
+						<div className="term-line">
+							<span>[dev@github ~]$</span> whoami
+						</div>
+						{[
+							[l("Função", "Role"), l("Desenvolvimento", "Software")],
+							["Stack", "TypeScript, Go"],
+							["Editor", "Neovim"],
+						].map(([label, value]) => (
+							<div key={label} className="term-line field">
+								<span>{label}</span>
+								<i />
+								{value}
+							</div>
+						))}
+						<div className="term-colors">
+							{[
+								"#ff7b72",
+								"#3fb950",
+								"#d29922",
+								"#58a6ff",
+								"#be8fff",
+								"#39c5cf",
+							].map((color) => (
+								<i key={color} style={{ background: color }} />
+							))}
+						</div>
+					</>
+				);
 			case "eloo-offices-agenda":
 				return (
 					<>
 						{head(l("Calendário", "Calendar"), l("Semana", "Week"))}
 						<div className="week">
+							<span />
 							{(pt ? ["Seg", "Ter", "Qua"] : ["Mon", "Tue", "Wed"]).map(
 								(day) => (
 									<span key={day}>{day}</span>
 								),
 							)}
 							{[
-								{ row: 0, room: 1 },
-								{ row: 1, room: 2 },
-								{ row: 2, room: 1 },
-							].map(({ room, row }) =>
-								[0, 1, 2].map((column) => (
-									<div className="agenda-cell" key={`${row}-${column}`}>
-										{column === row && <b>{`${l("Sala", "Room")} ${room}`}</b>}
-									</div>
-								)),
-							)}
+								{ row: 0, room: 1, hour: "8h" },
+								{ row: 1, room: 2, hour: "10h" },
+								{ row: 2, room: 1, hour: "14h" },
+							].map(({ room, row, hour }) => (
+								<Fragment key={hour}>
+									<span>{hour}</span>
+									{[0, 1, 2].map((column) => (
+										<div
+											className={
+												row === 1 && column === 1
+													? "agenda-cell pending"
+													: "agenda-cell"
+											}
+											key={`${row}-${column}`}
+										>
+											{column === row && (
+												<b>{`${l("Sala", "Room")} ${room}`}</b>
+											)}
+										</div>
+									))}
+								</Fragment>
+							))}
 						</div>
 					</>
 				);
@@ -351,7 +462,7 @@ export function ProjectDemo({ slug, play }: { slug: string; play: number }) {
 		<div ref={ref} aria-hidden="true" className="demo-wrap">
 			<div
 				key={play}
-				className={`demo ${slug}${seen || play ? " playing" : ""}`}
+				className={`demo ${slug}${!still && (seen || play) ? " playing" : ""}`}
 			>
 				{scene()}
 			</div>

@@ -89,7 +89,7 @@
 	font-size: 17px;
 	max-width: 36ch;
 }
-.lead-copy span {
+.lead-copy > span {
 	display: flex;
 	align-items: center;
 	gap: 10px;

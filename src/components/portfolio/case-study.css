@@ -1,0 +1,586 @@
+.case {
+	--tint: var(--card-accent, var(--foreground));
+	/* Dark enough to read as text on the light theme. */
+	--tint-text: color-mix(in srgb, var(--tint) 48%, var(--foreground));
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(56px, 8vw, 104px);
+	max-width: 1080px;
+	margin-inline: auto;
+	padding: 24px 24px 60px;
+}
+.dark .case {
+	--tint-text: color-mix(in srgb, var(--tint) 72%, var(--foreground));
+}
+.case-navigation {
+	top: 20px;
+	height: 48px;
+	justify-content: space-between;
+}
+.case-sections {
+	display: flex;
+	margin-right: auto;
+	margin-left: 6px;
+}
+.case-sections button {
+	height: 38px;
+	white-space: nowrap;
+	padding-inline: 14px;
+	border-radius: 999px;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	transition:
+		color 150ms ease-out,
+		background-color 150ms ease-out;
+}
+@media (hover: hover) {
+	.case-sections button:hover {
+		background: var(--muted);
+		color: var(--foreground);
+	}
+}
+
+/* The home card, opened up: same split, same tint, same demo. */
+.case-hero {
+	display: grid;
+	margin-top: calc(24px - clamp(56px, 8vw, 104px));
+	grid-template-columns: 1fr 1fr;
+	align-items: center;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--tint) 34%, var(--border));
+	border-radius: 20px;
+	background: var(--card);
+}
+/* The demo brings its own corners to the transition, which cuts nothing round. */
+.case-hero .demo-wrap,
+.case-next .demo-wrap {
+	order: 1;
+	border-radius: 0 19px 19px 0;
+}
+/* Two equal halves, the demo at 16 by 9; a long text makes both taller. */
+@media (min-width: 761px) {
+	.case-hero {
+		aspect-ratio: 32 / 9;
+		overflow: clip;
+	}
+	.case-hero .demo-wrap {
+		align-self: stretch;
+		aspect-ratio: auto;
+	}
+}
+/* Reached by keyboard, nothing hides under the bar. */
+.case :is(a, button, input, select, summary) {
+	scroll-margin-block: 88px 24px;
+}
+.case-intro {
+	container-type: inline-size;
+	padding: 32px clamp(24px, 4vw, 48px);
+}
+.case-intro small,
+.case-next > div:first-child small {
+	color: var(--muted-foreground);
+	font-size: 14px;
+}
+.case-intro h1 {
+	margin-block: 8px 12px;
+	/* One line whatever the name, so it can turn into the title of the card. */
+	font-size: clamp(28px, 100cqi / (var(--letters) * 0.52), 64px);
+	white-space: nowrap;
+	font-weight: 640;
+	letter-spacing: -0.055em;
+	line-height: 1.02;
+}
+[data-morph-title] {
+	display: inline-block;
+}
+.case-intro p {
+	font-size: clamp(18px, 2vw, 23px);
+	letter-spacing: -0.025em;
+	line-height: 1.35;
+	color: color-mix(in srgb, var(--foreground) 78%, var(--background));
+}
+.case-facts {
+	display: flex;
+	gap: 14px 48px;
+	margin-top: calc(24px - clamp(56px, 8vw, 104px));
+	padding-inline: 4px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.case-facts > div:not(:last-child) {
+	flex-shrink: 0;
+}
+.case-facts dt {
+	color: var(--muted-foreground);
+}
+.case-facts dd {
+	font-weight: 500;
+}
+.case-live {
+	white-space: nowrap;
+}
+.case-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 18px;
+}
+.case-links a {
+	display: inline-flex;
+	min-height: 32px;
+	margin-block: -5.5px;
+	align-items: center;
+	gap: 4px;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+	text-underline-offset: 4px;
+}
+@media (hover: hover) {
+	.case-links a:hover {
+		text-decoration-color: currentColor;
+	}
+}
+.case-live::before {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-right: 7px;
+	border-radius: 50%;
+	background: #10b981;
+}
+
+.case section {
+	scroll-margin-top: 96px;
+}
+.case section > h2 {
+	font-size: 15px;
+	font-weight: 550;
+	color: var(--tint-text);
+}
+.case-statement p {
+	max-width: 780px;
+	margin-top: 12px;
+	font-size: clamp(20px, 2.5vw, 28px);
+	line-height: 1.42;
+	letter-spacing: -0.028em;
+	text-wrap: pretty;
+}
+.case-work {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(48px, 7vw, 88px);
+}
+.case-work > h2 + .case-chapter {
+	margin-top: calc(24px - clamp(48px, 7vw, 88px));
+}
+.case-chapter {
+	display: grid;
+	grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+	gap: clamp(28px, 4.5vw, 60px);
+	align-items: center;
+}
+.case-chapter h3,
+.case-care h3 {
+	font-size: clamp(23px, 2.7vw, 30px);
+	font-weight: 620;
+	letter-spacing: -0.042em;
+	line-height: 1.14;
+	text-wrap: balance;
+}
+.case-chapter > div p {
+	margin-top: 12px;
+	font-size: 16px;
+	line-height: 1.6;
+	color: color-mix(in srgb, var(--foreground) 80%, var(--background));
+	text-wrap: pretty;
+}
+.case-chapter > div ul {
+	display: grid;
+	gap: 10px;
+	margin-top: 20px;
+	font-size: 14.5px;
+	line-height: 1.5;
+}
+.case-chapter > div li {
+	padding-left: 16px;
+	border-left: 2px solid color-mix(in srgb, var(--tint) 55%, transparent);
+}
+.case-chapter figure > button {
+	position: relative;
+	display: block;
+	width: 100%;
+	border-radius: 14px;
+	cursor: zoom-in;
+}
+.case-frame {
+	position: relative;
+	display: block;
+	aspect-ratio: var(--frame-ratio);
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+.case
+	:is(
+		.case-chapter figure > button,
+		.case-next,
+		.case-details summary,
+		.case-links a,
+		.nota > button,
+		.case-sections button
+	):focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 3px;
+}
+.case-frame img {
+	position: absolute;
+	top: var(--frame-top);
+	left: var(--frame-left);
+	width: var(--frame-width);
+	max-width: none;
+	height: auto;
+}
+/* Beside the caption, off the picture, and still part of the button. */
+.case-chapter figure > button svg {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	box-sizing: content-box;
+	padding: 12px 2px 12px 12px;
+	color: var(--muted-foreground);
+}
+.case-chapter figure > button + figcaption {
+	padding-right: 36px;
+}
+.case-chapter figcaption {
+	margin-top: 10px;
+	color: var(--muted-foreground);
+	font-size: 13px;
+}
+.case .case-demo {
+	width: 100%;
+	height: auto;
+	padding: clamp(14px, 3vw, 30px);
+	overflow: visible;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--tint) 13%, var(--card));
+}
+.case-care ul {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px;
+	margin-top: 22px;
+}
+@media (min-width: 761px) {
+	.case-care ul:not(:has(li:nth-child(3))) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.case-care li {
+	padding-top: 16px;
+	border-top: 1px solid var(--border);
+}
+.case-care strong {
+	font-weight: 600;
+}
+.case-care p {
+	margin-top: 5px;
+	font-size: 14.5px;
+	line-height: 1.55;
+	color: var(--muted-foreground);
+}
+.case-result > strong {
+	display: block;
+	max-width: 18em;
+	margin-top: 12px;
+	font-size: clamp(30px, 5vw, 54px);
+	font-weight: 640;
+	line-height: 1.07;
+	letter-spacing: -0.052em;
+	text-wrap: balance;
+}
+.case-result p {
+	max-width: 620px;
+	margin-top: 20px;
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--muted-foreground);
+}
+
+.case-details {
+	border-block: 1px solid var(--border);
+}
+.case-details summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: 22px;
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	list-style: none;
+	cursor: pointer;
+}
+.case-details summary::-webkit-details-marker {
+	display: none;
+}
+.case-details[open] summary svg {
+	rotate: 180deg;
+}
+.case-details .prose {
+	max-width: 760px;
+	padding-bottom: 32px;
+	font-size: 15px;
+}
+.case-details .prose :is(h2, h3) {
+	margin-top: 1.6em;
+	font-size: 17px;
+	letter-spacing: -0.02em;
+}
+.case-details .prose > :first-child {
+	margin-top: 0;
+}
+.case-details .prose p:empty {
+	display: none;
+}
+.case-details:not([open]) summary svg {
+	color: var(--muted-foreground);
+}
+@media (hover: hover) {
+	.case-details summary:hover svg {
+		color: var(--foreground);
+	}
+}
+/* Receipt simulation: paper on purpose, so it stands apart from the hero. */
+.nota {
+	max-width: 330px;
+	margin-inline: auto;
+}
+.nota-paper {
+	padding: 20px 20px 16px;
+	border-radius: 6px;
+	background: #fffdf8;
+	color: #221d17;
+	box-shadow: 0 14px 34px #0003;
+	font-size: 14px;
+}
+.case .nota-paper header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 2px 12px;
+	color: #221d17;
+	font-size: 16px;
+}
+.case .nota-paper header span {
+	color: #6b6257;
+	font: inherit;
+	font-size: 12px;
+	letter-spacing: normal;
+}
+.nota-paper dl {
+	margin-block: 14px;
+	padding-block: 12px;
+	border-block: 1px dashed #221d1755;
+}
+.nota-paper dl > div {
+	display: flex;
+	justify-content: space-between;
+	line-height: 1.8;
+	font-variant-numeric: tabular-nums;
+}
+.nota-total {
+	font-weight: 650;
+}
+.nota-code {
+	display: grid;
+	justify-items: center;
+	gap: 10px;
+}
+.case .nota-code svg {
+	width: 112px;
+	height: 112px;
+	fill: #221d17;
+	clip-path: inset(0 0 100%);
+	background: #fffdf8;
+}
+.case .nota-code p {
+	color: #221d17;
+	font-weight: 600;
+}
+.case .nota:is([data-step="issued"], [data-step="cancelled"]) .nota-code svg {
+	clip-path: inset(0);
+}
+.case .nota[data-step="cancelled"] .nota-code svg {
+	opacity: 0.18;
+}
+.nota[data-step="cancelled"] dl {
+	text-decoration: line-through;
+	opacity: 0.55;
+}
+.case .nota[data-step="issued"] .nota-code p {
+	color: #0b6e4f;
+}
+.case .nota[data-step="cancelled"] .nota-code p {
+	color: #a8321f;
+}
+.case .nota > button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 48px;
+	margin-top: 14px;
+	border-radius: 10px;
+	background: #ff9852;
+	color: #20170e;
+	font-size: 15px;
+	font-weight: 650;
+	cursor: pointer;
+}
+.case .nota[data-step="issued"] > button {
+	background: var(--card);
+	color: var(--foreground);
+	box-shadow: inset 0 0 0 1px var(--border);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.case .nota-code svg {
+		transition:
+			clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 200ms ease-out;
+	}
+	.nota[data-step="sending"] > button svg {
+		animation: nota-spin 800ms linear infinite;
+	}
+}
+@keyframes nota-spin {
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+.case-next {
+	--tint: var(--card-accent, var(--foreground));
+	display: grid;
+	grid-template-columns: 1fr 0.8fr;
+	align-items: center;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	background: var(--card);
+	transition: border-color 180ms ease-out;
+}
+.case-next > div:first-child {
+	padding: 24px clamp(22px, 4vw, 44px);
+}
+.case-next > div:first-child strong {
+	display: block;
+	font-size: clamp(26px, 3.4vw, 38px);
+	font-weight: 620;
+	letter-spacing: -0.045em;
+	line-height: 1.15;
+}
+.case-next > div:first-child p {
+	margin-top: 6px;
+	color: var(--muted-foreground);
+	font-size: 15px;
+}
+.case-next > div:first-child > svg {
+	margin-top: 16px;
+	transition: transform 180ms ease-out;
+}
+@media (hover: hover) {
+	.case-next:hover {
+		border-color: color-mix(in srgb, var(--tint) 56%, var(--border));
+	}
+	.case-next:hover > div:first-child > svg {
+		transform: translateX(5px);
+	}
+}
+.case[data-settling]
+	> :is(.case-work, .case-result, .case-details, .case-next) {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 800px;
+}
+/* Side by side, a tablet would shrink the screens too much to read. */
+@media (max-width: 900px) {
+	.case-chapter {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 760px) {
+	.case {
+		padding: 16px 16px 40px;
+	}
+	.case-navigation {
+		top: 14px;
+	}
+	.case-hero,
+	.case-next,
+	.case-chapter,
+	.case-care ul {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.case-hero .demo-wrap,
+	.case-next .demo-wrap {
+		order: -1;
+		border-radius: 19px 19px 0 0;
+	}
+	.case-intro {
+		padding: 22px 20px 26px;
+	}
+	/* Fixed places: wrapping on its own, it moved the page when the font arrived. */
+	.case-facts {
+		display: grid;
+		column-gap: 28px;
+		grid-template-columns: max-content 1fr;
+	}
+	.case-facts > div:has(.case-links),
+	.case-facts > div:not(:has(.case-live)):nth-child(n + 2) {
+		grid-column: 1 / -1;
+	}
+	.case-care ul {
+		gap: 20px;
+	}
+	.case-sections {
+		margin-left: 0;
+	}
+	.case-sections button {
+		padding-inline: 8px;
+	}
+}
+/* A whole desktop screen is unreadable on a phone; show its main part. */
+@media (max-width: 560px) {
+	.case-frame {
+		aspect-ratio: var(--crop-ratio);
+	}
+	.case-frame img {
+		top: var(--crop-top);
+		left: var(--crop-left);
+		width: var(--crop-width);
+	}
+}
+/* Three section names in Portuguese and the two switches, down to 320px. */
+@media (max-width: 400px) {
+	.case-sections button {
+		padding-inline: 5px;
+	}
+	.case-navigation button[aria-label^="PT:"],
+	.case-navigation button[aria-label^="EN:"] {
+		min-width: 32px;
+		padding-inline: 4px;
+	}
+	.case-navigation button[aria-label^="PT:"] svg,
+	.case-navigation button[aria-label^="EN:"] svg {
+		display: none;
+	}
+}
+@media (max-width: 359px) {
+	.case-sections button {
+		padding-inline: 2px;
+		font-size: 11px;
+	}
+}

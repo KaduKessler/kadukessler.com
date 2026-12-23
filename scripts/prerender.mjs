@@ -15,6 +15,73 @@ function outputPathFor(route) {
 	return path.join("dist", route.replace(/^\//, ""), "index.html");
 }
 
+// Runs in the page: turns the live DOM into HTML that React can hydrate.
+function cleanSnapshot(route) {
+	document.getElementById("root").dataset.prerenderPath = route;
+	// Keep adjacent JSX text nodes separate when the HTML is parsed again.
+	const walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT);
+	while (walker.nextNode()) {
+		const text = walker.currentNode;
+		if (text.previousSibling?.nodeType === Node.TEXT_NODE)
+			text.before(document.createComment(" "));
+	}
+	// Content that depends on today's date (e.g. durations) is added after
+	// mount; it must not be baked into the HTML or it would be stale and
+	// would not match the first client render.
+	for (const element of document.querySelectorAll("[data-client-only]")) element.remove();
+	if (route !== "/") {
+		for (const link of document.head.querySelectorAll("link[rel='preload'][as='image']")) {
+			if (["/images/kadu_logo.svg", "/images/kadu_logo_white.svg"].includes(link.getAttribute("href"))) link.remove();
+		}
+	}
+	const coverPreload = document.head.querySelector("link[rel='preload'][as='image'][fetchpriority='high']");
+	const fontPreload = document.head.querySelector("link[rel='preload'][as='font']");
+	if (coverPreload && fontPreload) document.head.insertBefore(coverPreload, fontPreload);
+	// Vite inserts absolute modulepreload URLs when lazy chunks load.
+	// Snapshots must not retain the build server's origin.
+	for (const element of document.querySelectorAll("[href], [src]")) {
+		for (const attribute of ["href", "src"]) {
+			const value = element.getAttribute(attribute);
+			if (value?.startsWith(`${location.origin}/`)) {
+				const url = new URL(value);
+				element.setAttribute(attribute, `${url.pathname}${url.search}${url.hash}`);
+			}
+		}
+	}
+}
+
+const HIDE = `<script>(()=>{let l;try{l=new URLSearchParams(location.search).get("lng")||localStorage.getItem("i18nextLng")}catch{}l=l||navigator.language||"";if(l.startsWith("pt"))document.documentElement.classList.add("lang-swap")})()</script><style>.lang-swap #root{visibility:hidden}</style>`;
+const SWAP = `<script>(()=>{const h=document.documentElement,t=document.getElementById("root-pt"),r=document.getElementById("root");if(h.classList.contains("lang-swap")&&r.dataset.prerenderPath===(location.pathname.replace(/\\/+$/,"")||"/")){r.replaceChildren(t.content);r.dataset.lang="pt";h.lang="pt-BR"}h.classList.remove("lang-swap");t.remove()})()</script>`;
+
+// Ships the Portuguese page next to the English one. Without it, visitors in
+// Portuguese see the English text first and the layout jumps when it changes.
+// The swap happens before hydration, and i18n.ts starts in the language left
+// in data-lang. Crawlers and no-JS visitors keep the English page. This works
+// on the final string: scripts added to the live page would run right here.
+function embedPortuguese(html, portuguese) {
+	const end = html.lastIndexOf('<script type="module"');
+	const bodyScript = end > html.indexOf("<body") ? end : html.lastIndexOf("</body>");
+	return `${html.slice(0, bodyScript)}<template id="root-pt">${portuguese}</template>${SWAP}${html.slice(bodyScript)}`.replace("</head>", () => `${HIDE}</head>`);
+}
+
+async function openRoute(browser, base, route, lang) {
+	const page = await browser.newPage();
+	// Fixed regardless of the build machine's locale.
+	await page.evaluateOnNewDocument((lang) => {
+		localStorage.setItem("i18nextLng", lang);
+	}, lang);
+	await page.setRequestInterception(true);
+	page.on("request", (request) => {
+		if (new URL(request.url()).origin === base || request.url().startsWith("data:")) request.continue();
+		else request.abort();
+	});
+	await page.goto(`${base}${route}`, { waitUntil: "networkidle0" });
+	await page.waitForSelector("main h1");
+	await page.evaluate(() => document.fonts.ready);
+	await page.evaluate(cleanSnapshot, route);
+	return page;
+}
+
 async function main() {
 	const snapshots = new Map();
 	const server = await preview({
@@ -31,53 +98,10 @@ async function main() {
 		args: ["--no-sandbox", "--disable-setuid-sandbox"],
 		});
 		for (const route of routes) {
-			const page = await browser.newPage();
-			// Match the first render in i18n.ts regardless of the build machine's locale.
-			await page.evaluateOnNewDocument(() => {
-				localStorage.setItem("i18nextLng", "en");
-			});
-			await page.setRequestInterception(true);
-			page.on("request", (request) => {
-				if (new URL(request.url()).origin === base || request.url().startsWith("data:")) request.continue();
-				else request.abort();
-			});
-			await page.goto(`${base}${route}`, { waitUntil: "networkidle0" });
-
-			await page.waitForSelector("main h1");
-			await page.evaluate(() => document.fonts.ready);
-			await page.evaluate((route) => {
-				document.getElementById("root").dataset.prerenderPath = route;
-				// Keep adjacent JSX text nodes separate when the HTML is parsed again.
-				const walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT);
-				while (walker.nextNode()) {
-					const text = walker.currentNode;
-					if (text.previousSibling?.nodeType === Node.TEXT_NODE)
-						text.before(document.createComment(" "));
-				}
-				// Content that depends on today's date (e.g. durations) is added after
-				// mount; it must not be baked into the HTML or it would be stale and
-				// would not match the first client render.
-				for (const element of document.querySelectorAll("[data-client-only]")) element.remove();
-				if (route !== "/") {
-					for (const link of document.head.querySelectorAll("link[rel='preload'][as='image']")) {
-						if (["/images/kadu_logo.svg", "/images/kadu_logo_white.svg"].includes(link.getAttribute("href"))) link.remove();
-					}
-				}
-				const coverPreload = document.head.querySelector("link[rel='preload'][as='image'][fetchpriority='high']");
-				const fontPreload = document.head.querySelector("link[rel='preload'][as='font']");
-				if (coverPreload && fontPreload) document.head.insertBefore(coverPreload, fontPreload);
-				// Vite inserts absolute modulepreload URLs when lazy chunks load.
-				// Snapshots must not retain the build server's origin.
-				for (const element of document.querySelectorAll("[href], [src]")) {
-					for (const attribute of ["href", "src"]) {
-						const value = element.getAttribute(attribute);
-						if (value?.startsWith(`${location.origin}/`)) {
-							const url = new URL(value);
-							element.setAttribute(attribute, `${url.pathname}${url.search}${url.hash}`);
-						}
-					}
-				}
-			}, route);
+			const page = await openRoute(browser, base, route, "en");
+			const translated = await openRoute(browser, base, route, "pt");
+			const portuguese = await translated.evaluate(() => document.getElementById("root").innerHTML);
+			await translated.close();
 
 			// React 19 hoists per-route <title>/<meta>/<link> rendered by
 			// project-detail.tsx / blog-post.tsx into <head> alongside the
@@ -112,7 +136,7 @@ async function main() {
 				dedupe("link[rel='canonical']", () => "canonical", "last");
 			});
 
-			const html = await page.content();
+			const html = embedPortuguese(await page.content(), portuguese);
 			snapshots.set(route, html);
 
 			await page.close();

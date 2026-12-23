@@ -8,6 +8,7 @@
 	scrollbar-width: thin;
 	font:
 		15px / 1.5 Geist,
+		"Geist Fallback",
 		sans-serif;
 	color: #fafafa;
 }
@@ -299,7 +300,6 @@ html.dark body:has(.gallery) {
 	}
 	.thread {
 		padding: 16px;
-		background: radial-gradient(#ffffff09 1px, transparent 1px) 0 0 / 12px 12px;
 	}
 	.out,
 	.bubble,
@@ -369,6 +369,7 @@ html.dark body:has(.gallery) {
 
 		font:
 			10px Geist,
+			"Geist Fallback",
 			sans-serif;
 		letter-spacing: 0.16em;
 		margin-top: 4px;
@@ -419,6 +420,7 @@ html.dark body:has(.gallery) {
 		color: #17291b;
 		font:
 			600 clamp(12px, 2.6cqw, 15px) Geist,
+			"Geist Fallback",
 			sans-serif;
 		padding: 12px 15px;
 	}
@@ -431,6 +433,7 @@ html.dark body:has(.gallery) {
 		background: #efeae2;
 		font:
 			14px / 1.5 Geist,
+			"Geist Fallback",
 			sans-serif;
 	}
 	.booking .bar {

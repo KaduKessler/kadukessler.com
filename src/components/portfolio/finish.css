@@ -10,6 +10,7 @@
 .project-intro {
 	font:
 		400 15px / 1.5 Geist,
+		"Geist Fallback",
 		sans-serif;
 	letter-spacing: normal;
 	color: #bfbfbf;

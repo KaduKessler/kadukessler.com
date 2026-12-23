@@ -73,14 +73,17 @@ export function Collection({
 
 	return (
 		<div id="trabalhos" className="collection layout-3">
-			<ProjectQuickLook
-				slug={active ? slug : null}
-				projects={projects}
-				Content={Detail}
-				Footer={DetailActions}
-				onSlugChange={setSlug}
-				returnFocus={trigger}
-			/>
+			{/* Leaves with the page: it must not close on top of the next one. */}
+			{active && (
+				<ProjectQuickLook
+					slug={slug}
+					projects={projects}
+					Content={Detail}
+					Footer={DetailActions}
+					onSlugChange={setSlug}
+					returnFocus={trigger}
+				/>
+			)}
 			{groups.map((g, i) => (
 				<section key={g.id} id={g.id} aria-label={g.label}>
 					<h2>

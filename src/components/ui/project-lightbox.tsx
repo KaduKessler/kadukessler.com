@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 export type LightboxImage = {
 	src: string;
 	alt?: string;
-	variant?: "cover" | "logo";
 };
 
 function Lightbox({
@@ -96,7 +95,7 @@ function Lightbox({
 							e.stopPropagation();
 							step(-1);
 						}}
-						className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full border border-border bg-card p-2.5 text-muted-foreground transition-colors hover:text-foreground sm:left-6"
+						className="absolute bottom-6 left-4 z-10 rounded-full border border-border bg-card p-2.5 text-muted-foreground transition-colors hover:text-foreground sm:top-1/2 sm:bottom-auto sm:left-6 sm:-translate-y-1/2"
 						aria-label={t("common.previousImage")}
 					>
 						<ChevronLeft className="size-5" />
@@ -107,7 +106,7 @@ function Lightbox({
 							e.stopPropagation();
 							step(1);
 						}}
-						className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full border border-border bg-card p-2.5 text-muted-foreground transition-colors hover:text-foreground sm:right-6"
+						className="absolute right-4 bottom-6 z-10 rounded-full border border-border bg-card p-2.5 text-muted-foreground transition-colors hover:text-foreground sm:top-1/2 sm:right-6 sm:bottom-auto sm:-translate-y-1/2"
 						aria-label={t("common.nextImage")}
 					>
 						<ChevronRight className="size-5" />
@@ -130,11 +129,9 @@ function Lightbox({
 				alt={image.alt ?? ""}
 				className={cn(
 					"cursor-default rounded-lg object-contain shadow-2xl",
-					image.variant === "logo"
-						? "max-h-40 max-w-64 sm:max-h-48 sm:max-w-80"
-						: hasMany
-							? "max-h-[80vh] max-w-[calc(100%-5rem)] sm:max-w-[calc(100%-9rem)]"
-							: "max-h-full max-w-full",
+					hasMany
+						? "max-h-[calc(100dvh-13rem)] max-w-full sm:max-h-[80vh] sm:max-w-[calc(100%-9rem)]"
+						: "max-h-full max-w-full",
 				)}
 				onClick={(e) => e.stopPropagation()}
 			/>
@@ -143,7 +140,12 @@ function Lightbox({
 					initial={{ opacity: 0, y: 8 }}
 					animate={{ opacity: 1, y: 0 }}
 					exit={{ opacity: 0, y: 8 }}
-					className="absolute bottom-8 left-1/2 max-w-xl -translate-x-1/2 rounded-full border border-border bg-card/90 px-4 py-2 text-center text-xs text-muted-foreground backdrop-blur-md"
+					className={cn(
+						"absolute left-1/2 -translate-x-1/2 rounded-full border border-border bg-card/90 px-4 py-2 text-center text-xs text-muted-foreground backdrop-blur-md",
+						hasMany
+							? "bottom-6 w-max max-w-[calc(100%-9rem)] sm:bottom-8 sm:w-auto sm:max-w-xl"
+							: "bottom-8 max-w-xl",
+					)}
 				>
 					{image.alt}
 				</motion.p>

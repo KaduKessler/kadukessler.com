@@ -337,26 +337,20 @@ html:not(.dark) .detail-links > a {
 	}
 }
 
-.compact-mobile-preview {
-	display: none;
-}
 @media (max-width: 580px) {
 	.flow-destination .project-navigation {
 		background: var(--background);
 		backdrop-filter: none;
 	}
 	.flow-destination .layout-3 .compact-grid .work-link {
-		grid-template-columns: 62px minmax(0, 1fr);
-		align-items: start;
-		gap: 11px;
+		/* At a third of the card the scene is unreadable: it takes the whole width. */
+		display: block;
 		padding: 12px;
-	}
-	.flow-destination .compact-grid .compact-preview {
-		display: none;
 	}
 	.flow-destination .layout-3 .compact-grid .work-caption {
 		display: grid;
 		gap: 5px;
+		margin-top: 12px;
 	}
 	.flow-destination .compact-grid .work-caption p {
 		grid-column: auto;
@@ -366,47 +360,6 @@ html:not(.dark) .detail-links > a {
 	.flow-destination .compact-grid .work-caption small {
 		grid-column: auto;
 		grid-row: 3;
-	}
-	.compact-mobile-preview {
-		--preview-color: var(--card-accent, var(--muted-foreground));
-		display: grid;
-		place-content: center;
-		justify-items: center;
-		gap: 7px;
-		aspect-ratio: 1;
-		border: 1px solid
-			color-mix(in srgb, var(--preview-color) 22%, var(--border));
-		border-radius: 10px;
-		background: color-mix(in srgb, var(--preview-color) 10%, var(--card));
-		color: var(--preview-color);
-	}
-	.compact-grid .compact-mobile-preview span {
-		display: flex;
-		align-items: end;
-		gap: 3px;
-		height: 10px;
-	}
-	.compact-mobile-preview i {
-		width: 6px;
-		height: 6px;
-		border-radius: 2px;
-		background: currentColor;
-		opacity: 0.6;
-	}
-	.compact-mobile-preview i:nth-child(2) {
-		height: 10px;
-		opacity: 1;
-	}
-	.compact-mobile-preview i:nth-child(3) {
-		height: 8px;
-	}
-	.compact-mobile-preview[data-project="imediato"] span,
-	.compact-mobile-preview[data-project="medidas-pessoais"] span {
-		align-items: center;
-	}
-	.compact-mobile-preview[data-project="imediato"] i,
-	.compact-mobile-preview[data-project="medidas-pessoais"] i {
-		height: 4px;
 	}
 	.flow-destination .layout-3 .paired-card .change-media {
 		justify-self: stretch;

@@ -17,12 +17,13 @@ const ACCENT_HUE: Record<string, number> = {
 	"mvp-honorarios": 305,
 	bazarz: 70,
 	"spotify-widget": 150,
-	"eloo-contracheques": 250,
+	"eloo-contracheques": 105,
 	"extrator-autos": 250,
 	imediato: 150,
+	transcritor: 165,
 	profiletty: 250,
 	"bdk-paddock": 30,
-	amigopet: 55,
+	amigopet: 205,
 };
 
 export function projectAccent(slug: string): string | undefined {

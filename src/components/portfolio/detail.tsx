@@ -39,7 +39,7 @@ function Screens({ p }: { p: ProjectMeta }) {
 	if (!shots.length)
 		return (
 			<section className="detail-gallery" aria-label={l("Simulação", "Demo")}>
-				<div className="detail-demo">
+				<div className="detail-demo" data-morph-media="">
 					<ProjectDemo slug={p.slug} play={0} />
 				</div>
 				<div className="detail-controls">
@@ -112,6 +112,7 @@ function Screens({ p }: { p: ProjectMeta }) {
 				<Dialog.Trigger
 					ref={zoomTrigger}
 					className="detail-expand"
+					data-morph-media=""
 					aria-label={l("Ampliar tela", "Enlarge screenshot")}
 					onClick={(e) => {
 						if (swiped.current && e.detail > 0) e.preventDefault();
@@ -226,7 +227,9 @@ export function Detail({ project: p }: { project: ProjectMeta }) {
 		<div className="project-detail">
 			<Screens p={p} />
 			<div className="detail-copy">
-				<Dialog.Title>{p.title}</Dialog.Title>
+				<Dialog.Title>
+					<span data-morph-title>{p.title}</span>
+				</Dialog.Title>
 				<Dialog.Description>{problem}</Dialog.Description>
 				<h3>{l("Minha contribuição", "My contribution")}</h3>
 				<p>{role}</p>
@@ -246,7 +249,16 @@ export function DetailActions({ project: p }: { project: ProjectMeta }) {
 	const [copy, setCopy] = useState(l("Copiar link", "Copy link"));
 	return (
 		<footer className="detail-links">
-			<Link to={`/projects/${p.slug}`}>
+			<Link
+				to={`/projects/${p.slug}`}
+				onClick={(e) => {
+					if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+					// Coming back lands on the card, not on this preview again.
+					const url = new URL(location.href);
+					url.searchParams.delete("project");
+					history.replaceState(history.state, "", url);
+				}}
+			>
 				{l("Ver estudo completo", "View case study")} <ArrowUpRight size={15} />
 			</Link>
 			<div className="detail-secondary">

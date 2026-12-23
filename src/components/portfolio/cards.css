@@ -120,7 +120,7 @@
 		background-color: color-mix(in srgb, var(--card-accent, #ddd) 6%, #151515);
 	}
 	.layout-3 .work-link:hover :is(.work-caption, .lead-copy) svg,
-	.layout-3 .work-link:hover .lead-copy span {
+	.layout-3 .work-link:hover .lead-copy > span {
 		color: var(--card-accent, #fff);
 	}
 	.layout-3 .change-media:hover,
@@ -141,7 +141,7 @@
 @media (prefers-reduced-motion: no-preference) {
 	.layout-3 .work-link,
 	.layout-3 .work-caption,
-	.layout-3 .lead-copy :is(span),
+	.layout-3 .lead-copy > span,
 	.layout-3 button,
 	[data-refined] .feature-choice button,
 	.end-contact a {

@@ -1,18 +1,12 @@
 import {
-	Activity,
 	ArrowUpRight,
-	Calculator,
 	CalendarDays,
 	Check,
-	Download,
 	Eye,
-	Files,
 	Images,
-	Music2,
 	Pause,
 	Play,
 	RotateCcw,
-	Ruler,
 	Volume2,
 	VolumeX,
 } from "lucide-react";
@@ -39,7 +33,7 @@ function Booking() {
 			? `${days[slot % 3]} · ${hours[Math.floor(slot / 3)]}`
 			: l("Escolha um horário", "Pick a time");
 	return (
-		<div className="booking-sample">
+		<div className="booking-sample" data-morph-media="">
 			<div className="booking-heading">
 				<CalendarDays size={18} /> {l("Sala de reuniões", "Meeting room")}{" "}
 				<small>{l("Simulação", "Demo")}</small>
@@ -111,9 +105,9 @@ function PairCard({ p, open }: CardProps) {
 	const real = site !== alternate;
 	const Demo = p.slug === "transcritor" ? Transcriber : Anthro;
 	return (
-		<article className="paired-card" style={accentStyle(p)}>
+		<article className="paired-card" data-morph={p.slug} style={accentStyle(p)}>
 			{!site && (
-				<div className="sample-window">
+				<div className="sample-window" data-morph-media="">
 					<div inert={real} className="scene-swap">
 						<Demo visible={!real} />
 					</div>
@@ -124,7 +118,7 @@ function PairCard({ p, open }: CardProps) {
 			)}
 			<WorkLink p={p} open={open}>
 				{site && (
-					<div className="site-layers">
+					<div className="site-layers" data-morph-media="">
 						<div className="scene-swap" inert={!real}>
 							<Media p={p} real />
 						</div>
@@ -197,8 +191,8 @@ function Cinema({ p, open }: CardProps) {
 	const [index, setIndex] = useState(0);
 
 	return (
-		<article className="cinema-card">
-			<div className="cinema-stills">
+		<article className="cinema-card" data-morph={p.slug}>
+			<div className="cinema-stills" data-morph-media="">
 				<div className="cinema-tabs">
 					{[
 						l("Assistir", "Watch"),
@@ -233,7 +227,9 @@ function Cinema({ p, open }: CardProps) {
 			<WorkLink p={p} open={open}>
 				<div className="lead-copy">
 					<small>{l("Comunidade no Discord", "Discord community")}</small>
-					<h3>{p.title}</h3>
+					<h3>
+						<span data-morph-title>{p.title}</span>
+					</h3>
 					<p>
 						{l(
 							"Criei salas para assistir a vídeos com amigos do Discord. Cada pessoa escolhe quais telas acompanhar e ajusta o volume de cada participante.",
@@ -248,33 +244,11 @@ function Cinema({ p, open }: CardProps) {
 		</article>
 	);
 }
-const compactIcons = {
-	"medidas-pessoais": Ruler,
-	imediato: Activity,
-	"mvp-honorarios": Calculator,
-	"extrator-autos": Download,
-	"eloo-contracheques": Files,
-	"spotify-widget": Music2,
-};
-
 function CompactCard({ p, open }: CardProps) {
-	const Icon = compactIcons[p.slug as keyof typeof compactIcons] ?? Files;
 	return (
-		<WorkLink p={p} open={open}>
+		<WorkLink p={p} open={open} card>
 			<div className="compact-preview">
 				<Media p={p} />
-			</div>
-			<div
-				className="compact-mobile-preview"
-				aria-hidden="true"
-				data-project={p.slug}
-			>
-				<Icon size={20} strokeWidth={1.7} />
-				<span>
-					<i />
-					<i />
-					<i />
-				</span>
 			</div>
 			<Caption p={p} />
 		</WorkLink>
@@ -305,14 +279,16 @@ export function Interactive({ items, open }: LayoutProps) {
 				</div>
 			)}
 			{agenda && (
-				<article className="agenda-feature">
+				<article className="agenda-feature" data-morph={agenda.slug}>
 					<WorkLink p={agenda} open={open}>
 						<div className="lead-copy">
 							<small>
 								{l("Gestão de coworking", "Coworking management")} ·{" "}
 								{agenda.periodStart.slice(-4)}
 							</small>
-							<h3>{agenda.title}</h3>
+							<h3>
+								<span data-morph-title>{agenda.title}</span>
+							</h3>
 							<p>{agenda.outcome}</p>
 							<span>
 								{l("Ver prévia", "Quick look")} <Eye size={16} />

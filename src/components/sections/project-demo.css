@@ -159,7 +159,8 @@
 }
 .demo .private {
 	background:
-		linear-gradient(#0008, transparent, #000c),
+		linear-gradient(160deg, #000e 18%, transparent 52%),
+		linear-gradient(transparent 50%, #000c),
 		url("/images/projects/eloo-offices-private.webp") center / cover;
 }
 .demo.eloo-offices:after {
@@ -172,7 +173,6 @@
 	background:
 		url("/images/projects/eloo-offices-wordmark.webp") center / contain
 		no-repeat;
-	mix-blend-mode: screen;
 }
 .demo.eloo-offices > b {
 	position: absolute;
@@ -182,21 +182,24 @@
 }
 .demo.eloo-offices-agenda {
 	--tone: #f1a86d;
-	--base: #000;
+	--base: #fbf6ef;
 	background: var(--base);
-	color: #f2f2f2;
+	color: #1f1a17;
+}
+.demo.eloo-offices-agenda .demo-head small {
+	color: #9a3f06;
 }
 .demo.eloo-offices-agenda .demo-head {
-	border-bottom-color: #292929;
+	border-bottom-color: #e6dccf;
 }
 .demo .week {
 	grid-row: span 3;
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: 9cqw repeat(3, 1fr);
 	grid-template-rows: 6cqw repeat(3, 1fr);
 	gap: 1px;
-	background: #292929;
-	border: 1px solid #292929;
+	background: #e6dccf;
+	border: 1px solid #e6dccf;
 	border-radius: 1.5cqw;
 	overflow: hidden;
 	text-align: center;
@@ -204,12 +207,12 @@
 }
 .week > span,
 .agenda-cell {
-	background: #000;
+	background: #fff;
 	min-width: 0;
 }
 .week > span {
-	background: #101010;
-	color: #bdbdbd;
+	background: #f6efe6;
+	color: #5d534b;
 	display: grid;
 	place-items: center;
 }
@@ -220,14 +223,16 @@
 .agenda-cell b {
 	display: grid;
 	place-items: center;
-	background: #254a79;
-	color: #eaf3ff;
-
+	background: #2563eb;
+	color: #fff;
 	border-radius: 1cqw;
 }
-.agenda-cell:nth-child(8) b {
-	background: #773d19;
-	color: #fff0e2;
+.agenda-cell.pending b {
+	background: repeating-linear-gradient(
+		135deg,
+		#a34a08 0 1.4cqw,
+		#b45309 1.4cqw 2.8cqw
+	);
 }
 .demo.anthro-lab {
 	--tone: #7cc4ff;
@@ -343,18 +348,18 @@
 		animation: demo-room 0.4s ease-out backwards;
 	}
 	.playing .demo-row:nth-child(3),
-	.playing .agenda-cell:nth-child(8) b,
+	.playing .agenda-cell:nth-child(11) b,
 	.playing .audience span:nth-child(2) {
 		animation-delay: 0.32s;
 	}
 	.playing .demo-row:nth-child(4),
-	.playing .agenda-cell:nth-child(12) b,
+	.playing .agenda-cell:nth-child(16) b,
 	.playing .audience span:nth-child(3),
 	.playing:not(.eloo-offices) > b {
 		animation-delay: 0.65s;
 	}
 	.playing .private {
-		animation: demo-room 0.7s ease-in-out 1.1s backwards;
+		animation: demo-wipe 0.6s cubic-bezier(0.65, 0, 0.35, 1) 1.1s backwards;
 	}
 	.playing .cinema i {
 		animation: demo-play 2.2s ease-out;
@@ -368,6 +373,15 @@
 	@keyframes demo-room {
 		from {
 			opacity: 0;
+		}
+	}
+	/* One room covers the other: dissolving would double their names. */
+	@keyframes demo-wipe {
+		from {
+			clip-path: inset(0 0 0 100%);
+		}
+		to {
+			clip-path: inset(0);
 		}
 	}
 	@keyframes demo-play {
@@ -432,7 +446,7 @@
 		monospace;
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
-	color: #8a6a2e;
+	color: #765822;
 }
 .demo .hero strong {
 	display: block;
@@ -491,8 +505,8 @@
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background:
-		url("/images/projects/nutri-adelaine-cover.webp") -68cqw -12.8cqw / 92.4cqw
-		52cqw;
+		url("/images/projects/nutri-adelaine-cover.webp") -14cqw -1.7cqw / 20.9cqw
+		11.8cqw;
 	box-shadow: 0 0 0 0.3cqw #ffffff55;
 }
 .demo .chat p {
@@ -508,12 +522,49 @@
 	font-size: 1.9cqw;
 	color: #53bdeb;
 }
-.demo.eloo-contracheques,
-.demo.extrator-autos {
-	--tone: #9db8ff;
-	--base: #0e1220;
+/* On a phone the small labels would be unreadable; the message takes over. */
+@container (max-width: 480px) {
+	.demo :is(.site-nav, .hero) small {
+		display: none;
+	}
+	.demo .chat {
+		width: 50cqw;
+		font-size: 3.4cqw;
+	}
+	.demo .chat p small {
+		font-size: 2.6cqw;
+	}
+}
+.demo.eloo-contracheques {
+	--tone: #dfd06a;
+	--base: #17160d;
+}
+/* One year of payslips: what is in the folder and what the portal still has. */
+.demo-months {
+	display: grid;
+	grid-row: span 3;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1.8cqw;
+}
+.demo-months span {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 2cqw 2.4cqw;
+	border-radius: 1.6cqw;
+	background: #ffffff0d;
+	font-size: 3.6cqw;
+}
+.demo-months i {
+	color: var(--tone);
+	font-style: normal;
+}
+.demo-months [data-lost="true"] {
+	background: none;
+	box-shadow: inset 0 0 0 1px var(--tone);
 }
 .demo.extrator-autos {
+	--tone: #9db8ff;
 	--base: #10131a;
 	font-variant-numeric: tabular-nums;
 }
@@ -548,6 +599,69 @@
 .demo.mvp-honorarios {
 	--tone: #d6a8ff;
 	--base: #150f1c;
+}
+.demo.amigopet {
+	--tone: #8edbe4;
+	--base: #0d1a1d;
+}
+.demo.bazarz {
+	--tone: #ffb703;
+	--base: #121110;
+}
+.demo.bdk-paddock {
+	--tone: #ff6a62;
+	--base: #170f11;
+	grid-template-rows: 9cqw 1fr 11cqw;
+}
+.demo .countdown {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2cqw;
+}
+.demo .countdown span {
+	display: grid;
+	place-items: center;
+	align-content: center;
+	border-radius: 1.6cqw;
+	background: #ffffff0d;
+}
+.demo .countdown strong {
+	font-size: 11cqw;
+	font-weight: 650;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+.demo .countdown small {
+	margin-top: 1cqw;
+	color: var(--tone);
+	font-size: 3.35cqw;
+}
+.demo.profiletty {
+	--tone: #58a6ff;
+	--base: #151b23;
+	grid-template-rows: repeat(5, 1fr);
+	align-items: center;
+	font-family: ui-monospace, monospace;
+}
+.demo .term-line span {
+	color: var(--tone);
+	font-weight: 650;
+}
+.demo .term-line.field {
+	display: flex;
+	align-items: baseline;
+	gap: 2cqw;
+}
+.demo .term-line i {
+	flex: 1;
+	border-bottom: 1px dotted #fff5;
+}
+.demo .term-colors {
+	display: flex;
+}
+.demo .term-colors i {
+	width: 6cqw;
+	height: 4cqw;
 }
 .demo.spotify-widget {
 	--tone: #1ed760;
@@ -693,6 +807,9 @@
 		animation: demo-room 0.3s ease-out 2.1s backwards;
 	}
 	/* Bars fill one after another, each to where its row stands. */
+	.playing .demo-months [data-lost="true"] {
+		animation: demo-show 0.4s ease-out 0.5s backwards;
+	}
 	.playing .progress .bar i {
 		animation: demo-fill 1s cubic-bezier(0.23, 1, 0.32, 1) backwards;
 		animation-delay: calc(0.35s + var(--i) * 0.3s);

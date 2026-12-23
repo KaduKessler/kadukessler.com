@@ -130,12 +130,19 @@ export function Experience({
 		/>
 	);
 	return (
-		<article style={{ "--accent-local": p.color } as React.CSSProperties}>
+		<article
+			data-morph={stable ? p.slug : undefined}
+			style={{ "--accent-local": p.color } as React.CSSProperties}
+		>
 			<section>
 				<div className="eyebrow">{l(p.type, english[p.slug].type)}</div>
 				<div className="title-stack">
 					{choices.map((item) => (
-						<h2 key={item.slug} inert={item !== p}>
+						<h2
+							key={item.slug}
+							inert={item !== p}
+							data-morph-title={item === p ? "" : undefined}
+						>
 							{item.slug === "nutri-adelaine"
 								? l(item.title, "Adelaine Nutrition")
 								: item.title}
@@ -166,7 +173,7 @@ export function Experience({
 					{l("Ver estudo completo", "View case study")} <ArrowUpRight />
 				</Link>
 			</section>
-			<div className="showcase">
+			<div className="showcase" data-morph-media="">
 				<div className="switcher">
 					{[l("Experimentar", "Try it"), l("Telas reais", "Screenshots")].map(
 						(label, i) => (

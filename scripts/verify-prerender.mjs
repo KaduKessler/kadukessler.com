@@ -46,8 +46,8 @@ try {
 	await page.setJavaScriptEnabled(false);
 	await page.goto(`${base}/projects/pdv-fiscal`, { waitUntil: "networkidle0" });
 	assert.equal(await page.$eval("h1", (el) => el.textContent), "Parió PDV");
-	assert.equal(await page.$eval(".project-case-study", (el) => getComputedStyle(el.parentElement).opacity), "1");
-	assert.ok((await page.$eval(".project-case-study", (el) => el.textContent)).includes("fiscal"));
+	assert.equal(await page.$eval(".case", (el) => getComputedStyle(el).opacity), "1");
+	assert.ok((await page.$eval(".case", (el) => el.textContent)).includes("fiscal"));
 	await page.goto(`${base}/`, { waitUntil: "networkidle0" });
 	const fallback = await page.evaluate(() => {
 		const reveals = [...document.querySelectorAll(".prerender-reveal, .prerender-image")];
@@ -72,7 +72,9 @@ try {
 	await interactivePage.goto(`${base}/projects/pdv-fiscal`, { waitUntil: "networkidle0" });
 	assert.equal(await interactivePage.$eval("html", (el) => el.classList.contains("dark")), true);
 	assert.ok(!requestedModules.some((url) => /\/project-lightbox-[^/]+\.js$/.test(url)), "Lightbox must load on demand");
-	const cover = await interactivePage.$("button:has(img[src='/images/projects/pario-pdv-cover.webp'])");
+	const cover = await interactivePage.$("button:has(.case-frame)");
+	await cover.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+	await new Promise((resolve) => setTimeout(resolve, 600));
 	await cover.click();
 	await interactivePage.waitForSelector("[role='dialog']");
 	await interactivePage.waitForFunction(() => document.querySelector("[role='dialog'] button") === document.activeElement);

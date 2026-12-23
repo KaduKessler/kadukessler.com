@@ -232,6 +232,7 @@ export function ArchiveTable({ projects }: { projects: ProjectMeta[] }) {
 					<tr
 						key={project.slug}
 						data-slug={project.slug}
+						data-morph={project.slug}
 						className="border-b border-border/60 transition-colors hover:bg-muted/40"
 					>
 						<td className="py-2.5 font-mono text-xs text-muted-foreground">
@@ -242,7 +243,7 @@ export function ArchiveTable({ projects }: { projects: ProjectMeta[] }) {
 								to={`/projects/${project.slug}`}
 								className="font-medium text-foreground underline-offset-4 hover:underline"
 							>
-								{project.title}
+								<span data-morph-title>{project.title}</span>
 							</Link>
 						</td>
 						<td className="hidden truncate py-2.5 pr-3 text-muted-foreground sm:table-cell">

@@ -21,6 +21,16 @@
 	font-display: swap;
 }
 
+/* Shown while Geist loads, stretched to the same size so no line breaks elsewhere. */
+@font-face {
+	font-family: "Geist Fallback";
+	src: local("Arial"), local("Liberation Sans"), local("Roboto");
+	size-adjust: 104.76%;
+	ascent-override: 95.94%;
+	descent-override: 28.16%;
+	line-gap-override: 0%;
+}
+
 /* Latin subsets cover PT/EN; the full faces above remain available for
    characters outside these ranges. */
 @font-face {
@@ -53,7 +63,7 @@
 
 /* Reset básico para aplicar o tema */
 :root {
-	--font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
 	--font-mono:
 		"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
 		"Liberation Mono", "Courier New", monospace;
@@ -385,26 +395,6 @@ body {
 	}
 }
 
-.project-case-study {
-	counter-reset: case-section;
-}
-
-.project-case-study h2 {
-	display: flex;
-	align-items: baseline;
-	gap: 0.625rem;
-	counter-increment: case-section;
-}
-
-.project-case-study h2::before {
-	content: counter(case-section, decimal-leading-zero);
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	font-weight: 700;
-	letter-spacing: 0.05em;
-	color: var(--muted-foreground);
-}
-
 .hero-link {
 	text-decoration: none;
 	text-underline-offset: 2px;
@@ -467,7 +457,9 @@ body {
 
 /* Visitors who ask for less motion get state changes without the movement:
    transitions and animations collapse to an instant swap and scrolling is not
-   smoothed. Motion-library animations are handled with MotionConfig. */
+   smoothed. Motion-library animations are handled with MotionConfig.
+   Transitions take 0s, not 0.01ms: with any duration, every element animates
+   every property, and Chrome sometimes left text unpainted after a scroll. */
 @media (prefers-reduced-motion: reduce) {
 	/* biome-ignore-start lint/complexity/noImportantStyles: must beat inline transition styles */
 	*,
@@ -475,7 +467,7 @@ body {
 	*::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+		transition-duration: 0s !important;
 		transition-delay: 0s !important;
 		scroll-behavior: auto !important;
 	}

@@ -23,7 +23,10 @@ export function WorkLink({
 	p,
 	open,
 	children,
+	card = false,
 }: {
+	/** The link is the whole card. */
+	card?: boolean;
 	p: ProjectMeta;
 	open: LayoutProps["open"];
 	children: ReactNode;
@@ -33,6 +36,7 @@ export function WorkLink({
 		<a
 			href={`/projects/${p.slug}`}
 			className="work-link"
+			data-morph={card ? p.slug : undefined}
 			style={accentStyle(p)}
 			aria-label={`${l("Prévia de", "Quick look at")} ${p.title}`}
 			title={l("Ver prévia", "Quick look")}
@@ -51,7 +55,7 @@ export function Caption({ p }: { p: ProjectMeta }) {
 	return (
 		<div className="work-caption">
 			<h3>
-				{p.title}
+				<span data-morph-title>{p.title}</span>
 				<Eye size={17} />
 			</h3>
 			<p>{p.outcome}</p>

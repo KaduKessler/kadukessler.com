@@ -352,6 +352,7 @@ export function ProjectQuickLook({
 								style={{ ...accentStyle(project), y: sheetY }}
 								ref={panel}
 								data-preview-panel=""
+								data-morph={project.slug}
 								data-preview-detail={customPreview ? "" : undefined}
 								className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-2xl outline-none sm:inset-y-0 sm:my-auto sm:h-fit sm:max-h-[88dvh] sm:rounded-2xl"
 							>

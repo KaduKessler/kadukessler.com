@@ -297,7 +297,9 @@ function useHoverReplay() {
 	const [play, setPlay] = useState(0);
 	const last = useRef(Number.NEGATIVE_INFINITY);
 	const onPointerEnter = (e: React.PointerEvent) => {
-		if (reduce || e.pointerType !== "mouse") return;
+		// A page changing under a still mouse is not someone pointing at it.
+		if (reduce || e.pointerType !== "mouse" || !(e.movementX || e.movementY))
+			return;
 		const now = performance.now();
 		if (now - last.current < 2500) return;
 		last.current = now;
@@ -583,7 +585,7 @@ function PreviewTable({
 						animate={{ opacity: 1, scale: 1 }}
 						exit={{ opacity: 0, scale: 0.96 }}
 						transition={{ duration: 0.15, ease: EASE_OUT }}
-						className="pointer-events-none fixed top-0 left-0 z-40 w-56 overflow-hidden rounded-lg border border-border bg-card shadow-xl"
+						className="row-preview pointer-events-none fixed top-0 left-0 z-40 w-56 overflow-hidden rounded-lg border border-border bg-card shadow-xl"
 					>
 						<ProjectThumbnail
 							key={project.slug}
@@ -620,7 +622,10 @@ function Archive({
 	useLayoutEffect(() => {
 		const content = tableContent.current;
 		if (!content) return;
-		const measure = () => setContentHeight(content.offsetHeight);
+		// Behind a project page the list has no height, and the return needs the last one.
+		const measure = () => {
+			if (content.offsetHeight) setContentHeight(content.offsetHeight);
+		};
 		measure();
 		const resize = new ResizeObserver(measure);
 		resize.observe(content);

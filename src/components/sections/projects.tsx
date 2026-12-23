@@ -202,7 +202,9 @@ export function HomeCard({
 		let left = false;
 		const observer = new IntersectionObserver(
 			([entry]) => {
-				if (!entry.isIntersecting) left = seen;
+				// Opening another page hides the card; that is not scrolling past it.
+				if (!entry.isIntersecting)
+					left = seen && element.getClientRects().length > 0;
 				else if (entry.intersectionRatio >= 0.45) {
 					if (left) setPlay((previous) => previous + 1);
 					seen = true;
@@ -216,7 +218,7 @@ export function HomeCard({
 	}, [mini]);
 	const title = (
 		<h3>
-			{p.title}
+			<span data-morph-title>{p.title}</span>
 			<ArrowUpRight size={16} aria-hidden />
 		</h3>
 	);
@@ -226,13 +228,16 @@ export function HomeCard({
 	return (
 		<article
 			ref={card}
+			data-morph={p.slug}
 			className={compact ? "hp-row" : "hp-card"}
 			style={accentStyle(p)}
 		>
 			<Link
 				to={to}
 				onPointerEnter={(e) => {
-					if (!mini && e.pointerType === "mouse") replay();
+					// A page changing under a still mouse is not someone pointing at it.
+					const moved = e.movementX || e.movementY;
+					if (!mini && moved && e.pointerType === "mouse") replay();
 				}}
 				onFocus={(e) => {
 					if (!mini && e.currentTarget.matches(":focus-visible")) replay();

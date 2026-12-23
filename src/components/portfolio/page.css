@@ -19,6 +19,7 @@
 	color: #aaa;
 	font:
 		500 14px Geist,
+		"Geist Fallback",
 		sans-serif;
 	cursor: pointer;
 	padding: 6px 0;

@@ -1,9 +1,9 @@
-import { type ComponentType, lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Route } from "react-router-dom";
+import { type ComponentType, lazy, Suspense } from "react";
+import { Route } from "react-router-dom";
+import { SiteRouter } from "@/components/site-router";
 import { NotFoundPage } from "@/components/ui/not-found-context";
 import { ToastProvider } from "@/components/ui/toast";
 import { BLOG_ENABLED } from "@/lib/flags";
-import { applyDetectedLanguage } from "@/lib/i18n";
 import { PortfolioRoutes } from "./components/portfolio/navigation";
 
 // Lazy so the 404 page's parallax-starfield motion usage never loads on
@@ -47,10 +47,6 @@ export default function App({
 	initialProjectDetail?: ComponentType;
 	initialNotFound?: ComponentType;
 }) {
-	useEffect(() => {
-		applyDetectedLanguage();
-	}, []);
-
 	const notFound = InitialNotFound ? (
 		<InitialNotFound />
 	) : (
@@ -62,7 +58,7 @@ export default function App({
 	return (
 		<ToastProvider>
 			<NotFoundPage value={notFound}>
-				<BrowserRouter>
+				<SiteRouter>
 					<PortfolioRoutes
 						initial={{ Home: InitialHome, Projects: InitialProjectsPage }}
 					>
@@ -110,7 +106,7 @@ export default function App({
 						)}
 						<Route path="*" element={notFound} />
 					</PortfolioRoutes>
-				</BrowserRouter>
+				</SiteRouter>
 			</NotFoundPage>
 			{DataToggle && new URLSearchParams(location.search).has("data") && (
 				<Suspense fallback={null}>

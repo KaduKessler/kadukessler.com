@@ -1,6 +1,6 @@
 import i18n from "i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
+import { langOf } from "./locale";
 
 const resources = {
 	en: {
@@ -395,48 +395,21 @@ const resources = {
 	},
 };
 
-// lng starts as the language of the prerendered HTML on screen, so the client's
-// first hydration pass matches it exactly. scripts/prerender.mjs ships both
-// languages and marks the Portuguese one with data-lang. The visitor's choice
-// is confirmed afterward, from a client-only effect (see applyDetectedLanguage
-// below), so any difference is a normal update instead of a mismatch.
+// The address decides the language, in the prerendered HTML and in the browser,
+// so the first client render always matches the page on screen.
 i18n.use(initReactI18next).init({
 	resources,
-	lng: document.getElementById("root")?.dataset.lang ?? "en",
+	lng: langOf(window.location.pathname),
 	fallbackLng: "en",
 	interpolation: {
 		escapeValue: false,
 	},
 });
 
-export function applyDetectedLanguage() {
-	if (typeof window === "undefined") return;
-
-	const detector = new LanguageDetector();
-	detector.init(
-		{ languageUtils: i18n.services.languageUtils },
-		{
-			order: ["querystring", "localStorage", "navigator"],
-			caches: ["localStorage"],
-		},
-	);
-
-	// Replicates what wiring LanguageDetector as an i18next plugin does
-	// automatically, since it's used standalone here to keep it out of
-	// the init/hydration path (see comment above).
-	i18n.on("languageChanged", (lng) => {
-		detector.cacheUserLanguage(lng);
-		document.documentElement.lang = lng.startsWith("pt") ? "pt-BR" : "en";
-	});
-
-	const detected = detector.detect();
-	const lng = Array.isArray(detected) ? detected[0] : detected;
-	if (!lng) return;
-
-	const normalized = lng.startsWith("pt") ? "pt" : "en";
-	if (normalized !== i18n.language) {
-		i18n.changeLanguage(normalized);
-	}
+function markDocument(language: string) {
+	document.documentElement.lang = language.startsWith("pt") ? "pt-BR" : "en";
 }
+markDocument(i18n.language);
+i18n.on("languageChanged", markDocument);
 
 export default i18n;

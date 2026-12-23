@@ -5,6 +5,7 @@ import { CaseStudy } from "@/components/portfolio/case-study";
 import { cases } from "@/components/portfolio/cases";
 import { NotFoundPage } from "@/components/ui/not-found-context";
 import { PageMetadata } from "@/components/ui/page-metadata";
+import { localePath, SITE } from "@/lib/locale";
 import {
 	getAllProjects,
 	getProjectBySlug,
@@ -14,6 +15,7 @@ import {
 import "highlight.js/styles/github-dark.css";
 
 function ProjectHead({ project }: { project: ProjectMeta }) {
+	const { i18n } = useTranslation();
 	return (
 		<>
 			<PageMetadata
@@ -29,7 +31,7 @@ function ProjectHead({ project }: { project: ProjectMeta }) {
 					"@type": "CreativeWork",
 					name: project.title,
 					description: project.summary,
-					url: `https://kadukessler.com/projects/${project.slug}`,
+					url: SITE + localePath(`/projects/${project.slug}`, i18n.language),
 					image: project.logo
 						? `https://kadukessler.com${project.logo}`
 						: undefined,

@@ -8,18 +8,20 @@ import puppeteer from "puppeteer";
 import { preview } from "vite";
 import { projects } from "../.velite/index.js";
 
-const routes = ["/", "/projects", ...projects.filter((project) => !project.draft).map((project) => `/projects/${project.slug}`), "/404"];
+const pages = ["/", "/projects", ...projects.filter((project) => !project.draft).map((project) => `/projects/${project.slug}`), "/404"];
+// Portuguese lives at the root and English under /en, as in src/lib/locale.ts.
+const routes = pages.flatMap((page) => [page, page === "/" ? "/en" : `/en${page}`]);
 
 function outputPathFor(route) {
 	if (route === "/") return path.join("dist", "index.html");
 	// The server sends this file for every unknown address.
-	if (route === "/404") return path.join("dist", "404.html");
+	if (route.endsWith("/404")) return path.join("dist", `${route}.html`);
 	return path.join("dist", route.replace(/^\//, ""), "index.html");
 }
 
 // Runs in the page: turns the live DOM into HTML that React can hydrate.
 function cleanSnapshot(route) {
-	document.getElementById("root").dataset.prerenderPath = route;
+	document.getElementById("root").dataset.prerenderPath = route.endsWith("/404") ? "/404" : route;
 	// Keep adjacent JSX text nodes separate when the HTML is parsed again.
 	const walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT);
 	while (walker.nextNode()) {
@@ -31,13 +33,13 @@ function cleanSnapshot(route) {
 	// mount; it must not be baked into the HTML or it would be stale and
 	// would not match the first client render.
 	for (const element of document.querySelectorAll("[data-client-only]")) element.remove();
-	if (route !== "/") {
+	if (route !== "/" && route !== "/en") {
 		for (const link of document.head.querySelectorAll("link[rel='preload'][as='image']")) {
 			if (["/images/kadu_logo.svg", "/images/kadu_logo_white.svg"].includes(link.getAttribute("href"))) link.remove();
 		}
 	}
-	if (route === "/404") {
-		for (const element of document.head.querySelectorAll("link[rel='canonical'], meta[name='description'], meta[property^='og:'], meta[property^='twitter:']")) element.remove();
+	if (route.endsWith("/404")) {
+		for (const element of document.head.querySelectorAll("link[rel='canonical'], link[rel='alternate'][hreflang], meta[name='description'], meta[property^='og:'], meta[property^='twitter:']")) element.remove();
 	}
 	// The parsed HTML only knows a select's choice from the attribute.
 	for (const select of document.querySelectorAll("select")) {
@@ -59,26 +61,8 @@ function cleanSnapshot(route) {
 	}
 }
 
-const HIDE = `<script>(()=>{let l;try{l=new URLSearchParams(location.search).get("lng")||localStorage.getItem("i18nextLng")}catch{}l=l||navigator.language||"";if(l.startsWith("pt"))document.documentElement.classList.add("lang-swap")})()</script><style>.lang-swap #root{visibility:hidden}</style>`;
-const SWAP = `<script>(()=>{const h=document.documentElement,t=document.getElementById("root-pt"),r=document.getElementById("root");if(h.classList.contains("lang-swap")&&["/404",location.pathname.replace(/\\/+$/,"")||"/"].includes(r.dataset.prerenderPath)){r.replaceChildren(t.content);r.dataset.lang="pt";h.lang="pt-BR"}h.classList.remove("lang-swap");t.remove()})()</script>`;
-
-// Ships the Portuguese page next to the English one. Without it, visitors in
-// Portuguese see the English text first and the layout jumps when it changes.
-// The swap happens before hydration, and i18n.ts starts in the language left
-// in data-lang. Crawlers and no-JS visitors keep the English page. This works
-// on the final string: scripts added to the live page would run right here.
-function embedPortuguese(html, portuguese) {
-	const end = html.lastIndexOf('<script type="module"');
-	const bodyScript = end > html.indexOf("<body") ? end : html.lastIndexOf("</body>");
-	return `${html.slice(0, bodyScript)}<template id="root-pt">${portuguese}</template>${SWAP}${html.slice(bodyScript)}`.replace("</head>", () => `${HIDE}</head>`);
-}
-
-async function openRoute(browser, base, route, lang) {
+async function openRoute(browser, base, route) {
 	const page = await browser.newPage();
-	// Fixed regardless of the build machine's locale.
-	await page.evaluateOnNewDocument((lang) => {
-		localStorage.setItem("i18nextLng", lang);
-	}, lang);
 	await page.setRequestInterception(true);
 	page.on("request", (request) => {
 		if (new URL(request.url()).origin === base || request.url().startsWith("data:")) request.continue();
@@ -107,10 +91,7 @@ async function main() {
 		args: ["--no-sandbox", "--disable-setuid-sandbox"],
 		});
 		for (const route of routes) {
-			const page = await openRoute(browser, base, route, "en");
-			const translated = await openRoute(browser, base, route, "pt");
-			const portuguese = await translated.evaluate(() => document.getElementById("root").innerHTML);
-			await translated.close();
+			const page = await openRoute(browser, base, route);
 
 			// React 19 hoists per-route <title>/<meta>/<link> rendered by
 			// project-detail.tsx / blog-post.tsx into <head> alongside the
@@ -146,8 +127,7 @@ async function main() {
 			});
 
 			// A chunk fetched while idle can add its links after the page was cleaned.
-			const content = (await page.content()).replaceAll(`${base}/`, "/");
-			const html = embedPortuguese(content, portuguese);
+			const html = (await page.content()).replaceAll(`${base}/`, "/");
 			snapshots.set(route, html);
 
 			await page.close();

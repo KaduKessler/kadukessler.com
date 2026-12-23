@@ -2,6 +2,7 @@ import { Eye } from "lucide-react";
 import type { ReactNode } from "react";
 import { accentStyle } from "@/components/sections/project-cards";
 import { ProjectDemo } from "@/components/sections/project-demo";
+import { localePath } from "@/lib/locale";
 import type { ProjectMeta } from "@/lib/projects";
 import type { LayoutProps } from "./collection";
 import { useCopy } from "./copy";
@@ -34,7 +35,7 @@ export function WorkLink({
 	const l = useCopy();
 	return (
 		<a
-			href={`/projects/${p.slug}`}
+			href={localePath(`/projects/${p.slug}`, l("pt", "en"))}
 			className="work-link"
 			data-morph={card ? p.slug : undefined}
 			style={accentStyle(p)}

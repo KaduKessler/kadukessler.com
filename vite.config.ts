@@ -23,7 +23,11 @@ export default defineConfig({
 		tailwindcss(),
 		generateSitemap({
 			hostname: "https://kadukessler.com",
-			dynamicRoutes: dynamicRoutes,
+			dynamicRoutes: [
+				...dynamicRoutes,
+				"en",
+				...dynamicRoutes.map((route) => `en/${route}`),
+			],
 			changefreq: "weekly",
 			priority: 0.8,
 		}),

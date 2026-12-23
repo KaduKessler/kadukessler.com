@@ -13,6 +13,8 @@ import {
 	useLocation,
 	useNavigationType,
 } from "react-router-dom";
+import i18n from "@/lib/i18n";
+import { localePath, plainPath } from "@/lib/locale";
 import { ListContext } from "./list-context";
 import { hold, turn } from "./rewind";
 import "./transition.css";
@@ -263,7 +265,7 @@ export function PortfolioRoutes({
 				[...document.querySelectorAll("a")].find((link) => {
 					if (
 						link.origin !== location.origin ||
-						pathOf(link.pathname) !== origin.current.path
+						pathOf(plainPath(link.pathname)) !== origin.current.path
 					)
 						return false;
 					const box = link.getBoundingClientRect();
@@ -339,7 +341,7 @@ export function PortfolioRoutes({
 					document.activeElement instanceof HTMLAnchorElement
 						? document.activeElement
 						: document.querySelector<HTMLAnchorElement>(
-								`.flow-origin a[href="${CSS.escape(next)}"]`,
+								`.flow-origin a[href="${CSS.escape(localePath(next, i18n.language))}"]`,
 							);
 			}
 			if (path === "/projects") positions.current.projects = window.scrollY;
@@ -393,7 +395,11 @@ export function PortfolioRoutes({
 							.querySelector<HTMLElement>(".portfolio-home")
 							?.focus({ preventScroll: true });
 					if (next === "/projects" && caseAt(path))
-						[...document.querySelectorAll<HTMLElement>(`a[href="${path}"]`)]
+						[
+							...document.querySelectorAll<HTMLElement>(
+								`a[href="${localePath(path, i18n.language)}"]`,
+							),
+						]
 							.find((link) => link.getClientRects().length > 0)
 							?.focus({ preventScroll: true });
 					if (

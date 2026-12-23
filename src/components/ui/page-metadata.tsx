@@ -1,4 +1,6 @@
-const SITE = "https://kadukessler.com";
+import { useCopy } from "@/components/portfolio/copy";
+import { localePath, SITE } from "@/lib/locale";
+
 // Most networks cut link descriptions near this length.
 const MAX_DESCRIPTION = 155;
 
@@ -9,11 +11,11 @@ function shorten(text: string, max = MAX_DESCRIPTION) {
 }
 
 export function PageMetadata({
-	title = "Kadu Kessler | Full-Stack Developer",
-	description = "Kadu Kessler, Full-Stack Developer. .NET and React at 2M/MPE, plus web projects for clients. ADS graduate from PUCRS, based in Santa Maria, RS.",
+	title,
+	description,
 	pathname = "/",
-	image = "/images/og/home.jpg",
-	imageAlt = "Kadu Kessler, Full-Stack Developer",
+	image,
+	imageAlt,
 }: {
 	title?: string;
 	description?: string;
@@ -22,18 +24,37 @@ export function PageMetadata({
 	image?: string;
 	imageAlt?: string;
 }) {
-	const url = `${SITE}${pathname}`;
-	const imageUrl = `${SITE}${image}`;
-	const text = shorten(description);
+	const l = useCopy();
+	title ??= l(
+		"Kadu Kessler | Desenvolvedor de sistemas",
+		"Kadu Kessler | Full-Stack Developer",
+	);
+	imageAlt ??= l(
+		"Kadu Kessler, desenvolvedor full-stack",
+		"Kadu Kessler, Full-Stack Developer",
+	);
+	const url = SITE + localePath(pathname, l("pt", "en"));
+	const english = SITE + localePath(pathname, "en");
+	const imageUrl = `${SITE}${image ?? l("/images/og/home-pt.jpg", "/images/og/home.jpg")}`;
+	const text = shorten(
+		description ??
+			l(
+				"Desenvolvo sistemas web, integrações e automações para empresas. Santa Maria, RS.",
+				"I develop web systems, integrations, and automations for businesses. Based in Santa Maria, RS, Brazil.",
+			),
+	);
 	return (
 		<>
 			<title>{title}</title>
 			<meta name="description" content={text} />
 			<link rel="canonical" href={url} />
+			<link rel="alternate" hrefLang="pt-BR" href={SITE + pathname} />
+			<link rel="alternate" hrefLang="en" href={english} />
+			<link rel="alternate" hrefLang="x-default" href={english} />
 			<meta property="og:type" content="website" />
 			<meta property="og:site_name" content="Kadu Kessler" />
-			<meta property="og:locale" content="en_US" />
-			<meta property="og:locale:alternate" content="pt_BR" />
+			<meta property="og:locale" content={l("pt_BR", "en_US")} />
+			<meta property="og:locale:alternate" content={l("en_US", "pt_BR")} />
 			<meta property="og:url" content={url} />
 			<meta property="og:title" content={title} />
 			<meta property="og:description" content={text} />

@@ -14,6 +14,7 @@ import { LanguageToggle } from "@/components/ui/language-toggle";
 import { Monogram } from "@/components/ui/monogram";
 import { PageMetadata } from "@/components/ui/page-metadata";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { localePath, SITE } from "@/lib/locale";
 import { getAllProjects } from "@/lib/projects";
 import { Collection, groupProjects } from "../portfolio/collection";
 import { Experience, projects } from "../portfolio/experience";
@@ -112,7 +113,7 @@ export function ProjectsPage({
 		itemListElement: all.map((project, index) => ({
 			"@type": "ListItem",
 			position: index + 1,
-			url: `https://kadukessler.com/projects/${project.slug}`,
+			url: SITE + localePath(`/projects/${project.slug}`, pt ? "pt" : "en"),
 			name: project.title,
 		})),
 	};

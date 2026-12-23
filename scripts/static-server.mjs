@@ -47,7 +47,7 @@ export function createStaticServer(rootDirectory) {
 			let status = 200;
 			if (!info?.isFile()) {
 				status = 404;
-				file = path.join(root, "404.html");
+				file = path.join(root, /^\/en(\/|$)/.test(pathname) ? "en/404.html" : "404.html");
 				info = await stat(file);
 			}
 			const contentType = mimeTypes[path.extname(file)] ?? "application/octet-stream";

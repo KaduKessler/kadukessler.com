@@ -41,51 +41,33 @@ delivers:
     - "Abre na hora, mesmo no celular"
 draft: false
 contentEn: |
-  ## Context
+  ### A chat instead of a form
 
-  A nutritionist needed a public site to present her work and route visitors to a WhatsApp appointment, with performance and SEO good enough to matter for organic search.
+  Every booking button opens WhatsApp with the message already written. The number and the text live in a single file, so one change applies to the whole site.
 
-  ## What I built
+  **In exchange:** the site does not show open slots. They are arranged in the chat.
 
-  - Loads almost instantly, even on mobile: a static Astro site with virtually no client-side JavaScript
-  - Perfect Google PageSpeed score (performance, accessibility, best practices, SEO), mobile and desktop
-  - Every booking button goes straight to WhatsApp with a message already filled in, no contact form, powered by one shared helper
-  - Visual identity built entirely around her own brand rather than a template: palette, photography, and logo applied throughout
-  - Content like services and contact info lives separate from the code, easy to update without touching anything technical
-  - Every update is checked and published automatically
+  ### Almost everything ready before the visit
+
+  Astro builds the whole page at publish time, with the styles already inside. JavaScript handles the menu and visit counting. Each photo comes in several sizes, and the browser downloads the one that fits the screen.
+
+  **In exchange:** changing a text means publishing the site again.
 
   ![About section: credentials and clinical approach](/images/projects/nutri-adelaine-sobre.webp)
   ![How the consultation works: format, duration, and service cities](/images/projects/nutri-adelaine-consulta.webp)
-
-  ## Focus
-
-  Solid fundamentals over extra features: fast, accessible, and one clear path to booking a consultation.
-
-  ## Note
-
-  100/100 on Performance, Accessibility, Best Practices, and SEO, on both mobile and desktop, measured live via PageSpeed Insights. Repository is private.
 contentPt: |
-  ## Contexto
+  ### A conversa no lugar do formulário
 
-  Uma nutricionista precisava de um site público pra apresentar o trabalho dela e direcionar visitantes pra um agendamento via WhatsApp, com performance e SEO bons o suficiente pra fazer diferença em busca orgânica.
+  Todo botão de agendar abre o WhatsApp com a mensagem pronta. O número e o texto ficam em um arquivo só, então uma troca vale para o site inteiro.
 
-  ## O que construí
+  **Em troca:** o site não mostra horários livres. Eles são combinados na conversa.
 
-  - Carrega quase instantâneo, mesmo no celular: site estático em Astro, praticamente sem JavaScript no cliente
-  - Nota máxima no Google PageSpeed (performance, acessibilidade, boas práticas, SEO), mobile e desktop
-  - Todo botão de agendar leva direto pro WhatsApp com mensagem já pronta, sem formulário, com um helper único por trás de todo CTA
-  - Identidade visual só da marca dela, não template pronto: paleta, fotos e logo aplicados em tudo
-  - Conteúdo como serviços e contato fica separado do código, fácil trocar sem mexer em nada técnico
-  - Cada atualização é conferida e publicada automaticamente
+  ### Quase tudo pronto antes da visita
+
+  O Astro gera a página inteira na publicação, já com os estilos dentro. O JavaScript cuida do menu e da medição de visitas. Cada foto tem vários tamanhos, e o navegador baixa o que serve na tela.
+
+  **Em troca:** mudar um texto exige publicar o site de novo.
 
   ![Seção sobre: credenciais e abordagem clínica](/images/projects/nutri-adelaine-sobre.webp)
   ![Como funciona a consulta: formato, duração e cidades atendidas](/images/projects/nutri-adelaine-consulta.webp)
-
-  ## Foco
-
-  Base sólida antes de feature extra: rápido, acessível e um caminho único até agendar a consulta.
-
-  ## Nota
-
-  100/100 em Performance, Acessibilidade, Boas Práticas e SEO, no mobile e no desktop, medido ao vivo via PageSpeed Insights. Repositório é privado.
 ---

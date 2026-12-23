@@ -14,6 +14,7 @@ import {
 	useNavigationType,
 } from "react-router-dom";
 import { ListContext } from "./list-context";
+import { hold, turn } from "./rewind";
 import "./transition.css";
 
 type Pages = {
@@ -220,6 +221,10 @@ export function PortfolioRoutes({
 	const connected = useRef(false);
 	const running = useRef<ViewTransition | null>(null);
 	const named = useRef<HTMLElement | undefined>(undefined);
+	/** Where the transition under way came from. */
+	const origin = useRef({ path: "", key: "" });
+	/** Set while a transition plays backwards: ends it at once. */
+	const landing = useRef<((arrive?: boolean) => void) | null>(null);
 
 	useLayoutEffect(() => {
 		const original = history.scrollRestoration;
@@ -245,8 +250,36 @@ export function PortfolioRoutes({
 	// lost. End the transition and hand it to what is under the pointer.
 	useEffect(() => {
 		function passOn({ target, clientX, clientY }: MouseEvent) {
-			if (target !== root || !running.current) return;
-			running.current.skipTransition();
+			if (!running.current) return;
+			// Chromium gives it to the root; Firefox, to what is behind the pictures.
+			if (
+				target instanceof Element &&
+				target.closest("a, button, input, select, summary, label")
+			)
+				return;
+			// A link back to where it came from turns it around instead.
+			const wayBack =
+				!landing.current &&
+				[...document.querySelectorAll("a")].find((link) => {
+					if (
+						link.origin !== location.origin ||
+						pathOf(link.pathname) !== origin.current.path
+					)
+						return false;
+					const box = link.getBoundingClientRect();
+					return (
+						clientX >= box.left &&
+						clientX <= box.right &&
+						clientY >= box.top &&
+						clientY <= box.bottom
+					);
+				});
+			if (wayBack) {
+				wayBack.click();
+				return;
+			}
+			landing.current?.();
+			running.current?.skipTransition();
 			document
 				.elementFromPoint(clientX, clientY)
 				?.closest<HTMLElement>("a, button")
@@ -311,7 +344,7 @@ export function PortfolioRoutes({
 			}
 			if (path === "/projects") positions.current.projects = window.scrollY;
 			if (caseAt(path)) caseTops.current.set(display.key, window.scrollY);
-			const caseTop =
+			let caseTop =
 				(navigationType === "POP" && caseTops.current.get(requested.key)) || 0;
 			const projectsTop =
 				forward && navigationType === "PUSH" ? 0 : positions.current.projects;
@@ -374,8 +407,44 @@ export function PortfolioRoutes({
 						)?.focus({ preventScroll: true });
 				}
 			}
+			const flight = running.current;
+			if (flight && landing.current && next === path) {
+				// Changed their mind twice: on to the page that was opening.
+				landing.current(false);
+				turn(1);
+				setDisplay(requested);
+				return;
+			}
+			landing.current?.(false);
+			const elapsed =
+				flight && next === origin.current.path ? turn(-1) : undefined;
+			if (flight && elapsed !== undefined) {
+				const held = hold();
+				caseTop = caseTops.current.get(origin.current.key) ?? 0;
+				let frame = 0;
+				const land = (arrive = true) => {
+					cancelAnimationFrame(frame);
+					landing.current = null;
+					if (arrive) {
+						// Once hidden, the picture of a card is no longer found.
+						carry();
+						swap();
+						flight.skipTransition();
+					}
+					held.cancel();
+				};
+				landing.current = land;
+				const end = performance.now() + elapsed;
+				const step = () => {
+					if (performance.now() >= end) land();
+					else frame = requestAnimationFrame(step);
+				};
+				step();
+				return;
+			}
 			carry();
-			running.current?.skipTransition();
+			flight?.skipTransition();
+			origin.current = { path, key: display.key };
 			if (
 				!(forward || back || dissolving) ||
 				!document.startViewTransition ||

@@ -132,7 +132,7 @@ function PairCard({ p, open }: CardProps) {
 			<button
 				type="button"
 				className="change-media"
-				aria-label={`${real ? l("Ver demonstração de", "Show demo of") : l("Ver tela real de", "Show screenshot of")} ${p.title}`}
+				aria-label={`${real ? l("Ver demo de", "Show demo of") : l("Ver tela real de", "Show screenshot of")} ${p.title}`}
 				onClick={() => toggle(!alternate)}
 			>
 				{real ? (

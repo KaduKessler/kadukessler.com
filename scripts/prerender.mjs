@@ -136,7 +136,9 @@ async function main() {
 				dedupe("link[rel='canonical']", () => "canonical", "last");
 			});
 
-			const html = embedPortuguese(await page.content(), portuguese);
+			// A chunk fetched while idle can add its links after the page was cleaned.
+			const content = (await page.content()).replaceAll(`${base}/`, "/");
+			const html = embedPortuguese(content, portuguese);
 			snapshots.set(route, html);
 
 			await page.close();

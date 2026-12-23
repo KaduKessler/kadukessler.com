@@ -44,7 +44,10 @@ const personJsonLd = {
 		addressRegion: "RS",
 		addressCountry: "BR",
 	},
-	sameAs: ["https://github.com/kadukessler"],
+	sameAs: [
+		"https://github.com/kadukessler",
+		"https://linkedin.com/in/kadukessler",
+	],
 	email: "kadukessler@gmail.com",
 };
 

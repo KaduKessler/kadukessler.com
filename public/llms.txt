@@ -11,6 +11,10 @@ Builds complete systems end to end: application code, deployment, infrastructure
 
 ## Projects
 
+- [Parió PDV](https://kadukessler.com/projects/pdv-fiscal): restaurant POS in daily production use, extended with electronic tax receipts (NFC-e).
+- [BDK Hub](https://kadukessler.com/projects/bdk-hub): hub for a Discord community with watch parties, member profiles and moderation tools.
+- [AnthroLab](https://kadukessler.com/projects/anthro-lab): turns Excel and CSV spreadsheets into a file WHO Anthro can import, checking the data first.
+- [Transcritor](https://kadukessler.com/projects/transcritor): Windows app that transcribes audio batches on the computer itself, with review by timestamp and text export.
 - [Saldin](https://kadukessler.com/projects/saldin): personal finance assistant via Telegram and web dashboard, with automatic receipt scanning and bill-splitting between friends.
 - [BDK Paddock](https://kadukessler.com/projects/bdk-paddock): real-time race-weekend hub for a private group — live countdown, interactive season calendar, role-based admin panel.
 - [Honorário Certo](https://kadukessler.com/projects/mvp-honorarios): fee-pricing calculator aligned to the OAB/RS reference table, for independent lawyers.

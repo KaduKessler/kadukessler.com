@@ -203,7 +203,7 @@ function ArchiveLink({ project }: { project: ProjectMeta }) {
 	);
 }
 
-/** Older and smaller projects as a plain table: year, name, type, stack. */
+/** Older and smaller projects as a plain table: year, name, type. */
 export function ArchiveTable({ projects }: { projects: ProjectMeta[] }) {
 	const { t } = useTranslation();
 	return (
@@ -218,9 +218,6 @@ export function ArchiveTable({ projects }: { projects: ProjectMeta[] }) {
 					</th>
 					<th scope="col" className="hidden py-2 font-normal sm:table-cell">
 						{t("projects.type")}
-					</th>
-					<th scope="col" className="hidden py-2 font-normal md:table-cell">
-						{t("projects.builtWith")}
 					</th>
 					<th scope="col" className="w-10 py-2 font-normal">
 						<span className="sr-only">{t("projects.link")}</span>
@@ -248,9 +245,6 @@ export function ArchiveTable({ projects }: { projects: ProjectMeta[] }) {
 						</td>
 						<td className="hidden truncate py-2.5 pr-3 text-muted-foreground sm:table-cell">
 							{project.type}
-						</td>
-						<td className="hidden truncate py-2.5 pr-3 font-mono text-xs text-muted-foreground md:table-cell">
-							{project.stack.slice(0, 3).join(" · ")}
 						</td>
 						<td className="py-1 text-right">
 							<ArchiveLink project={project} />

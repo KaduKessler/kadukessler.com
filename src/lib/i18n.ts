@@ -185,7 +185,6 @@ const resources = {
 				year: "Year",
 				project: "Project",
 				type: "Type",
-				builtWith: "Built with",
 				link: "Link",
 			},
 			contact: {
@@ -381,7 +380,6 @@ const resources = {
 				year: "Ano",
 				project: "Projeto",
 				type: "Tipo",
-				builtWith: "Feito com",
 				link: "Link",
 			},
 			contact: {

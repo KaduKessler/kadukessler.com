@@ -122,8 +122,12 @@ export function ProjectsPage({
 			{shown && (
 				<>
 					<PageMetadata
-						title="Projects | Kadu Kessler"
-						description="Client and personal projects built by Kadu Kessler: full-stack web systems, automation tools, and integrations."
+						title={pt ? "Projetos | Kadu Kessler" : "Projects | Kadu Kessler"}
+						description={
+							pt
+								? "Projetos pessoais e de clientes feitos por Kadu Kessler: sistemas web full-stack, ferramentas de automação e integrações."
+								: "Client and personal projects built by Kadu Kessler: full-stack web systems, automation tools, and integrations."
+						}
 						pathname="/projects"
 					/>
 					<script type="application/ld+json">

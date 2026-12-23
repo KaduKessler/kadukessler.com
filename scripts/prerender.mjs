@@ -39,6 +39,10 @@ function cleanSnapshot(route) {
 	if (route === "/404") {
 		for (const element of document.head.querySelectorAll("link[rel='canonical'], meta[name='description'], meta[property^='og:'], meta[property^='twitter:']")) element.remove();
 	}
+	// The parsed HTML only knows a select's choice from the attribute.
+	for (const select of document.querySelectorAll("select")) {
+		for (const option of select.options) option.toggleAttribute("selected", option.selected);
+	}
 	const coverPreload = document.head.querySelector("link[rel='preload'][as='image'][fetchpriority='high']");
 	const fontPreload = document.head.querySelector("link[rel='preload'][as='font']");
 	if (coverPreload && fontPreload) document.head.insertBefore(coverPreload, fontPreload);

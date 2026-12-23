@@ -1,6 +1,7 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { useCopy } from "@/components/portfolio/copy";
 import { LanguageReveal } from "@/components/ui/language-reveal";
 import {
 	SectionReveal,
@@ -48,9 +49,10 @@ const staticExperienceData: Record<
 };
 
 function TechPill({ name }: { name: string }) {
+	const l = useCopy();
 	return (
 		<span className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground/70 transition-colors duration-150 hover:border-muted-foreground/40 hover:text-foreground">
-			{name}
+			{name === "Automation" ? l("Automação", name) : name}
 		</span>
 	);
 }

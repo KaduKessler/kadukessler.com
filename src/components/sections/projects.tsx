@@ -24,8 +24,8 @@ export const outcomes: Record<string, [string, string]> = {
 		"Patients meet the nutritionist and book via WhatsApp.",
 	],
 	"bdk-hub": [
-		"Amigos assistem juntos e cada um controla o volume da sala.",
-		"Friends watch together and adjust their own volume.",
+		"Amigos assistem juntos, e cada um ajusta o volume de quem transmite.",
+		"Friends watch together, and each one sets the volume of every stream.",
 	],
 	"anthro-lab": [
 		"A equipe importa a planilha sem redigitar cada registro no WHO Anthro.",

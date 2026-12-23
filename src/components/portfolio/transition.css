@@ -6,28 +6,13 @@
 		opacity: 0;
 	}
 }
-html[data-portfolio-motion]
-	:is(.flow-origin nav:has(.dock-mark), .flow-destination .project-navigation) {
-	view-transition-name: flow-nav;
-}
-html[data-portfolio-motion] .flow-origin .dock-mark svg {
-	view-transition-name: flow-mark;
-}
-@media (hover: hover) and (pointer: fine) {
-	html[data-portfolio-motion]
-		.portfolio-home:hover:not(:focus-visible)
-		.portfolio-home-mark
-		svg {
-		view-transition-name: flow-mark;
-	}
-}
 /* B2 keeps the bar and monogram outside the expanding page snapshot. */
-html[data-portfolio-motion="b2"] {
+html[data-portfolio-motion="b2"]::view-transition {
 	--travel: 420ms;
 	--settle: cubic-bezier(0.22, 1, 0.36, 1);
 	--opening: var(--origin);
 }
-html[data-portfolio-motion="b2"][data-direction="back"] {
+html[data-portfolio-motion="b2"][data-direction="back"]::view-transition {
 	--travel: 330ms;
 }
 html[data-portfolio-motion="b2"][data-connect] .flow-destination h1 {
@@ -155,10 +140,10 @@ html[data-portfolio-motion="b2"][data-direction="back"]:not(
 	animation: recede var(--travel) ease-out reverse both;
 }
 @media (max-width: 767px) {
-	html[data-portfolio-motion="b2"] {
+	html[data-portfolio-motion="b2"]::view-transition {
 		--travel: 220ms;
 	}
-	html[data-portfolio-motion="b2"][data-direction="back"] {
+	html[data-portfolio-motion="b2"][data-direction="back"]::view-transition {
 		--travel: 180ms;
 	}
 	html[data-portfolio-motion="b2"][data-connect]
@@ -173,5 +158,299 @@ html[data-portfolio-motion="b2"][data-direction="back"]:not(
 	}
 	html[data-portfolio-motion="b2"]::view-transition-new(flow-nav) {
 		animation: recede var(--travel) ease-out reverse both;
+	}
+}
+
+@keyframes uncover {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+/* A project card opens into its case page, and folds back into the card. */
+html[data-portfolio-motion="case"]::view-transition {
+	--travel: 420ms;
+	--settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-portfolio-motion="case"]::view-transition-group(*) {
+	animation-duration: var(--travel);
+	animation-timing-function: var(--settle);
+}
+html[data-portfolio-motion="case"]::view-transition-old(*) {
+	animation: recede 120ms ease-out both;
+}
+html[data-portfolio-motion="case"]::view-transition-new(*) {
+	animation: recede 220ms ease-in 60ms reverse both;
+}
+/* The new page covers the old one, so the screen never goes dark in between. */
+html[data-portfolio-motion="case"]::view-transition-old(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+/* Drawn over the old page from the top: the screen never dims and every point of
+   it shows one page only, so no text doubles. */
+html[data-portfolio-motion="case"]::view-transition-new(root) {
+	animation: uncover 300ms var(--settle) both;
+	mix-blend-mode: normal;
+}
+/* From or to a card, the page opens out of it or folds into it, clipped by the
+   script: every point of the screen shows one page only, so no text overlaps. */
+html[data-portfolio-motion="case"]:is(
+	[data-fold="in"],
+	[data-fold="out"]
+)::view-transition-new(root) {
+	animation: none;
+}
+html[data-portfolio-motion="case"][data-fold="in"]::view-transition-old(root) {
+	z-index: 1;
+}
+/* The boxes of the bars are opaque here, so their blur is not seen, but it would
+   still cost the graphics card a long frame. */
+html[data-portfolio-motion="case"] :is(nav, .project-navigation) {
+	backdrop-filter: none;
+}
+/* The preview that follows the mouse stays behind. */
+html[data-portfolio-motion="case"] .row-preview {
+	display: none;
+}
+html[data-portfolio-motion="case"]::view-transition-group(case-card) {
+	border-radius: 20px;
+}
+/* The pictures fit the box themselves: cutting them with round corners costs the
+   graphics card a 100 ms shader the first time. */
+html[data-portfolio-motion="case"]::view-transition-old(case-card),
+html[data-portfolio-motion="case"]::view-transition-new(case-card) {
+	height: 100%;
+	object-fit: cover;
+	object-position: top left;
+	overflow: clip;
+}
+/* Beside the picture, the text of the page grows with the width of the box and
+   so stays out from under it. */
+@media (min-width: 761px) {
+	html[data-portfolio-motion="case"][data-fold="out"]::view-transition-new(
+		case-card
+	),
+	html[data-portfolio-motion="case"][data-fold="in"]::view-transition-old(
+		case-card
+	) {
+		object-fit: contain;
+		object-position: left center;
+	}
+}
+html[data-portfolio-motion="case"][data-box]::view-transition-group(case-card) {
+	background: var(--card);
+}
+html[data-portfolio-motion="case"]::view-transition-group(case-demo) {
+	overflow: hidden;
+}
+/* The part that travels takes its new look at once and covers the old one, so it
+   never dims, and nothing of the old picture is left around it. */
+html[data-portfolio-motion="case"]::view-transition-old(case-demo),
+html[data-portfolio-motion="case"]::view-transition-old(case-title),
+html[data-portfolio-motion="case"]::view-transition-old(case-card) {
+	animation: none;
+	opacity: 0;
+}
+html[data-portfolio-motion="case"]::view-transition-new(case-demo),
+html[data-portfolio-motion="case"]::view-transition-new(case-title) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+html[data-portfolio-motion="case"]::view-transition-old(case-title),
+html[data-portfolio-motion="case"]::view-transition-new(case-title) {
+	width: 100%;
+	height: 100%;
+	object-fit: fill;
+}
+html[data-portfolio-motion="case"]::view-transition-old(case-demo),
+html[data-portfolio-motion="case"]::view-transition-new(case-demo) {
+	height: 100%;
+	object-fit: cover;
+}
+/* Different pictures: each keeps the width of the box and its own proportions,
+   as filling a taller box would blow it up. */
+html[data-portfolio-motion="case"][data-swap]::view-transition-group(
+	case-demo
+) {
+	/* With overflow, a line of the clipped picture shows at the edge of the box. */
+	overflow: visible;
+	clip-path: inset(0);
+	background: var(--card);
+}
+html[data-portfolio-motion="case"][data-swap]::view-transition-old(case-demo),
+html[data-portfolio-motion="case"][data-swap]::view-transition-new(case-demo) {
+	height: auto;
+}
+html[data-portfolio-motion="case"][data-swap]::view-transition-new(case-demo) {
+	/* A box taller than the picture is filled. */
+	min-height: 100%;
+	object-fit: contain;
+	object-position: top;
+	background: var(--card);
+}
+/* A tall card may have the top of its box off the screen: the picture rests on
+   the text, so the part in sight is never empty. */
+html[data-portfolio-motion="case"][data-swap][data-plain=""][data-fold="out"]::view-transition-new(
+	case-demo
+) {
+	object-position: bottom;
+}
+/* Out of sight on one of the pages: it stays still, clear of the moving card. */
+html[data-portfolio-motion="case"]::view-transition-new(case-title):only-child {
+	animation: recede 130ms ease-in 70ms reverse both;
+}
+/* Back on the list the title is small: the large picture of it, still sharp,
+   shrinks and only gives way at the end. */
+html[data-portfolio-motion="case"][data-fold="in"]::view-transition-old(
+	case-title
+) {
+	animation: recede 1ms 300ms both;
+	opacity: 1;
+}
+html[data-portfolio-motion="case"][data-fold="in"]::view-transition-new(
+	case-title
+) {
+	animation: recede 90ms ease-in 210ms reverse both;
+}
+html[data-portfolio-motion="case"][data-plain]::view-transition-group(
+	case-demo
+) {
+	z-index: 1;
+}
+/* Without a title in motion, the picture would pass over the text of the card:
+   the old text leaves at once and the new one arrives when the way is clear. */
+html[data-portfolio-motion="case"][data-plain]::view-transition-new(case-card) {
+	/* As wide as the box and resting on its bottom, where the text belongs. */
+	top: auto;
+	bottom: 0;
+	height: auto;
+	object-fit: fill;
+	animation: recede 110ms ease-out 60ms reverse both;
+}
+html[data-portfolio-motion="case"][data-plain][data-fold="in"]::view-transition-new(
+	case-card
+) {
+	animation-delay: 100ms;
+}
+html[data-portfolio-motion="case"][data-plain]::view-transition-old(case-card),
+html[data-portfolio-motion="case"][data-plain]::view-transition-old(
+	case-title
+):only-child {
+	animation: recede 80ms ease-out both;
+}
+html[data-portfolio-motion="case"][data-plain]::view-transition-group(
+	case-card
+) {
+	clip-path: inset(0);
+}
+/* On a phone the text is always under the picture, so it is there from the start:
+   the card is never empty. */
+@media (max-width: 760px) {
+	html[data-portfolio-motion="case"][data-plain][data-fold="out"]::view-transition-new(
+		case-card
+	) {
+		animation: none;
+	}
+	html[data-portfolio-motion="case"][data-plain][data-fold="out"]::view-transition-old(
+		case-card
+	),
+	html[data-portfolio-motion="case"][data-plain][data-fold="out"]::view-transition-old(
+		case-title
+	) {
+		animation: none;
+		opacity: 0;
+	}
+	html[data-portfolio-motion="case"][data-plain][data-fold="in"]::view-transition-new(
+		case-card
+	) {
+		animation-delay: 90ms;
+	}
+	html[data-portfolio-motion="case"][data-plain][data-fold="in"]::view-transition-old(
+		case-card
+	) {
+		height: auto;
+	}
+	/* From a preview the picture leads and the text follows right under it. */
+	html[data-portfolio-motion="case"][data-plain="preview"][data-fold="out"]::view-transition-new(
+		case-card
+	) {
+		top: 0;
+		bottom: auto;
+	}
+	html[data-portfolio-motion="case"][data-plain="preview"][data-fold="out"]::view-transition-group(
+		case-card
+	) {
+		background: none;
+	}
+}
+html[data-portfolio-motion="case"]:not([data-plain])::view-transition-new(
+	case-card
+) {
+	animation-delay: 70ms;
+	animation-duration: 130ms;
+}
+/* On a phone the title crosses the label above it: that one waits. */
+@media (max-width: 760px) {
+	html[data-portfolio-motion="case"][data-fold="out"]:not(
+		[data-plain]
+	)::view-transition-new(case-card) {
+		animation-delay: 120ms;
+	}
+}
+/* To or from a row, the text only dissolves; it need not wait for the title. */
+html[data-portfolio-motion="case"]:not([data-box])::view-transition-new(
+	case-card
+),
+html[data-portfolio-motion="case"]:not([data-box])::view-transition-new(
+	case-title
+) {
+	animation-delay: 70ms;
+	animation-duration: 200ms;
+}
+/* Folding into a row, the picture of the page shrinks whole and only gives way to
+   the thumbnail when both are small. */
+html[data-portfolio-motion="case"][data-fold="in"]:not(
+	[data-box]
+)::view-transition-old(case-demo) {
+	animation: recede 1ms 300ms both;
+	opacity: 1;
+}
+html[data-portfolio-motion="case"][data-fold="in"]:not(
+	[data-box]
+)::view-transition-new(case-demo) {
+	animation: recede 90ms ease-in 210ms reverse both;
+}
+/* The menus differ: one leaves before the other arrives. */
+html[data-portfolio-motion="case"]::view-transition-old(flow-nav),
+html[data-portfolio-motion="case"]::view-transition-old(flow-mark) {
+	animation-duration: 80ms;
+}
+html[data-portfolio-motion="case"]::view-transition-new(flow-nav),
+html[data-portfolio-motion="case"]::view-transition-new(flow-mark) {
+	animation-delay: 80ms;
+	animation-duration: 180ms;
+}
+/* The browser moves the blur of the bar to this box, which has square corners. */
+html[data-portfolio-motion="case"]::view-transition-group(flow-nav) {
+	z-index: 4;
+	border-radius: 999px;
+	background: var(--background);
+	box-shadow: inset 0 0 0 1px var(--border);
+}
+html[data-portfolio-motion="case"]::view-transition-group(flow-mark) {
+	z-index: 5;
+}
+
+/* The card gives way under the finger while the next page gets ready. */
+[data-morph][data-pressed] {
+	opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+	[data-morph][data-pressed]:not(.hp-row, tr, header) {
+		scale: 0.985;
+		opacity: 1;
 	}
 }

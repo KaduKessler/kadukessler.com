@@ -46,10 +46,16 @@ function Lightbox({
 			if (e.key === "Escape") onClose();
 			if (e.key === "ArrowRight") step(1);
 			if (e.key === "ArrowLeft") step(-1);
-			// Keep focus inside the dialog: the close button stays the focus target.
+			// Keep focus inside the dialog, going around its buttons.
 			if (e.key === "Tab") {
 				e.preventDefault();
-				closeRef.current?.focus();
+				const buttons = [
+					...(closeRef.current?.parentElement?.querySelectorAll("button") ??
+						[]),
+				];
+				const at = buttons.findIndex((b) => b === document.activeElement);
+				const next = at < 0 ? 0 : at + (e.shiftKey ? -1 : 1);
+				buttons.at(next % buttons.length)?.focus();
 			}
 		};
 		window.addEventListener("keydown", handleKeyDown);

@@ -79,8 +79,17 @@ try {
 	await interactivePage.waitForSelector("[role='dialog']");
 	await interactivePage.waitForFunction(() => document.querySelector("[role='dialog'] button") === document.activeElement);
 	assert.ok(requestedModules.some((url) => /\/project-lightbox-[^/]+\.js$/.test(url)));
+	const focused = () => interactivePage.evaluate(() => [...document.querySelectorAll("[role='dialog'] button")].indexOf(document.activeElement));
+	const buttons = await interactivePage.$$eval("[role='dialog'] button", (els) => els.length);
+	assert.ok(buttons > 1, "Lightbox must offer previous and next");
+	for (let i = 1; i <= buttons; i++) {
+		await interactivePage.keyboard.press("Tab");
+		assert.equal(await focused(), i % buttons, "Tab must go around the lightbox buttons");
+	}
+	await interactivePage.keyboard.down("Shift");
 	await interactivePage.keyboard.press("Tab");
-	assert.equal(await interactivePage.evaluate(() => document.querySelector("[role='dialog'] button") === document.activeElement), true);
+	await interactivePage.keyboard.up("Shift");
+	assert.equal(await focused(), buttons - 1);
 	await interactivePage.keyboard.press("Escape");
 	await interactivePage.waitForSelector("[role='dialog']", { hidden: true });
 	assert.equal(await interactivePage.evaluate((element) => document.activeElement === element, cover), true);

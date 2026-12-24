@@ -481,6 +481,7 @@ export function PortfolioRoutes({
 				delete root.dataset.swap;
 				delete root.dataset.plain;
 				delete root.dataset.fold;
+				delete root.dataset.text;
 				root.dataset.portfolioMotion = "case";
 				nameBars(true);
 				// The page opens out of the card, or folds back into it.
@@ -518,6 +519,14 @@ export function PortfolioRoutes({
 					} else clip = "";
 					// A row has no box of its own, so none may show up around it.
 					if (target && !isRow(source) && !isRow(target)) root.dataset.box = "";
+					// The end of the card whose text is in sight, to uncover it from there.
+					const words = target
+						?.querySelector("[data-morph-title]")
+						?.getBoundingClientRect();
+					const picture = target && mediaOf(target)?.getBoundingClientRect();
+					if (words && picture)
+						root.dataset.text =
+							words.top < picture.top && words.bottom > 0 ? "top" : "bottom";
 					// Different pictures each keep their own proportions.
 					if (
 						source &&
@@ -568,6 +577,7 @@ export function PortfolioRoutes({
 					delete root.dataset.swap;
 					delete root.dataset.plain;
 					delete root.dataset.fold;
+					delete root.dataset.text;
 				});
 				return;
 			}

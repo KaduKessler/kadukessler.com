@@ -169,6 +169,14 @@ html[data-portfolio-motion="b2"][data-direction="back"]:not(
 		clip-path: inset(0);
 	}
 }
+@keyframes uncover-up {
+	from {
+		clip-path: inset(100% 0 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
 /* A project card opens into its case page, and folds back into the card. */
 html[data-portfolio-motion="case"]::view-transition {
 	--travel: 420ms;
@@ -372,6 +380,27 @@ html[data-portfolio-motion="case"][data-plain]::view-transition-group(
 		case-card
 	) {
 		height: auto;
+	}
+	/* Back on a card, the new text covers the old one from the end in sight, so the
+	   card is never empty and no text doubles. The picture hides the seam. */
+	html[data-portfolio-motion="case"][data-plain][data-fold="in"][data-box]::view-transition-new(
+		case-card
+	) {
+		animation: uncover var(--travel) var(--settle) both;
+		mix-blend-mode: normal;
+	}
+	html[data-portfolio-motion="case"][data-plain][data-fold="in"][data-box][data-text="bottom"]::view-transition-new(
+		case-card
+	) {
+		animation-name: uncover-up;
+	}
+	html[data-portfolio-motion="case"][data-plain][data-fold="in"][data-box]::view-transition-old(
+		case-card
+	),
+	html[data-portfolio-motion="case"][data-plain][data-fold="in"][data-box]::view-transition-old(
+		case-title
+	):only-child {
+		animation: recede 1ms 200ms both;
 	}
 	/* From a preview the picture leads and the text follows right under it. */
 	html[data-portfolio-motion="case"][data-plain="preview"][data-fold="out"]::view-transition-new(

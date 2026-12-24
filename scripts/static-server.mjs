@@ -76,6 +76,7 @@ export function createStaticServer(rootDirectory) {
 				"Cache-Control": status === 200 && pathname.startsWith("/assets/")
 					? "public, max-age=31536000, immutable" : "no-cache",
 				"X-Content-Type-Options": "nosniff",
+				"X-Frame-Options": "SAMEORIGIN",
 			});
 			if (request.method === "HEAD") response.end();
 			else createReadStream(file).on("error", () => response.destroy()).pipe(response);

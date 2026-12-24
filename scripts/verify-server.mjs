@@ -18,6 +18,7 @@ for (const route of routes) {
 }
 assert.equal((await fetch(`${base}/projects/pdv-fiscal/`)).status, 200);
 assert.equal((await fetch(`${base}/projects`, { method: "HEAD" })).status, 200);
+assert.equal((await fetch(base)).headers.get("x-frame-options"), "SAMEORIGIN");
 for (const missing of ["/missing", "/en/missing"]) assert.equal((await fetch(`${base}${missing}`)).status, 404);
 assert.equal((await fetch(`${base}/.server/server.mjs`)).status, 404);
 const asset = fs.readdirSync(path.join(root, "assets")).find((file) => file.endsWith(".js"));

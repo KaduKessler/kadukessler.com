@@ -186,8 +186,8 @@ html[data-portfolio-motion] .case-sections button {
 .case section {
 	scroll-margin-top: 96px;
 }
-.case section > h2 {
-	font-size: 15px;
+.case section h2 {
+	font-size: 17px;
 	font-weight: 550;
 	color: var(--tint-text);
 }
@@ -204,9 +204,6 @@ html[data-portfolio-motion] .case-sections button {
 	grid-template-columns: minmax(0, 1fr);
 	gap: clamp(48px, 7vw, 88px);
 }
-.case-work > h2 + .case-chapter {
-	margin-top: calc(24px - clamp(48px, 7vw, 88px));
-}
 .case-chapter {
 	display: grid;
 	grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
@@ -220,6 +217,9 @@ html[data-portfolio-motion] .case-sections button {
 	letter-spacing: -0.042em;
 	line-height: 1.14;
 	text-wrap: balance;
+}
+.case-chapter h2 {
+	margin-bottom: 12px;
 }
 .case-chapter > div p {
 	margin-top: 12px;

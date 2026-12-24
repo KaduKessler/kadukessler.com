@@ -233,12 +233,12 @@ export function CaseStudy({
 				</section>
 
 				<section id="feito" className="case-work">
-					<h2>{labels[1]}</h2>
-					{study.chapters.map((chapter) => {
+					{study.chapters.map((chapter, i) => {
 						const { media } = chapter;
 						return (
 							<div key={chapter.title[0]} className="case-chapter">
 								<div>
+									{i === 0 && <h2>{labels[1]}</h2>}
 									<h3>{l(...chapter.title)}</h3>
 									<p>{l(...chapter.body)}</p>
 									{chapter.points && (

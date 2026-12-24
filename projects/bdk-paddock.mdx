@@ -25,51 +25,68 @@ logoAlt:
 archived: true
 draft: false
 contentEn: |
-  ## Context
+  Session times come from an external source, which can fail right on race weekend. The calendar has to stay on screen.
 
-  Built for a private group to follow a race season together: who's around, what's happening next, and a shared calendar, instead of everyone tracking it separately.
+  <Path title="The path of a session time">
+  <Step title="The server copies the calendar">
 
-  ## What I built
+  A background process checks the source twice a day. If it fails, it tries again in 30 minutes. The new copy only replaces the previous one after it has been fully downloaded, in a single transaction.
 
-  - Role-based authentication separating regular members from admins, gating an exclusive control panel
-  - Real-time countdown and live status for the next race weekend
-  - Interactive season calendar with drag navigation, per-session details, and times localized to each member
-  - Admin tools for announcements and access management
-  - Authentication and audit logging
-  - Automated releases with security regression tests
+  </Step>
+  <Step title="The page reads the copy">
+
+  It never depends on the source to open. In exchange, a schedule change can take about 12 hours to show up.
+
+  </Step>
+  <Step title="The browser adjusts the time zone">
+
+  The next session and the countdown are worked out on each person’s device, in local time.
+
+  </Step>
+  <Step title="The browser has its own copy">
+
+  It keeps the last calendar it received. If the person is already signed in and the calendar doesn’t load, it shows that copy, with the date it was saved.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![BDK Paddock dashboard: member header, season calendar, and admin control room](/images/projects/bdk-paddock-dashboard.webp)
   ![Race weekend detail: sessions, windows, and local time zones](/images/projects/bdk-paddock-detalhe.webp)
 
-  ## Focus
+  </Shots>
 
-  Keeping data in sync in real time and access limited to the group, with security tests on every release.
-
-  ## Note
-
-  In active use by a private group. Repository is private.
 contentPt: |
-  ## Contexto
+  Os horários vêm de uma fonte externa, que pode falhar justo no fim de semana da corrida. O calendário precisa continuar na tela.
 
-  Feito pra um grupo fechado acompanhar uma temporada de corridas junto: quem tá por perto, o que vem a seguir, e um calendário compartilhado, em vez de cada um acompanhar por conta própria.
+  <Path title="O caminho de um horário">
+  <Step title="O servidor copia o calendário">
 
-  ## O que construí
+  Um processo de fundo consulta a fonte duas vezes por dia. Se ela falhar, ele tenta de novo em 30 minutos. A cópia nova só substitui a anterior depois de baixada por inteiro, em uma única transação.
 
-  - Autenticação por roles separando membro comum de admin, protegendo um painel de controle exclusivo
-  - Contagem regressiva e status em tempo real pro próximo fim de semana de corrida
-  - Calendário interativo da temporada com navegação por arraste, detalhe por sessão e horários localizados pra cada membro
-  - Painel para publicar avisos e gerenciar acessos
-  - Autenticação e registro de auditoria
-  - Publicação automatizada com testes de regressão de segurança
+  </Step>
+  <Step title="A página lê a cópia">
+
+  Ela nunca depende da fonte para abrir. Em troca, uma mudança de horário pode levar cerca de 12 horas para aparecer.
+
+  </Step>
+  <Step title="O navegador ajusta ao fuso">
+
+  A próxima sessão e a contagem regressiva são calculadas no aparelho de cada pessoa, no horário local.
+
+  </Step>
+  <Step title="O navegador tem a própria cópia">
+
+  Ele guarda o último calendário recebido. Se a pessoa já entrou e o calendário não carrega, ele mostra essa cópia, com a data em que foi salva.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Dashboard do BDK Paddock: header do membro, calendário da temporada e sala de controle admin](/images/projects/bdk-paddock-dashboard.webp)
   ![Detalhe do fim de semana de corrida: sessões, janelas e fusos horários locais](/images/projects/bdk-paddock-detalhe.webp)
 
-  ## Foco
-
-  Manter os dados sincronizados em tempo real e o acesso restrito ao grupo, com testes de segurança a cada publicação.
-
-  ## Nota
-
-  Em uso ativo por um grupo fechado. Repositório é privado.
+  </Shots>
 ---

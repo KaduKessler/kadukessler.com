@@ -36,45 +36,68 @@ delivers:
     - "Entrega um arquivo que o WHO Anthro importa de primeira, com guia passo a passo"
 draft: false
 contentEn: |
-  ### The server has the final say
+  The spreadsheet is filled in by hand, with blanks and mistakes, and holds children’s health data. WHO Anthro, the World Health Organization’s program, is strict about the file it receives.
 
-  The screen hides the export button when there is an error, but the guarantee does not depend on it: the server checks everything again before generating the file.
+  <Path title="The path of a spreadsheet">
+  <Step title="The spreadsheet is read and opened on screen">
 
-  **In exchange:** an error in one row holds back the whole spreadsheet until it is fixed.
+  The API reads the Excel or CSV file and points out the errors. The person corrects them in the browser, without going back to the original file.
 
-  ### The rules do not depend on the site
+  </Step>
+  <Step title="The server checks again">
 
-  Reading, checking and generating the file are pure Python, separate from Django. That way, each WHO Anthro rule is tested on its own.
+  The screen already blocks an export with errors, but the final decision is the server’s. One row with an error holds back the whole spreadsheet. For that, the rules live in a module separate from Django, with their own tests.
 
-  **In exchange:** if the program changes its limits, they have to be updated by hand.
+  </Step>
+  <Step title="The file comes out the way the program expects">
 
-  ### The spreadsheet is not kept
+  If an attribute is missing, WHO Anthro refuses the file. With certain attributes empty, it accepts the file but closes while saving. So the file carries every attribute, with a default value in the control fields that can’t be empty. A blank measurement stays blank. The import was checked in the program on Oct 30, 2026.
 
-  This is children’s health data. The file is deleted when the export ends, or expires after 30 minutes.
+  </Step>
+  <Step title="The spreadsheet is deleted">
 
-  **In exchange:** anyone who takes longer than that before the review has to upload the spreadsheet again.
+  It doesn’t become a stored record. It leaves the server on export, when the file is replaced or on sign-out. If abandoned, it expires 30 minutes after the upload.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Column mapping step of the wizard](/images/projects/anthro-lab-mapeamento.webp)
   ![Children imported into WHO Anthro from the generated XML](/images/projects/anthro-lab-who-anthro.webp)
+
+  </Shots>
+
 contentPt: |
-  ### O servidor dá a palavra final
+  A planilha é preenchida à mão, com campos em branco e erros, e traz dados de saúde de crianças. O WHO Anthro, programa da OMS, é rígido com o arquivo que recebe.
 
-  A tela esconde o botão de exportar quando há erro, mas a garantia não depende dela: o servidor confere tudo de novo antes de gerar o arquivo.
+  <Path title="O caminho de uma planilha">
+  <Step title="A planilha é lida e aberta na tela">
 
-  **Em troca:** um erro em uma linha segura a planilha inteira até ser corrigido.
+  A API lê o Excel ou o CSV e aponta os erros. A pessoa corrige no navegador, sem voltar ao arquivo original.
 
-  ### As regras não dependem do site
+  </Step>
+  <Step title="O servidor confere de novo">
 
-  A leitura, a conferência e a geração do arquivo são Python puro, separado do Django. Assim, cada regra do WHO Anthro é testada sozinha.
+  A tela já bloqueia a exportação com erro, mas a decisão final é do servidor. Uma linha com erro segura a planilha inteira. Para isso, as regras ficam em um módulo separado do Django, com testes próprios.
 
-  **Em troca:** se o programa mudar os limites, eles precisam ser atualizados à mão.
+  </Step>
+  <Step title="O arquivo sai como o programa espera">
 
-  ### A planilha não fica guardada
+  Se faltar um atributo, o WHO Anthro recusa o arquivo. Com certos atributos vazios, ele aceita, mas se encerra ao gravar. Por isso, o arquivo leva todos os atributos, com um valor padrão nos campos de controle que não podem ir vazios. Uma medida em branco continua em branco. A importação foi conferida no programa em 30/10/2026.
 
-  São dados de saúde de crianças. O arquivo é apagado ao fim da exportação ou expira em 30 minutos.
+  </Step>
+  <Step title="A planilha é apagada">
 
-  **Em troca:** quem demora mais que isso antes da revisão precisa enviar a planilha de novo.
+  Ela não vira cadastro. Sai do servidor ao exportar, ao trocar de arquivo ou ao sair da conta. Se for abandonada, expira 30 minutos depois do envio.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Etapa de mapeamento de colunas do assistente](/images/projects/anthro-lab-mapeamento.webp)
   ![Crianças importadas no WHO Anthro a partir do XML gerado](/images/projects/anthro-lab-who-anthro.webp)
+
+  </Shots>
 ---

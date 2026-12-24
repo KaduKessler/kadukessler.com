@@ -38,47 +38,70 @@ delivers:
     - "Preparado pra aparecer bem no Google e quando o link é compartilhado"
 draft: false
 contentEn: |
-  ## Outcome and my contribution
+  Five pages that lead to contact, with no server of their own. The pages have to be ready before the visit, and the form has to work without a server.
 
-  The firm has a public website where lawyers, law firms, and municipalities can consult its services, professional credentials, and coverage. I built the static site with Astro and Tailwind CSS, with reusable components, page metadata, a sitemap, and contact through WhatsApp and a form.
+  <Path title="From publishing to contact">
+  <Step title="A tagged version goes live">
 
-  ## Context
+  A Git tag starts the release. Astro generates the five pages, ready to serve.
 
-  Eloo Perícias needed a public-facing site to present their forensic accounting and judicial calculation services, professional credentials, and coverage area to lawyers, law firms, and municipalities.
+  </Step>
+  <Step title="Images are generated at the right size">
 
-  ## What I built
+  The logo at the top was a large PNG, copied to the site without optimization. Now each release creates WebP versions at the size they appear.
 
-  - Static Astro site styled with Tailwind CSS, with reusable navigation, footer, and call-to-action components
-  - Content structured around services, professional registrations, and coverage area
-  - Page titles, descriptions, canonical and Open Graph metadata, plus an automatically generated sitemap
-  - Contact form with Web3Forms and WhatsApp links
-  - Automated quality checks and publishing
+  <Change from="425 KB" to="5 KB">for the logo at the top, on Dec 24, 2026 (13 KB on high-resolution screens)</Change>
+
+  </Step>
+  <Step title="The person fills in the contact form">
+
+  The phone mask rewrote the field, and the cursor jumped to the end. Now the cursor stays after the same digit, and a number in the middle can be corrected.
+
+  </Step>
+  <Step title="The message goes out without a server">
+
+  An external service receives the form.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Services section: judicial and financial calculation categories](/images/projects/eloopericias-servicos.webp)
 
-  ## Focus
+  </Shots>
 
-  Credibility first. Anyone considering the firm quickly finds its services and professional registrations.
 contentPt: |
-  ## Resultado e minha participação
+  São cinco páginas que levam ao contato, sem servidor próprio. As páginas precisam estar prontas antes da visita, e o formulário precisa funcionar sem um.
 
-  O escritório tem um site público onde advogados, escritórios e municípios podem consultar serviços, registros profissionais e área de atuação. Construí o site estático com Astro e Tailwind CSS, com componentes reutilizáveis, metadados por página, sitemap e contato por WhatsApp e formulário.
+  <Path title="Da publicação ao contato">
+  <Step title="Uma versão marcada vai ao ar">
 
-  ## Contexto
+  Uma marca no Git inicia a publicação. O Astro gera as cinco páginas prontas.
 
-  A Eloo Perícias precisava de um site público pra apresentar os serviços de perícia contábil e cálculos judiciais, os registros profissionais e a área de atuação pra advogados, escritórios e municípios.
+  </Step>
+  <Step title="As imagens são geradas no tamanho certo">
 
-  ## O que construí
+  O logo do topo era um PNG grande, copiado para o site sem otimização. Agora cada publicação cria versões em WebP no tamanho em que aparecem.
 
-  - Site estático em Astro com Tailwind CSS e componentes reutilizáveis de navegação, rodapé e chamadas para contato
-  - Conteúdo estruturado em torno de serviços, registros profissionais e área de atuação
-  - Títulos, descrições, canonical e Open Graph por página, além de sitemap gerado automaticamente
-  - Formulário com Web3Forms e links para WhatsApp
-  - Verificações de qualidade e publicação automatizadas
+  <Change from="425 KB" to="5 KB">no logo do topo, em 24/12/2026 (13 KB em telas de alta resolução)</Change>
+
+  </Step>
+  <Step title="A pessoa preenche o contato">
+
+  A máscara do telefone reescrevia o campo, e o cursor pulava para o fim. Agora o cursor fica depois do mesmo dígito, e dá para corrigir um número no meio.
+
+  </Step>
+  <Step title="A mensagem segue sem servidor próprio">
+
+  Um serviço externo recebe o formulário.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Seção de serviços: categorias de cálculos judiciais e financeiros](/images/projects/eloopericias-servicos.webp)
 
-  ## Foco
-
-  Credibilidade em primeiro lugar. Quem avalia contratar o escritório encontra logo os serviços e os registros profissionais.
+  </Shots>
 ---

@@ -36,87 +36,82 @@ delivers:
     - "Exporta em texto ou legenda, sem nada sair do computador"
 draft: false
 contentEn: |
-  ## From queue to export
+  The audio never leaves the computer. Everything the transcription uses has to be there, and the person has to be able to check the result.
 
-  - **Queue.** Drag in multiple audio files, reorder them, and track progress and estimated time. You can cancel the current file or stop the whole queue.
-  - **Review.** Click a timestamp to hear the corresponding passage. The editor highlights low-confidence passages so you know where to listen more closely, and supports find and replace. A separate history lets you find previous transcripts.
-  - **Export.** Save the transcript as TXT, SRT, or WebVTT, or generate a PDF report with recording duration, recognition settings, and SHA-256 hashes.
+  <Path title="The path of an audio file">
+  <Step title="The audio joins the queue">
+
+  Files are transcribed one at a time, without freezing the window. The queue and the history live in a SQLite database on the computer itself.
+
+  </Step>
+  <Step title="The audio reader is already in the package">
+
+  The package carried a 200 MB `ffmpeg.exe`, but the PyAV library, already in it, could read the audio too. The executable is gone.
+
+  <Change from="215 MB" to="142 MB">to download the app, without the model, on Sep 9, 2026</Change>
+
+  </Step>
+  <Step title="The model transcribes">
+
+  faster-whisper runs on the processor, with the model the person chooses. Each model is downloaded on first use. After that, it works offline.
+
+  </Step>
+  <Step title="The person reviews">
+
+  Low-confidence passages are highlighted. Clicking a timestamp plays the audio from that point.
+
+  </Step>
+  <Step title="The build repeats the path">
+
+  The model download worked in the code and failed in the finished app. So the build opens the final `.exe`, downloads a model and transcribes an audio file. If a step fails, it ends with an error. The test doesn’t judge whether the text is right.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Transcritor start screen: drag files here or choose them, with the supported formats listed](/images/projects/transcritor-inicio.webp)
   ![Transcritor history in the dark theme, with search and a transcript open for review](/images/projects/transcritor-historico.webp)
 
-  ## Use in a research project
-
-  I later used Transcritor to process audio files from 31 Instagram Reels for an undergraduate thesis. The app generated 31 TXT transcripts, one per audio file, for consultation during the research.
-
-  ## How I built Transcritor
-
-  I built the Windows interface with Python and PySide6. PyAV decodes formats such as OPUS, OGG, MP3, M4A, WAV, and AAC. The app uses faster-whisper to run a selectable Whisper model locally on the CPU.
-
-  <figure className="not-prose @container my-8 rounded-xl border border-border bg-[#fafafa] p-4 dark:bg-[#0a0a0a] sm:p-5">
-    <img
-      src="/images/projects/transcritor-architecture-en.svg"
-      alt="Transcritor architecture. The PySide6 interface starts a worker in a separate QThread. Faster-whisper transcribes each audio file locally. The service writes a temporary .part file and replaces it with the final TXT at completion. The interface receives text and timestamps for review and stores the queue and history in SQLite."
-      width={759}
-      height={556}
-      loading="lazy"
-      decoding="async"
-      className="mx-auto hidden h-auto max-w-full @[40rem]:block"
-    />
-    <ol className="m-0 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-foreground/80 @[40rem]:hidden">
-      <li>The PySide6 interface starts the batch.</li>
-      <li>A worker in a separate QThread processes one audio file at a time and reports progress back to the interface.</li>
-      <li>faster-whisper transcribes each file locally on the CPU (INT8).</li>
-      <li>The service writes a temporary .part file and replaces it with the final TXT when it finishes.</li>
-      <li>The interface receives text and timestamps for review, and stores the queue and a searchable history in SQLite.</li>
-    </ol>
-    <figcaption className="mt-3 text-center text-xs text-muted-foreground">Execution and storage flow</figcaption>
-  </figure>
-
-  I used SQLite to store the queue and history. Pending, interrupted, and failed files reappear when the app opens, and interrupted or failed files can be retried. The app writes the final TXT only when transcription finishes.
-
-  Model downloads can resume after an interruption. The app checks available disk space and verifies the downloaded file's size and hash before replacing the installed model. The release build checks that the executable packaged with PyInstaller can download a Whisper model and transcribe sample audio.
+  </Shots>
 
 contentPt: |
-  ## Da fila à exportação
+  O áudio não sai do computador. Tudo o que a transcrição usa precisa estar ali, e a pessoa precisa conseguir conferir o resultado.
 
-  - **Fila.** Arraste vários áudios para o aplicativo, ajuste a ordem e acompanhe o progresso e a estimativa de tempo. Você pode cancelar o arquivo atual ou interromper a fila inteira.
-  - **Revisão.** Clique em uma marcação de tempo para ouvir o trecho correspondente. O editor destaca trechos de baixa confiança para orientar a conferência e permite localizar e substituir texto. Um histórico separado permite encontrar transcrições anteriores.
-  - **Exportação.** Salve o texto em TXT, SRT ou WebVTT, ou gere um relatório em PDF com a duração do áudio, as configurações usadas no reconhecimento e os hashes SHA-256.
+  <Path title="O caminho de um áudio">
+  <Step title="O áudio entra na fila">
+
+  Os arquivos são transcritos um por vez, sem travar a janela. A fila e o histórico ficam em um banco SQLite no próprio computador.
+
+  </Step>
+  <Step title="O leitor de áudio já vem no pacote">
+
+  O pacote levava um `ffmpeg.exe` de 200 MB, mas a biblioteca PyAV, que já estava nele, também lia os áudios. O executável saiu.
+
+  <Change from="215 MB" to="142 MB">para baixar o aplicativo, sem o modelo, em 09/09/2026</Change>
+
+  </Step>
+  <Step title="O modelo transcreve">
+
+  O faster-whisper roda no processador, com o modelo que a pessoa escolher. Cada modelo é baixado no primeiro uso. Depois disso, funciona sem internet.
+
+  </Step>
+  <Step title="A pessoa revisa">
+
+  Os trechos de baixa confiança ficam destacados. Clicar em um horário toca o áudio daquele ponto.
+
+  </Step>
+  <Step title="O build repete o caminho">
+
+  O download do modelo funcionava no código e falhava no aplicativo pronto. Por isso, o build abre o `.exe` final, baixa um modelo e transcreve um áudio. Se uma etapa falha, ele termina com erro. O teste não avalia se o texto está certo.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Tela inicial do Transcritor: arraste os arquivos ou escolha-os, com os formatos aceitos listados](/images/projects/transcritor-inicio.webp)
   ![Histórico do Transcritor no tema escuro, com busca e uma transcrição aberta para revisão](/images/projects/transcritor-historico.webp)
 
-  ## Uso em uma pesquisa
-
-  Mais tarde, usei o Transcritor para processar arquivos de áudio de 31 Reels do Instagram para um TCC. O aplicativo gerou 31 transcrições em TXT, uma por áudio, para consulta durante a pesquisa.
-
-  ## Como construí o Transcritor
-
-  Desenvolvi a interface para Windows com Python e PySide6. O PyAV decodifica formatos como OPUS, OGG, MP3, M4A, WAV e AAC. O aplicativo usa o faster-whisper para executar localmente, na CPU, o modelo Whisper escolhido.
-
-  <figure className="not-prose @container my-8 rounded-xl border border-border bg-[#fafafa] p-4 dark:bg-[#0a0a0a] sm:p-5">
-    <img
-      src="/images/projects/transcritor-architecture-pt.svg"
-      alt="Arquitetura do Transcritor. A interface PySide6 inicia um worker em uma QThread separada. O faster-whisper transcreve cada áudio localmente. O serviço grava em um arquivo temporário .part, que se torna o TXT final ao concluir. A interface recebe o texto e as marcações de tempo para revisão e guarda a fila e o histórico no SQLite."
-      width={728}
-      height={551}
-      loading="lazy"
-      decoding="async"
-      className="mx-auto hidden h-auto max-w-full @[40rem]:block"
-    />
-    <ol className="m-0 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-foreground/80 @[40rem]:hidden">
-      <li>A interface PySide6 inicia o lote.</li>
-      <li>Um worker em uma QThread separada processa um áudio por vez e devolve o progresso à interface.</li>
-      <li>O faster-whisper transcreve cada arquivo localmente, na CPU (INT8).</li>
-      <li>O serviço grava um arquivo temporário .part e o troca pelo TXT final ao concluir.</li>
-      <li>A interface recebe o texto e as marcações de tempo para revisão e guarda a fila e um histórico pesquisável no SQLite.</li>
-    </ol>
-    <figcaption className="mt-3 text-center text-xs text-muted-foreground">Fluxo de execução e armazenamento</figcaption>
-  </figure>
-
-  Usei SQLite para guardar a fila e o histórico. Arquivos pendentes, interrompidos e com falha reaparecem ao abrir o aplicativo, e os que foram interrompidos ou falharam podem ser processados novamente. O TXT final só é gravado quando a transcrição termina.
-
-  O download do modelo pode ser retomado se for interrompido. O aplicativo checa o espaço em disco e verifica o tamanho e o hash do arquivo baixado antes de substituir o modelo instalado. O build de lançamento verifica se o executável empacotado com PyInstaller consegue baixar um modelo Whisper e transcrever um áudio de exemplo.
-
+  </Shots>
 ---

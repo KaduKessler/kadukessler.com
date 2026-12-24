@@ -22,49 +22,54 @@ coverAlt:
 archived: true
 draft: false
 contentEn: |
-  ## Context
+  The card is an image stored in the repository, with no server. The text drawing has to stay aligned on every visitor’s computer.
 
-  Profile card generators usually run as a hosted service. I wanted an alternative with no server: a card that lives in my own repository as a plain file, in the look of a terminal.
+  <Path title="The path of a card">
+  <Step title="Two files go in">
 
-  ## What I built
+  One command reads a JSON file with the data and a text file with the drawing.
 
-  - Static SVG output: nothing to host, no API key and no analytics, and the card lives in the repository
-  - One card per color mode, light and dark, picked automatically by GitHub
-  - 20 built-in color themes, such as Dracula, Nord, Tokyo Night and Catppuccin, plus custom color overrides
-  - Any text file as ASCII art, with spaces preserved
-  - Strict config validation with clear limits for headings, groups and fields
-  - Values escaped for XML, long text wrapped, and a title and description on each SVG for accessibility
-  - Zero dependencies: native TypeScript on Node.js, with a subset of the Fira Code font embedded in every SVG
-  - README in English, Portuguese and Spanish, and CI on GitHub Actions
+  </Step>
+  <Step title="Text becomes an image">
 
-  ## Focus
+  The drawing only lines up if every letter has the same width. So each SVG carries a subset of the Fira Code font, which accounts for about 62 of the file’s 67 KB. The drawing accepts ASCII only. In the data, emoji and alphabets outside the subset use the system font. [Code](https://github.com/KaduKessler/ProfileTTY/blob/3539c37/src/card.ts#L61-L67)
 
-  A small tool that does one thing and stays safe: your data never leaves your machine, the output cannot break out of its markup and there is nothing to install.
+  </Step>
+  <Step title="Two cards come out">
 
-  ## Note
+  One is light, and the other is dark. GitHub shows the one that matches the visitor’s theme.
 
-  Open source under the MIT license.
+  </Step>
+  <Step title="The profile receives only the images">
+
+  The command also creates a README, which would replace the person’s own. The automation generates everything in a temporary folder and copies only the two SVGs. [Code](https://github.com/KaduKessler/ProfileTTY/blob/3539c37/action.yml#L29-L33)
+
+  </Step>
+  </Path>
+
 contentPt: |
-  ## Contexto
+  O cartão é uma imagem guardada no repositório, sem servidor. O desenho em texto precisa ficar alinhado no computador de quem visita.
 
-  Geradores de card de perfil costumam rodar como serviço hospedado. Eu queria uma alternativa sem servidor: um card que vive no meu próprio repositório como um arquivo simples, com a aparência de um terminal.
+  <Path title="O caminho de um cartão">
+  <Step title="Dois arquivos entram">
 
-  ## O que construí
+  Um comando lê um JSON com os dados e um arquivo de texto com o desenho.
 
-  - Saída em SVG estático: nada para hospedar, sem chave de API e sem analytics, e o card fica no repositório
-  - Um card por modo de cor, claro e escuro, escolhido automaticamente pelo GitHub
-  - 20 temas de cor prontos, como Dracula, Nord, Tokyo Night e Catppuccin, além de sobrescrita de cores
-  - Qualquer arquivo de texto como arte ASCII, preservando os espaços
-  - Validação rigorosa da configuração, com limites claros para título, grupos e campos
-  - Valores escapados para XML, texto longo quebrado em linhas, e título e descrição em cada SVG para acessibilidade
-  - Zero dependências: TypeScript nativo no Node.js, com um subconjunto da fonte Fira Code embutido em cada SVG
-  - README em inglês, português e espanhol, e CI no GitHub Actions
+  </Step>
+  <Step title="O texto vira imagem">
 
-  ## Foco
+  O desenho só fica alinhado se todas as letras tiverem a mesma largura. Por isso, cada SVG leva um recorte da fonte Fira Code, que responde por cerca de 62 dos 67 KB do arquivo. O desenho aceita só ASCII. Nos dados, emojis e alfabetos fora do recorte usam a fonte do sistema. [Código](https://github.com/KaduKessler/ProfileTTY/blob/3539c37/src/card.ts#L61-L67)
 
-  Uma ferramenta pequena que faz uma coisa e se mantém segura: seus dados nunca saem da sua máquina, a saída não escapa do próprio markup e não há nada para instalar.
+  </Step>
+  <Step title="Saem dois cartões">
 
-  ## Nota
+  Um é claro, e o outro, escuro. O GitHub mostra o que combina com o tema de quem visita.
 
-  Open source sob a licença MIT.
+  </Step>
+  <Step title="O perfil recebe só as imagens">
+
+  O comando também cria um README, que substituiria o da pessoa. A automação gera tudo em uma pasta temporária e copia só os dois SVGs. [Código](https://github.com/KaduKessler/ProfileTTY/blob/3539c37/action.yml#L29-L33)
+
+  </Step>
+  </Path>
 ---

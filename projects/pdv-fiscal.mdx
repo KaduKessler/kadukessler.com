@@ -13,7 +13,7 @@ cardSummary:
   pt: "PDV de restaurante, com emissão de NFC-e em uso diário em produção."
 periodStart: "07.2026"
 status: "private"
-stack: ["Vue 3", "Vite", "Pinia", "Supabase", "Supabase Edge Functions", "Deno", "Cloudflare Workers", "FocusNFe", "SEFAZ/NFC-e"]
+stack: ["Vue", "JavaScript", "PostgreSQL", "NFC-e"]
 cover: "/images/projects/pario-pdv-cover.webp"
 coverAlt:
   en: "Parió PDV delivery kanban with pending orders and a charge button, amounts masked"
@@ -41,64 +41,66 @@ delivers:
     - "Cancelamento dentro dos 30 minutos legais, pelo próprio sistema"
 draft: false
 contentEn: |
-  ### One receipt per charge
+  The receipt has to show the items the customer paid for. And its status has to stay right even when SEFAZ, the tax authority, refuses to issue or cancel it.
 
-  A bill can be split, and each charge issues its own receipt with only the items paid in it. If the receipt looked at the whole order, a retry or a partial payment could get mixed up with the previous one.
+  <Path title="The path of a receipt">
+  <Step title="The cashier takes the payment">
 
-  Issuing runs on Supabase Edge Functions, so the tax credentials never reach the browser.
+  A bill can be split into several charges. Each one issues its own receipt, with only the items paid in it. If the receipt looked at the whole order, one charge would carry items from another.
 
-  **In exchange:** when a charge arrives incomplete, the server refuses to issue the receipt instead of guessing what is missing.
+  </Step>
+  <Step title="The server builds the receipt">
 
-  ### When in doubt, the receipt waits
+  It starts from what was saved, not from what is on the screen. A discount on the charge is split among the items in whole cents, because the sum has to match the total. R$ 1.00 across three equal items becomes R$ 0.33, R$ 0.33 and R$ 0.34.
 
-  A product with no tax classification does not get a default code, because a dish made in the kitchen could go out as a resale item. The cashier sees the reason right away.
+  </Step>
+  <Step title="SEFAZ answers">
 
-  **In exchange:** the product record has to be completed first, and the receipt stays pending until then.
+  Each answer becomes a new record, and none is overwritten. If the receipt is refused, the reason stays in the receipts panel. Once it is corrected, an administrator sends it again from there.
 
-  ### The original record never changes
+  </Step>
+  <Step title="A cancellation can be refused too">
 
-  Every attempt to issue or cancel creates a new record, accepted or not. A refusal does not vanish, and the original receipt stays intact for checking. In the finance area, each sale keeps the receipt’s PDF, XML and access key together.
+  In that case, the receipt is still valid. If the system looked only at the latest record, the refusal would hide a valid receipt. That is why the status is worked out from the history: a receipt only stops being valid with an accepted cancellation.
 
-  **In exchange:** the list has to tell attempts from outcomes. A refused cancellation must not hide a receipt that is still valid.
+  </Step>
+  </Path>
 
-  <CaseFlow
-    caption="The path of a receipt, from charge to outcome"
-    paths={[
-      ["When it goes through", "The server checks the items and the payment", "SEFAZ, the tax authority, authorizes it", "The customer gets the receipt with a QR code"],
-      ["When something is refused", "The cashier sees the reason", "The receipt joins the pending list", "Once corrected, it is issued again"],
-    ]}
-  />
+  <Shots>
 
   ![Quick order screen: top sellers, menu and one-tap checkout. Amounts are masked](/images/projects/pario-pdv-pedido-rapido.webp)
 
+  </Shots>
+
 contentPt: |
-  ### Uma nota por cobrança
+  A nota precisa mostrar os itens que o cliente pagou. E a situação dela precisa continuar correta mesmo quando a SEFAZ recusa uma emissão ou um cancelamento.
 
-  A conta pode ser dividida, e cada cobrança gera a própria nota, só com os itens pagos nela. Se a nota olhasse para o pedido inteiro, uma nova tentativa ou um pagamento parcial poderia se misturar com o anterior.
+  <Path title="O caminho de uma nota">
+  <Step title="O caixa cobra">
 
-  A emissão roda em Supabase Edge Functions, então as credenciais fiscais não chegam ao navegador.
+  Uma conta pode ser dividida em várias cobranças. Cada uma gera a própria nota, só com os itens pagos nela. Se a nota olhasse para o pedido inteiro, a de uma cobrança levaria itens da outra.
 
-  **Em troca:** se a cobrança chega incompleta, o servidor recusa a emissão em vez de deduzir o que falta.
+  </Step>
+  <Step title="O servidor monta a nota">
 
-  ### Na dúvida, a nota espera
+  Ele parte do que foi gravado, não do que está na tela. Se houver desconto na cobrança, ele é dividido entre os itens em centavos inteiros, porque a soma precisa bater com o total. R$ 1,00 em três itens iguais vira R$ 0,33, R$ 0,33 e R$ 0,34.
 
-  Um produto sem classificação fiscal não recebe um código padrão, porque um prato feito na cozinha poderia sair como revenda. O caixa vê o motivo na hora.
+  </Step>
+  <Step title="A SEFAZ responde">
 
-  **Em troca:** o cadastro precisa ser completado antes, e a nota fica pendente até lá.
+  Cada resposta vira um registro novo, e nenhum é sobrescrito. Se a nota for recusada, o motivo fica no painel de notas. Depois de corrigir, a administração a envia de novo por lá.
 
-  ### O registro original não muda
+  </Step>
+  <Step title="Um cancelamento também pode ser recusado">
 
-  Cada tentativa de emitir ou cancelar cria um registro novo, aceita ou não. Uma recusa não some, e a nota original continua intacta para conferência. No financeiro, cada venda reúne o PDF, o XML e a chave de acesso da nota.
+  Nesse caso, a nota continua valendo. Se o sistema olhasse só para o último registro, a recusa esconderia uma nota válida. Por isso, a situação da nota é calculada pelo histórico: ela só deixa de valer com um cancelamento aceito.
 
-  **Em troca:** a lista precisa separar tentativa de resultado. Um cancelamento recusado não pode esconder uma nota que ainda vale.
+  </Step>
+  </Path>
 
-  <CaseFlow
-    caption="O caminho da nota, da cobrança ao resultado"
-    paths={[
-      ["Quando dá certo", "O servidor confere os itens e o pagamento", "A SEFAZ autoriza", "O cliente recebe a nota com QR code"],
-      ["Quando algo é recusado", "O motivo aparece para o caixa", "A nota entra na lista de pendentes", "Depois da correção, é emitida de novo"],
-    ]}
-  />
+  <Shots>
 
   ![Tela rápida de pedido: mais pedidos, cardápio e cobrança em um toque. Valores ocultados](/images/projects/pario-pdv-pedido-rapido.webp)
+
+  </Shots>
 ---

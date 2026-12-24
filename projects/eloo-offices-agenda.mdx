@@ -38,37 +38,72 @@ delivers:
     - "Quem já pagou e quem falta, com relatórios pra exportar"
 draft: false
 contentEn: |
-  ### Check and save in one step
+  A weekly booking takes up many dates. None of them can clash with someone else’s, not even months from now.
 
-  The search for clashes and the saving of the booking happen in the same PostgreSQL transaction, at the strictest isolation level (`Serializable`). If two requests compete for the same slot at the same time, the database accepts only one.
+  <Path title="The path of a booking">
+  <Step title="The repetition becomes a rule">
 
-  **In exchange:** whoever loses the race has to send the request again.
+  A weekly booking takes one row in the database, with its repetition rule (RRULE). The dates are worked out when the system needs them.
 
-  ### A series is one rule, not hundreds of bookings
+  </Step>
+  <Step title="Every date is checked">
 
-  A weekly booking takes one row in the database, with its repetition rule (RRULE). The system works out the dates when it needs them. Whatever changes on a single day, such as a cancellation or a payment, is stored separately.
+  The system compares start and end, not just the start. Against a series from 9 to 11 a.m., a request from 10 a.m. to noon is refused, and one from 11 a.m. to noon is accepted. A series with no end date is checked up to five years ahead.
 
-  **In exchange:** a series with no end date is only checked for clashes up to five years ahead.
+  </Step>
+  <Step title="Checking and saving are one step">
+
+  If two requests arrived together, both could find the slot free. The search and the save share one PostgreSQL transaction, at the `Serializable` isolation level: the database accepts one, and the other has to be sent again.
+
+  </Step>
+  <Step title="One day changes, the series doesn’t">
+
+  Canceling a single date is stored separately. Its slot is freed, and the rule still applies to the others.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Weekly calendar with sample data: confirmed and pending bookings and a recurring reservation](/images/projects/eloo-offices-agenda-calendario.webp)
   ![Day panel with sample data: booking in progress, today's schedule and space occupancy](/images/projects/eloo-offices-agenda-painel.webp)
   ![Booking list by day with sample data: status and payment, values hidden](/images/projects/eloo-offices-agenda-agendamentos.webp)
   ![Monthly plans with sample data: each client's payment status, values hidden](/images/projects/eloo-offices-agenda-mensalidades.webp)
+
+  </Shots>
+
 contentPt: |
-  ### Conferir e gravar de uma vez
+  Uma reserva semanal ocupa muitas datas. Nenhuma delas pode bater com a de outra pessoa, nem daqui a meses.
 
-  A busca por conflito e a gravação da reserva acontecem na mesma transação do PostgreSQL, no nível de isolamento mais rígido (`Serializable`). Se dois pedidos disputam o mesmo horário ao mesmo tempo, o banco aceita só um.
+  <Path title="O caminho de uma reserva">
+  <Step title="A repetição vira uma regra">
 
-  **Em troca:** quem perde a disputa precisa refazer o pedido.
+  Uma reserva semanal ocupa uma linha no banco, com a regra de repetição (RRULE). As datas são calculadas quando o sistema precisa delas.
 
-  ### A série é uma regra, não centenas de reservas
+  </Step>
+  <Step title="Cada data é conferida">
 
-  Uma reserva semanal ocupa uma linha no banco, com a regra de repetição (RRULE). O sistema calcula as datas quando precisa delas. O que muda em um dia só, como um cancelamento ou um pagamento, fica guardado à parte.
+  O sistema compara início e fim, não só o começo. Contra uma série das 9h às 11h, um pedido das 10h às 12h é recusado, e um das 11h às 12h é aceito. Uma série sem data de fim é conferida até cinco anos à frente.
 
-  **Em troca:** uma série sem data de fim só tem os conflitos conferidos até cinco anos à frente.
+  </Step>
+  <Step title="Conferir e gravar é um passo só">
+
+  Se dois pedidos chegassem juntos, os dois poderiam encontrar o horário livre. A busca e a gravação ficam na mesma transação do PostgreSQL, no isolamento `Serializable`: o banco aceita um, e o outro precisa ser reenviado.
+
+  </Step>
+  <Step title="Um dia muda, a série não">
+
+  O cancelamento de uma data fica guardado à parte. O horário dela é liberado, e a regra continua valendo para as outras.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Calendário semanal com dados de exemplo: reservas confirmadas, pendentes e uma reserva recorrente](/images/projects/eloo-offices-agenda-calendario.webp)
   ![Painel do dia com dados de exemplo: reserva em andamento, agenda de hoje e ocupação dos espaços](/images/projects/eloo-offices-agenda-painel.webp)
   ![Lista de agendamentos por dia com dados de exemplo: status e pagamento, valores ocultos](/images/projects/eloo-offices-agenda-agendamentos.webp)
   ![Planos mensais com dados de exemplo: situação de pagamento de cada cliente, valores ocultos](/images/projects/eloo-offices-agenda-mensalidades.webp)
+
+  </Shots>
 ---

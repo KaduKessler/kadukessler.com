@@ -12,7 +12,9 @@ const CLOSING = -1.7;
 /** Everything on one timeline, all of the same length: played backwards from any
  * point, the text and the space go back along the way they came. */
 function unfold(box: HTMLElement) {
-	const text = box.firstElementChild?.children ?? [];
+	const text = Array.from(box.firstElementChild?.children ?? []).flatMap(
+		(block) => (block.matches("ol") ? [...block.children] : block),
+	);
 	return [
 		box.animate(
 			{ height: ["0px", `${box.offsetHeight}px`], overflow: ["clip", "clip"] },
@@ -23,7 +25,7 @@ function unfold(box: HTMLElement) {
 				fill: "both",
 			},
 		),
-		...Array.from(text, (block, i) => {
+		...text.map((block, i) => {
 			const delay = STEP * Math.min(i, LAST);
 			return block.animate(
 				{ opacity: [0, 1], translate: ["0 -14px", "0 0"] },

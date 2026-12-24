@@ -39,37 +39,66 @@ delivers:
     - "Excluir a conta apaga todos os dados"
 draft: false
 contentEn: |
-  ## Context
+  People give the store a code, not a profile. It has to carry only the measurements and keep working when they change.
 
-  Built for the DevOps na Prática and Disciplina Integradora de Desenvolvimento de Projetos courses at PUCRS. The idea: a consumer registers their body measurements once and gets a code instead of re-entering sizes on every online store.
+  <Path title="The path of the code">
+  <Step title="The person saves the measurements">
 
-  ## What I built
+  The API creates a code and ties it to the account, not to the measurements. Each account has a single code. That is what lets the numbers change without changing the code.
 
-  - NestJS API that lets partner stores look up measurements using a customer access code
-  - React frontend to register, edit, and delete measurements, plus account deletion with full data removal
-  - A `/loja` route simulating a partner store consuming the public API to auto-fill a product's recommended size
-  - Automated releases and a public service status page
+  </Step>
+  <Step title="The store looks up the code">
+
+  The response has only the six measurements, with no name or email. The API doesn’t suggest a size either, because each store has its own chart. In the sample store, the page itself works it out from the chest measurement. [Code](https://github.com/KaduKessler/medidas-pessoais/blob/20118a0b8dd54255096658e4b2758a227208ff8e/backend/src/codigo-acesso/codigo-acesso.service.ts#L54-L67)
+
+  </Step>
+  <Step title="The measurements change, the code doesn’t">
+
+  A correction shows up in the next lookup. If the person deletes the measurements, the code stops responding. If they register again, the same code works again, including for stores that already had it. [Automated test](https://github.com/KaduKessler/medidas-pessoais/blob/20118a0b8dd54255096658e4b2758a227208ff8e/backend/src/codigo-acesso/codigo-acesso.service.spec.ts#L54-L88)
+
+  </Step>
+  <Step title="Deleting the account ends everything">
+
+  The measurements and the code are erased with it.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Partner store simulation route, querying a measurement code](/images/projects/medidas-pessoais-loja.webp)
 
-  ## Focus
+  </Shots>
 
-  Treat it like a real product, not just a course deliverable: CI, API docs, a status page, and LGPD-compliant account deletion.
 contentPt: |
-  ## Contexto
+  A pessoa entrega um código à loja, não um cadastro. Ele precisa levar só as medidas e continuar valendo quando elas mudam.
 
-  Construído pras disciplinas de DevOps na Prática e Disciplina Integradora de Desenvolvimento de Projetos na PUCRS. A ideia: o consumidor cadastra as medidas uma vez e recebe um código em vez de preencher tamanho em cada loja online.
+  <Path title="O caminho do código">
+  <Step title="A pessoa grava as medidas">
 
-  ## O que construí
+  A API cria um código e o liga à conta, não às medidas. Cada conta tem um só código. É isso que permite trocar os números sem trocar o código.
 
-  - API em NestJS para lojas parceiras consultarem medidas com o código de acesso do cliente
-  - Frontend em React pra cadastrar, editar e excluir medidas, incluindo exclusão de conta com remoção completa dos dados
-  - Rota `/loja` simulando uma loja parceira consumindo a API pública pra preencher automaticamente o tamanho recomendado de um produto
-  - Publicação automatizada e página pública de disponibilidade do serviço
+  </Step>
+  <Step title="A loja consulta o código">
+
+  A resposta traz só as seis medidas, sem nome nem e-mail. A API também não sugere tamanho, porque cada loja tem a sua tabela. Na loja de exemplo, o cálculo é feito na própria página, pelo tórax. [Código](https://github.com/KaduKessler/medidas-pessoais/blob/20118a0b8dd54255096658e4b2758a227208ff8e/backend/src/codigo-acesso/codigo-acesso.service.ts#L54-L67)
+
+  </Step>
+  <Step title="As medidas mudam, o código não">
+
+  Uma correção aparece na consulta seguinte. Se a pessoa excluir as medidas, o código para de responder. Se cadastrar de novo, o mesmo código volta a valer, inclusive para as lojas que já o tinham. [Teste automático](https://github.com/KaduKessler/medidas-pessoais/blob/20118a0b8dd54255096658e4b2758a227208ff8e/backend/src/codigo-acesso/codigo-acesso.service.spec.ts#L54-L88)
+
+  </Step>
+  <Step title="Excluir a conta encerra tudo">
+
+  As medidas e o código são apagados com ela.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Simulação de loja parceira consultando um código de medidas](/images/projects/medidas-pessoais-loja.webp)
 
-  ## Foco
-
-  Tratar como produto de verdade, não só entrega de disciplina: CI, documentação de API, página de status e exclusão de conta alinhada à LGPD.
+  </Shots>
 ---

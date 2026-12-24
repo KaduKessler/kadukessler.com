@@ -28,39 +28,60 @@ logoAlt:
 archived: true
 draft: false
 contentEn: |
-  ## Context
+  13 pages and 40 fictional products, with no back end or build. Whatever repeats has to live in one place.
 
-  Built for the Web Systems Fundamentals course at PUCRS: a fictional pet shop site covering products, services, and pet registration for a friendly, complete experience.
+  <Path title="How a page comes together">
+  <Step title="The menu and the footer are loaded">
 
-  ## What I built
+  Each one lives in a file, fetched with `fetch()` by every page. One change applies to all 13.
 
-  - Product catalog and service booking pages with Bootstrap for layout and responsiveness
-  - Vanilla JavaScript for interactive components and dynamic content loaded via `fetch()`
+  </Step>
+  <Step title="The products come from a JSON file">
+
+  A single script serves every category and shows only the products of the open page.
+
+  </Step>
+  <Step title="The filters come from the products">
+
+  The options used to be written by hand in each category. Now the script creates one option for each value it finds, without repeats. A new size in the JSON file shows up in the filter by itself. A new attribute, such as color, still requires changing the script and the HTML. [Code](https://github.com/KaduKessler/PUCRS-FSW-PetShop/blob/50f6e4f2ab2111118e2bc0856d2013306f628b22/js/produtos.js#L109-L124)
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Product catalog with filters by size, age, and weight](/images/projects/amigopet-produtos.webp)
   ![Cart with quantity controls, coupon field, and order summary](/images/projects/amigopet-carrinho.webp)
-
   ![Services page: grooming, vet consultation, and boarding](/images/projects/amigopet-servicos.webp)
 
-  ## Focus
+  </Shots>
 
-  Cover the full customer journey for a pet shop: buy products, book a service, register a pet.
 contentPt: |
-  ## Contexto
+  São 13 páginas e 40 produtos fictícios, sem back-end nem build. O que se repete precisa ficar em um lugar só.
 
-  Feito pra disciplina de Fundamentos de Sistemas Web na PUCRS: um site de petshop fictício cobrindo produtos, serviços e cadastro de pets, com experiência amigável e completa.
+  <Path title="Como uma página se monta">
+  <Step title="O menu e o rodapé são carregados">
 
-  ## O que construí
+  Cada um fica em um arquivo, buscado com `fetch()` por todas as páginas. Uma mudança vale para as 13.
 
-  - Páginas de catálogo de produtos e agendamento de serviços, com Bootstrap pro layout e responsividade
-  - JavaScript puro pros componentes interativos e conteúdo dinâmico carregado via `fetch()`
+  </Step>
+  <Step title="Os produtos vêm de um JSON">
+
+  Um único script atende todas as categorias e mostra só os produtos da página aberta.
+
+  </Step>
+  <Step title="Os filtros nascem dos produtos">
+
+  Antes, as opções eram escritas à mão em cada categoria. Agora o script cria uma opção para cada valor que encontra, sem repetir. Um tamanho novo no JSON aparece no filtro sozinho. Um atributo novo, como cor, ainda exige mudar o script e o HTML. [Código](https://github.com/KaduKessler/PUCRS-FSW-PetShop/blob/50f6e4f2ab2111118e2bc0856d2013306f628b22/js/produtos.js#L109-L124)
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Catálogo de produtos com filtros por tamanho, idade e peso](/images/projects/amigopet-produtos.webp)
   ![Carrinho com controle de quantidade, campo de cupom e resumo do pedido](/images/projects/amigopet-carrinho.webp)
-
   ![Página de serviços: banho e tosa, consulta veterinária e hospedagem](/images/projects/amigopet-servicos.webp)
 
-  ## Foco
-
-  Cobrir a jornada completa do cliente de um petshop: comprar produtos, agendar um serviço, cadastrar um pet.
+  </Shots>
 ---

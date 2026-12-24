@@ -20,7 +20,7 @@ import { Monogram } from "@/components/ui/monogram";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import type { Project, ProjectMeta } from "@/lib/projects";
 import { CaseDetails } from "./case-details";
-import { CaseFlow } from "./case-flow";
+import { Change, Path, Step } from "./case-path";
 import type { Case, Shot } from "./cases/types";
 import { useCopy } from "./copy";
 import { demos } from "./demos";
@@ -46,7 +46,7 @@ const ProjectLightbox = lazy(() =>
 );
 
 /** The screenshots are already on the page, beside the text they explain. */
-const inDetails = { img: () => null, CaseFlow };
+const inDetails = { Shots: () => null, Path, Step, Change };
 
 const SECTIONS = ["problema", "feito", "resultado"];
 
@@ -311,12 +311,12 @@ export function CaseStudy({
 				</section>
 
 				<CaseDetails title={l("Detalhes técnicos", "Technical details")}>
-					<div className="prose prose-neutral dark:prose-invert max-w-none">
-						<p>
-							<strong>{l("Tecnologias", "Technologies")}:</strong>{" "}
-							{p.stack.join(", ")}.
-						</p>
+					<div className="case-tech">
 						<MDXContent code={p.content} components={inDetails} />
+						<p>
+							{l("Feito com", "Built with")}{" "}
+							{new Intl.ListFormat(l("pt-BR", "en-US")).format(p.stack)}.
+						</p>
 					</div>
 				</CaseDetails>
 

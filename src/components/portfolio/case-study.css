@@ -258,7 +258,7 @@ html[data-portfolio-motion] .case-sections button {
 	:is(
 		.case-chapter figure > button,
 		.case-next,
-		.case-details summary,
+		.case-details :is(summary, a),
 		.case-links a,
 		.nota > button,
 		.case-sections button
@@ -361,65 +361,131 @@ html[data-portfolio-motion] .case-sections button {
 .case-details[open]:not([data-closing]) summary svg {
 	rotate: 180deg;
 }
-.case-details .prose {
-	max-width: 760px;
+.case-tech {
 	padding-bottom: 32px;
 	font-size: 15px;
+	line-height: 1.75;
+	color: color-mix(in srgb, var(--foreground) 85%, var(--background));
 }
-.case-details .prose :is(h2, h3) {
-	margin-top: 1.6em;
-	font-size: 17px;
-	letter-spacing: -0.02em;
+.case-tech > p:first-child {
+	max-width: 44rem;
+	font-size: 20px;
+	line-height: 1.5;
+	color: var(--foreground);
+	text-wrap: pretty;
 }
-.case-details .prose > :first-child {
-	margin-top: 0;
+.case-tech > p:nth-child(2) {
+	max-width: 44rem;
+	margin-top: 16px;
 }
-/* O plugin de texto põe crases em volta do código. */
-.case-details .prose code::before,
-.case-details .prose code::after {
-	content: none;
+.case-tech > p:last-child {
+	max-width: none;
+	margin-top: 36px;
+	padding-top: 20px;
+	border-top: 1px solid var(--border);
+	color: var(--muted-foreground);
 }
-.case-details .prose p:empty {
-	display: none;
+.case-tech h3 {
+	margin-block: 36px 20px;
+	font-weight: 500;
+	color: var(--muted-foreground);
 }
-.case-flow {
-	margin-block: 0 8px;
-	padding: 20px;
-	border: 1px solid var(--border);
-	border-radius: 14px;
-	background: var(--card);
-	font-size: 14px;
-	line-height: 1.4;
+.case-tech ol {
+	counter-reset: step;
 }
-.case-flow strong {
-	font-weight: 600;
-}
-.case-flow ol {
-	display: grid;
-	margin-block: 10px 20px;
-	grid-auto-columns: minmax(0, 1fr);
-	grid-auto-flow: column;
-	gap: 28px;
-}
-.case-flow li {
+.case-tech li {
 	position: relative;
-	display: flex;
+	counter-increment: step;
+	padding: 0 0 32px 48px;
 }
-.case-flow li span {
-	flex: 1;
-	padding: 10px 12px;
-	border-radius: 9px;
-	background: color-mix(in srgb, var(--tint) 13%, var(--card));
+.case-tech li:last-child {
+	padding-bottom: 0;
 }
-.case-flow li svg {
+.case-tech li::before {
+	content: counter(step);
 	position: absolute;
-	top: calc(50% - 8px);
-	left: -22px;
-	color: var(--muted-foreground);
+	top: 0;
+	left: 0;
+	display: grid;
+	width: 30px;
+	height: 30px;
+	place-items: center;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--tint) 16%, var(--card));
+	color: var(--foreground);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
 }
-.case-flow figcaption {
+/* The line that joins one number to the next. */
+.case-tech li:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 36px;
+	bottom: 6px;
+	left: 14px;
+	width: 2px;
+	background: var(--border);
+}
+.case-tech h4 {
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.45;
+	color: var(--foreground);
+	padding-top: 3px;
+	text-wrap: balance;
+}
+.case-tech li p {
+	margin-top: 4px;
+	overflow-wrap: break-word;
+}
+.case-tech a {
+	font-weight: 500;
+	color: var(--foreground);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.case-tech code {
+	font-size: 0.875em;
+	font-weight: 600;
+	color: var(--foreground);
+}
+.case-tech .case-change {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 8px;
+	margin-top: 12px;
 	color: var(--muted-foreground);
-	font-size: 13px;
+	font-size: 17px;
+	font-variant-numeric: tabular-nums;
+}
+.case-change svg {
+	align-self: center;
+}
+.case-change strong {
+	color: var(--foreground);
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+.case-change small {
+	flex-basis: 100%;
+	font-size: 14px;
+	line-height: 1.45;
+}
+@media (min-width: 901px) {
+	.case-tech li {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		gap: 0 48px;
+	}
+	.case-tech li p:first-child {
+		margin-top: 0;
+	}
 }
 .case-details:not([open]) summary svg {
 	color: var(--muted-foreground);
@@ -648,18 +714,6 @@ html[data-portfolio-motion] .case-sections button {
 	}
 	.case-sections {
 		margin-left: 0;
-	}
-	.case-flow {
-		padding: 16px;
-	}
-	.case-flow ol {
-		grid-auto-flow: row;
-		gap: 24px;
-	}
-	.case-flow li svg {
-		top: -20px;
-		left: calc(50% - 8px);
-		rotate: 90deg;
 	}
 	.case-sections button {
 		padding-inline: 8px;

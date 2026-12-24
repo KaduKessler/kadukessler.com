@@ -38,55 +38,58 @@ delivers:
     - "Avisa quando desconto ou parcelamento passam do permitido e exporta o cálculo em PDF"
 draft: false
 contentEn: |
-  ## Context
+  Everything happens in the browser, with no sign-up. The OAB/RS fee table, with 787 services, can’t weigh the page down, and a fee far from it can’t go unnoticed.
 
-  Built for the Entrepreneurship and Solution Modeling course: validate a product idea end to end, from business model to a working MVP. The tool starts from the official reference table to help lawyers arrive at a price.
+  <Path title="The path of a calculation">
+  <Step title="The table arrives apart from the code">
 
-  ## What I built
+  The first version had 3 services written in the code. The 787 live in 30 JSON files, one per category. The calculator’s JavaScript barely changed: from 74.0 to 75.6 kB, on Jul 30, 2026. In exchange, search needs all 30 files, 151 KB uncompressed, right at the start.
 
-  - Search over the OAB/RS 2026 fee table: 787 services across 30 categories, loaded on demand
-  - Fee suggestion based on the table, adjusted by service complexity and default-risk factors
-  - Cash vs. installment comparison (compound interest, Tabela Price), with an alert when the effective installment rate exceeds the 1%/month ceiling recognized by the STJ
-  - Compliance alerts for fee undervaluation, steep discounts, or values disproportionate to the reference table, with justification required on critical alerts
-  - Optional second-degree (appeal) fee as a contingent add-on, shown separately from the first-degree total
-  - Mobile-first info tooltips explaining each calculation factor (modality, complexity, default risk)
-  - Full calculation breakdown (base value, adjustments, discount, installments) exportable as PDF
-  - Persistent local history (no backend), with editing and clearing
+  </Step>
+  <Step title="The fee is compared with the table">
+
+  The person enters a fee or applies the one in the table, and the calculation adds the complexity and risk adjustments. The result asks for a justification in three cases: below the minimum, more than 20% above it, or with a discount larger than 20% of the minimum. It is required to save the calculation, not to generate the PDF.
+
+  </Step>
+  <Step title="The result stays with the person">
+
+  The history keeps up to 50 calculations, only in that browser. Clearing the browser’s data erases it.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Calculation form: service search, modality, complexity, and default-risk factors](/images/projects/honorario-certo-form.webp)
   ![Calculation result: base value, cash vs. installment comparison, and PDF export options](/images/projects/honorario-certo-resultado.webp)
 
-  ## Focus
+  </Shots>
 
-  Ground pricing decisions in an official reference, in a flow fast enough for quick use on mobile, entirely client-side.
-
-  ## Note
-
-  Live at [honorarios.kadukessler.com](https://honorarios.kadukessler.com/). Repository is private.
 contentPt: |
-  ## Contexto
+  Tudo acontece no navegador, sem cadastro. A tabela da OAB/RS, com 787 serviços, não pode pesar na página, e um valor longe dela não pode passar despercebido.
 
-  Feito pra disciplina de Empreendimento e Modelagem de Soluções: validar uma ideia de produto de ponta a ponta, do modelo de negócio até um MVP funcional. A ferramenta parte da tabela de referência oficial para ajudar o advogado a chegar ao valor.
+  <Path title="O caminho de um cálculo">
+  <Step title="A tabela chega separada do código">
 
-  ## O que construí
+  A primeira versão tinha 3 serviços escritos no código. Os 787 ficam em 30 arquivos JSON, um por categoria. O JavaScript da calculadora quase não mudou: de 74,0 para 75,6 kB, em 30/07/2026. Em troca, a busca precisa dos 30 arquivos, 151 KB sem compressão, logo na abertura.
 
-  - Busca na Tabela OAB/RS 2026: 787 serviços em 30 categorias, carregados sob demanda
-  - Sugestão de honorário baseada na tabela, ajustada por complexidade do serviço e fatores de risco de inadimplência
-  - Comparação à vista vs. parcelado (juros compostos, Tabela Price), com alerta quando a taxa efetiva do parcelamento ultrapassa o teto de 1% ao mês reconhecido pelo STJ
-  - Alertas de conformidade pra aviltamento de honorários, desconto elevado ou valor desproporcional à tabela, com justificativa obrigatória nos alertas críticos
-  - Honorário de segundo grau (recurso) opcional, como adicional contingente, exibido separado do total de primeiro grau
-  - Tooltips de ajuda mobile-first explicando cada fator do cálculo (modalidade, complexidade, risco de inadimplência)
-  - Memória de cálculo completa (valor base, ajustes, desconto, parcelas) exportável em PDF
-  - Histórico local persistente (sem backend), com edição e limpeza
+  </Step>
+  <Step title="O valor é comparado com a tabela">
+
+  A pessoa informa um valor ou aplica o da tabela, e o cálculo soma os ajustes de complexidade e de risco. O resultado pede uma justificativa em três casos: abaixo do mínimo, mais de 20% acima dele ou com um desconto que passa de 20% do mínimo. Ela é exigida para salvar o cálculo, não para gerar o PDF.
+
+  </Step>
+  <Step title="O resultado fica com a pessoa">
+
+  O histórico guarda até 50 cálculos, só naquele navegador. Limpar os dados do navegador apaga o histórico.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Formulário de cálculo: busca de serviço, modalidade, complexidade e fatores de risco de inadimplência](/images/projects/honorario-certo-form.webp)
   ![Resultado do cálculo: valor base, comparação à vista vs. parcelado e opções de exportação em PDF](/images/projects/honorario-certo-resultado.webp)
 
-  ## Foco
-
-  Ancorar a decisão de preço numa referência oficial, num fluxo rápido o suficiente pro uso no celular, tudo no navegador.
-
-  ## Nota
-
-  No ar em [honorarios.kadukessler.com](https://honorarios.kadukessler.com/). Repositório é privado.
+  </Shots>
 ---

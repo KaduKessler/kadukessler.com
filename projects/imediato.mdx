@@ -37,47 +37,48 @@ delivers:
     - "Somente leitura: não tem como alterar nada por engano"
 draft: false
 contentEn: |
-  ## Context
+  The dashboard shows a server’s health on a phone. It can’t weigh on either of them.
 
-  I wanted to spot memory pressure and check service health from my phone without risking accidental changes.
+  <Path title="The path of a reading">
+  <Step title="A collector gathers the data">
 
-  ## What I built
+  The screen refreshes each kind of data at its own pace, from 15 seconds to 10 minutes. Except for logs, several open screens share the same reading.
 
-  - Overview that answers "is everything fine?" in seconds: six indicators and a list of what needs attention, computed on the spot
-  - Memory per container over 24 hours, with a warning when something grows like a leak, plus charts for memory, CPU and 30-day availability
-  - Container, service, network, security, storage, backup and site screens, and one page per project
-  - Logs with structured fields, a filter for server errors and a detail view that keeps the original level
-  - Disk map as a treemap with a hint of what each folder is and what could be freed
-  - Read-only access with sensitive information masked before display
-  - Installable as a PWA, mobile-first, and checked against extreme data so nothing scrolls sideways
+  </Step>
+  <Step title="The list shows only the start">
 
-  ## Focus
+  The page shows 100 items and a button to see more. The totals still count them all.
 
-  Safe by construction: it can only read, hides what it should not show and stays small enough to run beside the services it watches.
+  <Change from="5,199" to="2,208">elements on the page, with 300 sample containers, on Dec 1, 2026</Change>
 
-  ## Note
+  </Step>
+  <Step title="Live view depends on someone watching">
 
-  Screens use sample data, not the real infrastructure. Repository is private.
+  In Live mode, with the tab visible, the page asks only for new events, every 3 seconds. After 15 seconds with no requests, the tracking stops. What happens while the screen is closed doesn’t show up in this view.
+
+  </Step>
+  </Path>
+
 contentPt: |
-  ## Contexto
+  O painel mostra a saúde de um servidor pelo celular. Ele não pode pesar em nenhum dos dois.
 
-  Queria identificar problemas de memória e conferir a saúde dos serviços pelo celular sem correr o risco de alterar algo por engano.
+  <Path title="O caminho de uma leitura">
+  <Step title="Um coletor reúne os dados">
 
-  ## O que construí
+  A tela atualiza cada tipo de dado no próprio ritmo, de 15 segundos a 10 minutos. Exceto nos logs, várias telas abertas aproveitam a mesma leitura.
 
-  - Visão geral que responde "está tudo bem?" em segundos: seis indicadores e uma lista do que precisa de atenção, calculada na hora
-  - Memória por contêiner em 24 horas, com alerta quando algo cresce como vazamento, além de gráficos de memória, CPU e disponibilidade de 30 dias
-  - Telas de contêineres, serviços, rede, segurança, armazenamento, backups e sites, e uma página para cada projeto
-  - Logs com campos estruturados, filtro de erros do servidor e detalhe que preserva o nível original
-  - Mapa do disco em treemap, com uma dica do que é cada pasta e do que dá para liberar
-  - Acesso somente para leitura, com dados sensíveis ocultos antes da exibição
-  - Instalável como PWA, mobile first, e testado com dados extremos para nada rolar na horizontal
+  </Step>
+  <Step title="A lista mostra só o começo">
 
-  ## Foco
+  A página exibe 100 itens e um botão para ver mais. Os totais continuam contando todos.
 
-  Seguro por construção: só lê, esconde o que não deve mostrar e é pequeno o bastante para rodar ao lado dos serviços que observa.
+  <Change from="5.199" to="2.208">elementos na página, com 300 contêineres de exemplo, em 01/12/2026</Change>
 
-  ## Nota
+  </Step>
+  <Step title="O ao vivo depende de alguém na tela">
 
-  As telas usam dados de exemplo, não a infraestrutura real. Repositório é privado.
+  No modo Ao vivo, com a aba visível, a página pede só os eventos novos, a cada 3 segundos. Sem pedidos por 15 segundos, o acompanhamento para. O que acontece com a tela fechada não aparece nessa visão.
+
+  </Step>
+  </Path>
 ---

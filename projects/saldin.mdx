@@ -41,62 +41,68 @@ delivers:
     - "Cobra cada um por Pix, sem integração com banco"
 draft: false
 contentEn: |
-  ### Paying the card bill is not a new expense
+  The same expense can arrive through the chat, Telegram or the dashboard, and sometimes twice. The balance has to stay right in every case.
 
-  A card purchase already counts as an expense. Paying the bill only takes money out of the bank and reduces the debt. If it counted too, the report would show the same expense twice.
+  <Path title="The path of an expense">
+  <Step title="AI interprets, the server records">
 
-  **In exchange:** Saldin does not follow full double-entry bookkeeping.
+  Gemini reads the text, audio or photo and returns the expense details. It has no access to the database: the server is what checks the amount, picks the account and saves. If more than one account fits, the server asks which.
 
-  <CaseFlow
-    caption="Example with a R$ 100 card purchase"
-    paths={[
-      ["On purchase", "The card debt goes up R$ 100", "The month’s spending goes up R$ 100"],
-      ["On paying the bill", "The bank balance and the debt go down R$ 100", "The month’s spending stays the same"],
-    ]}
-  />
+  </Step>
+  <Step title="A repeated request doesn’t become another expense">
 
-  ### Statements are checked line by line
+  On the dashboard, the connection can drop after saving, and the person tries again. Each request carries a key. If it has already been used, the server returns the entry already created. In the automated test, five simultaneous requests create a single entry. The chat and Telegram don’t have this protection yet.
 
-  Blocking a repeated file was simpler, but it kept people from going back to a line they had skipped the first time. Now only lines already confirmed show up as duplicates.
+  </Step>
+  <Step title="The entry and the balance change together">
 
-  **In exchange:** the whole file is processed again on every upload.
+  All three paths reach the same balance engine, and everything is saved in a single PostgreSQL transaction. The account stays locked until the end, so two expenses at the same time don’t erase each other’s effect. The lock is `FOR NO KEY UPDATE`, because `FOR UPDATE` conflicts with the foreign key’s lock and can cause a deadlock. In exchange, writes to the same account wait in line.
 
-  ### The QR code is read on the device
+  </Step>
+  <Step title="Corrections use the same engine">
 
-  The QR code is read on the device itself, without sending the image to an external service. If the main reader fails, another takes over.
+  When an entry is edited or undone, the engine first removes its old effect from the balance. That way, a correction follows the same rule that created the entry.
 
-  **In exchange:** the app carries two readers.
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Bill-splitting screen: participants, items assigned per person, and Pix charges](/images/projects/saldin-split.webp)
   ![Chat logging a real expense through natural conversation, with an undo option](/images/projects/saldin-chat.webp)
 
+  </Shots>
+
 contentPt: |
-  ### Pagar a fatura não é um gasto novo
+  O mesmo gasto pode chegar pelo chat, pelo Telegram ou pelo painel, e às vezes duas vezes. O saldo precisa continuar certo em todos os casos.
 
-  A compra no cartão já conta como gasto. O pagamento da fatura só tira dinheiro do banco e reduz a dívida. Se também contasse, o relatório mostraria o mesmo gasto duas vezes.
+  <Path title="O caminho de um gasto">
+  <Step title="A IA interpreta, o servidor registra">
 
-  **Em troca:** o Saldin não segue a contabilidade de partidas dobradas completa.
+  O Gemini lê o texto, o áudio ou a foto e devolve os dados do gasto. Ele não acessa o banco: quem confere o valor, escolhe a conta e grava é o servidor. Se mais de uma conta servir, o servidor pergunta qual.
 
-  <CaseFlow
-    caption="Exemplo com uma compra de R$ 100 no cartão"
-    paths={[
-      ["Na compra", "A dívida do cartão sobe R$ 100", "O gasto do mês sobe R$ 100"],
-      ["No pagamento da fatura", "O saldo do banco e a dívida caem R$ 100", "O gasto do mês não muda"],
-    ]}
-  />
+  </Step>
+  <Step title="Um envio repetido não vira outro gasto">
 
-  ### O extrato é conferido linha por linha
+  No painel, a conexão pode cair depois de salvar, e a pessoa tenta de novo. Cada envio leva uma chave. Se ela já foi usada, o servidor devolve o lançamento já criado. No teste automático, cinco envios simultâneos criam um só lançamento. O chat e o Telegram ainda não têm essa proteção.
 
-  Bloquear um arquivo repetido era mais simples, mas impedia voltar a uma linha ignorada no primeiro envio. Agora só as linhas já confirmadas aparecem como duplicadas.
+  </Step>
+  <Step title="O lançamento e o saldo mudam juntos">
 
-  **Em troca:** o arquivo inteiro é processado de novo a cada envio.
+  Os três caminhos chegam ao mesmo motor de saldo, e tudo é gravado em uma única transação do PostgreSQL. A conta fica travada até o fim, para que dois gastos ao mesmo tempo não apaguem o efeito um do outro. A trava é `FOR NO KEY UPDATE`, porque `FOR UPDATE` conflita com a trava da chave estrangeira e pode causar deadlock. Em troca, gravações na mesma conta fazem fila.
 
-  ### O QR code é lido no aparelho
+  </Step>
+  <Step title="Corrigir usa o mesmo motor">
 
-  O QR code é lido no próprio aparelho, sem enviar a imagem para um serviço externo. Se o leitor principal falha, outro assume.
+  Ao editar ou desfazer, o motor primeiro retira do saldo o efeito antigo. Assim, uma correção segue a mesma regra que criou o lançamento.
 
-  **Em troca:** o aplicativo carrega dois leitores.
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Tela de divisão de conta: participantes, itens atribuídos por pessoa e cobranças via Pix](/images/projects/saldin-split.webp)
   ![Chat registrando um gasto real numa conversa natural, com opção de desfazer](/images/projects/saldin-chat.webp)
+
+  </Shots>
 ---

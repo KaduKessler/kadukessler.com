@@ -41,33 +41,68 @@ delivers:
     - "Abre na hora, mesmo no celular"
 draft: false
 contentEn: |
-  ### A chat instead of a form
+  The page exists to take people to WhatsApp. It has to open fast on a phone and stay out of the way.
 
-  Every booking button opens WhatsApp with the message already written. The number and the text live in a single file, so one change applies to the whole site.
+  <Path title="The path of a visit">
+  <Step title="The page arrives ready">
 
-  **In exchange:** the site does not show open slots. They are arranged in the chat.
+  Astro generates all the HTML at publish time, with the styles inside. The browser doesn’t wait for another file to start drawing. In exchange, the styles are not cached separately.
 
-  ### Almost everything ready before the visit
+  </Step>
+  <Step title="The first screen comes first">
 
-  Astro builds the whole page at publish time, with the styles already inside. JavaScript handles the menu and visit counting. Each photo comes in several sizes, and the browser downloads the one that fits the screen.
+  One variable font replaced three files. The main photo loads before the others, in one of three widths, depending on the screen. In the test of Aug 22, 2026, PageSpeed gave 100 in all four categories, on mobile and desktop.
 
-  **In exchange:** changing a text means publishing the site again.
+  </Step>
+  <Step title="The menu follows the reading">
+
+  It used to measure the position of the sections on every frame of the scroll. Now an `IntersectionObserver` tells when a section enters a band of the screen, and scrolling no longer waits for that work.
+
+  </Step>
+  <Step title="The button opens the conversation">
+
+  WhatsApp opens with the message written. The number and the text live in a single file, so no button is left with an old contact.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![About section: credentials and clinical approach](/images/projects/nutri-adelaine-sobre.webp)
   ![How the consultation works: format, duration, and service cities](/images/projects/nutri-adelaine-consulta.webp)
+
+  </Shots>
+
 contentPt: |
-  ### A conversa no lugar do formulário
+  A página existe para levar a pessoa até o WhatsApp. Ela precisa abrir rápido no celular e não atrapalhar esse caminho.
 
-  Todo botão de agendar abre o WhatsApp com a mensagem pronta. O número e o texto ficam em um arquivo só, então uma troca vale para o site inteiro.
+  <Path title="O caminho de uma visita">
+  <Step title="A página já chega pronta">
 
-  **Em troca:** o site não mostra horários livres. Eles são combinados na conversa.
+  O Astro gera o HTML inteiro na publicação, com os estilos dentro. O navegador não espera outro arquivo para começar a desenhar. Em troca, os estilos não ficam em cache separado.
 
-  ### Quase tudo pronto antes da visita
+  </Step>
+  <Step title="A primeira tela tem prioridade">
 
-  O Astro gera a página inteira na publicação, já com os estilos dentro. O JavaScript cuida do menu e da medição de visitas. Cada foto tem vários tamanhos, e o navegador baixa o que serve na tela.
+  Uma fonte variável substituiu três arquivos. A foto principal é carregada antes das outras, em uma de três larguras, conforme a tela. No teste de 22/08/2026, o PageSpeed deu 100 nas quatro categorias, no celular e no computador.
 
-  **Em troca:** mudar um texto exige publicar o site de novo.
+  </Step>
+  <Step title="O menu acompanha a leitura">
+
+  Antes, ele media a posição das seções a cada quadro da rolagem. Agora um `IntersectionObserver` avisa quando uma seção entra em uma faixa da tela, e a rolagem não espera mais por essa conta.
+
+  </Step>
+  <Step title="O botão abre a conversa">
+
+  O WhatsApp abre com a mensagem escrita. O número e o texto ficam em um único arquivo, para nenhum botão ficar com um contato antigo.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Seção sobre: credenciais e abordagem clínica](/images/projects/nutri-adelaine-sobre.webp)
   ![Como funciona a consulta: formato, duração e cidades atendidas](/images/projects/nutri-adelaine-consulta.webp)
+
+  </Shots>
 ---

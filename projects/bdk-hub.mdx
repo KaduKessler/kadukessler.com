@@ -37,64 +37,84 @@ delivers:
     - "Perfil de cada membro com horas em call, recordes e medalhas que sobem de nível"
 draft: false
 contentEn: |
-  ### Badges at two speeds
+  The community uses the Hub live. Opening a profile can’t take long, and releasing a new version can’t cut off whoever is streaming.
 
-  The bot marks who has been active, and every 2 minutes only those people are recalculated. Overnight, the full calculation checks everyone. In October 2026, a profile took about 20 ms and the full check about 8 s.
+  <Path title="From the big screen to the profile">
+  <Step title="The room streams">
 
-  **In exchange:** a badge can take up to 2 minutes to show up, and both paths must give the same result. A command compares the two.
+  Whoever is streaming sends the screen only to LiveKit, not to each viewer. LiveKit passes it on to the room. This video server is separate from the API and the bots.
 
-  <CaseFlow
-    caption="How badges reach the profile"
-    paths={[
-      ["During the day", "The bot marks who has been active", "Every 2 minutes, only those people are recalculated", "The profile shows the new badge"],
-      ["Overnight", "The whole history is read", "Everyone is recalculated", "Anything that differs is corrected"],
-    ]}
-  />
+  </Step>
+  <Step title="Activity is recorded">
 
-  ### The server checks quality too
+  Rooms record streams and attendance. On Discord, a bot saves messages and calls and marks who has been active. That mark decides who is recalculated during the day.
 
-  Video and audio go through LiveKit, which receives each screen once and distributes it to the room. At first, the 720p limit existed only on the site, with no guarantee from the server. Now the server checks, every minute, what each screen is really sending.
+  </Step>
+  <Step title="Badges are worked out ahead">
 
-  **In exchange:** the check is not instant. Someone over the limit can stay on air for up to a minute.
+  Every 2 minutes, only the people marked go through the calculation. Overnight, everyone is checked. Since the mark comes from the Discord bot, someone who only used the big screen may wait until then for a badge.
 
-  ### The newest format comes last
+  </Step>
+  <Step title="The profile only reads the result">
 
-  In automatic mode, H.264 and VP9 come before AV1, because older phones still struggle to play it. If the graphics card helps with none of them, VP8 is used, the lightest one for the processor.
+  Records used to be recalculated every time a profile opened. Now they are already saved.
 
-  **In exchange:** AV1 is only picked on its own when the card does not offer the other two.
+  <Change from="7 s" to="17 ms">to fetch the records, in October 2026</Change>
+
+  </Step>
+  <Step title="The video server waits for the stream to end">
+
+  The site, the API and the bots can be updated while video is live. Replacing the video server ends every stream, so that is a separate step: if video is live, it waits for the next release. If the new version doesn’t respond, the previous one is restored.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Room with two screens live and the broadcast, camera, people and room controls](/images/projects/bdk-hub-sala.webp)
   ![Member profile with role, stats, pinned badges and personal records](/images/projects/bdk-hub-perfil.webp)
   ![Minecraft page: server online, address to copy and how to join on Java and Bedrock](/images/projects/bdk-hub-minecraft.webp)
 
+  </Shots>
+
 contentPt: |
-  ### Medalhas em dois ritmos
+  A comunidade usa o Hub ao vivo. Abrir um perfil não pode demorar, e publicar uma versão nova não pode derrubar quem está transmitindo.
 
-  O bot marca quem teve atividade, e a cada 2 minutos só essas pessoas são recalculadas. De madrugada, o cálculo completo confere todo mundo. Em outubro de 2026, um perfil levava cerca de 20 ms, e a conferência completa, cerca de 8 s.
+  <Path title="Do Telão ao perfil">
+  <Step title="A sala transmite">
 
-  **Em troca:** a medalha pode demorar até 2 minutos para aparecer, e os dois caminhos precisam dar o mesmo resultado. Um comando compara os dois.
+  Quem transmite envia a tela só ao LiveKit, não a cada espectador. É ele que a distribui para a sala. Esse servidor de vídeo fica separado da API e dos bots.
 
-  <CaseFlow
-    caption="Como as medalhas chegam ao perfil"
-    paths={[
-      ["Durante o dia", "O bot marca quem teve atividade", "A cada 2 minutos, só essas pessoas são recalculadas", "O perfil mostra a medalha nova"],
-      ["De madrugada", "O histórico inteiro é lido", "Todas as pessoas são recalculadas", "O que estiver diferente é corrigido"],
-    ]}
-  />
+  </Step>
+  <Step title="A atividade é registrada">
 
-  ### O servidor também confere a qualidade
+  As salas registram transmissões e presença. No Discord, um bot grava mensagens e calls e marca quem teve atividade. Essa marca define quem é recalculado durante o dia.
 
-  Vídeo e áudio passam pelo LiveKit, que recebe cada tela uma vez e distribui para a sala. No começo, o limite de 720p existia só no site, sem garantia do servidor. Agora ele confere, a cada minuto, o que cada tela envia de fato.
+  </Step>
+  <Step title="As medalhas são calculadas antes">
 
-  **Em troca:** a conferência não é instantânea. Quem passa do limite pode ficar até um minuto no ar.
+  A cada 2 minutos, só quem foi marcado passa pelo cálculo. De madrugada, todas as pessoas são conferidas. Como a marca vem do bot do Discord, quem só usou o Telão pode esperar até lá pela medalha.
 
-  ### O formato mais novo fica por último
+  </Step>
+  <Step title="O perfil só lê o resultado">
 
-  No modo automático, H.264 e VP9 vêm antes do AV1, porque celulares mais antigos ainda não o reproduzem com folga. Se a placa de vídeo não ajuda em nenhum deles, entra o VP8, o mais leve para o processador.
+  Antes, os recordes eram calculados de novo a cada abertura. Agora já estão gravados.
 
-  **Em troca:** o AV1 só é escolhido sozinho quando a placa não oferece os outros dois.
+  <Change from="7 s" to="17 ms">para buscar os recordes, em outubro de 2026</Change>
+
+  </Step>
+  <Step title="O servidor de vídeo espera a transmissão acabar">
+
+  Site, API e bots podem ser atualizados com vídeo no ar. Trocar o servidor de vídeo encerra as transmissões, então essa troca é uma etapa separada: se há vídeo no ar, ela fica para a próxima publicação. Se a versão nova não responde, a anterior é restaurada.
+
+  </Step>
+  </Path>
+
+  <Shots>
 
   ![Sala com duas telas no ar e os controles de transmissão, câmera, pessoas e sala](/images/projects/bdk-hub-sala.webp)
   ![Perfil do membro com cargo, números, medalhas fixadas e recordes pessoais](/images/projects/bdk-hub-perfil.webp)
   ![Página de Minecraft: servidor no ar, endereço para copiar e como entrar pelo Java e pelo Bedrock](/images/projects/bdk-hub-minecraft.webp)
+
+  </Shots>
 ---

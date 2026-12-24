@@ -43,37 +43,58 @@ delivers:
     - "Cada pessoa usa a própria conta do Spotify, sem chave compartilhada"
 draft: false
 contentEn: |
-  ## Context
+  In a GitHub README, the widget is just an image. It doesn’t run JavaScript or fetch other files, so it has to leave the server ready on every request.
 
-  GitHub profile READMEs commonly embed a "now playing" Spotify widget, usually through an external service. I wanted a self-hosted version anyone could run for themselves, with multi-user support.
+  <Path title="The path of a request">
+  <Step title="The README asks for the image">
 
-  ## What I built
+  The `/widget` address responds with an SVG. It is sent with `Cache-Control: no-cache`, which requires checking with the server before reusing the image. That keeps the song from going stale, but brings more requests.
 
-  - **Backend**: Fastify API serving the public `/widget` SVG route and the admin panel's REST API, with SQLite + Prisma for storage
-  - **Admin SPA**: React + Vite panel to configure appearance (theme, background, scale, effects), manage users/roles, and generate the embed URL
-  - **Auth & RBAC**: password or GitHub OAuth login, with admin/user/viewer roles; each user stores their own Spotify credentials, no shared global API key
-  - Containerized installation with automatic setup
+  </Step>
+  <Step title="The server finds the song">
 
-  ![Live widget embed, showing whatever I'm currently playing on Spotify](https://spotify.kadukessler.com/widget?user=KaduKessler)
+  Calling Spotify on every request would be wasteful. The current song is kept for 3 seconds, and a fixed track, for 1 hour. Simultaneous requests for the current song wait for the same query instead of opening another. [Automated test](https://github.com/KaduKessler/Spotify-Widget/blob/20947d088bafaa069f04a87a7de6a0f596916675/backend/test/widget-cover.test.ts)
 
-  ## Focus
+  </Step>
+  <Step title="The cover goes into the file">
 
-  Zero-config self-hosting and per-user isolation. Every instance owner controls their own Spotify link and appearance without touching a shared config.
+  Since the image fetches nothing from outside, the cover goes inside it. The 640-pixel version used to go in twice. Now it goes in once, in the smallest version that still looks sharp. [Code](https://github.com/KaduKessler/Spotify-Widget/blob/20947d088bafaa069f04a87a7de6a0f596916675/backend/src/routes/widget.ts)
+
+  <Change from="279 KB" to="53 KB">for my widget, with the same track, on Dec 24, 2026</Change>
+
+  </Step>
+  <Step title="The motion goes along too">
+
+  Without JavaScript, the bars move with `<animate>`, SVG’s own animation. The motion is decorative: it doesn’t follow the sound.
+
+  </Step>
+  </Path>
+
 contentPt: |
-  ## Contexto
+  No README do GitHub, o widget é só uma imagem. Ela não executa JavaScript nem busca outros arquivos, então precisa sair pronta do servidor a cada pedido.
 
-  READMEs de perfil do GitHub costumam ter um widget "tocando agora" do Spotify, em geral por um serviço externo. Eu queria uma versão self-hosted que qualquer um pudesse rodar por conta própria, com suporte a múltiplos usuários.
+  <Path title="O caminho de um pedido">
+  <Step title="O README pede a imagem">
 
-  ## O que construí
+  O endereço `/widget` responde com um SVG. Ele vai com `Cache-Control: no-cache`, que obriga a conferir com o servidor antes de reutilizar a imagem. Assim, a música não fica velha, mas chegam mais pedidos.
 
-  - **Backend**: API em Fastify servindo a rota pública `/widget` (o SVG) e a API REST do painel administrativo, com SQLite + Prisma pro armazenamento
-  - **Admin SPA**: painel em React + Vite pra configurar aparência (tema, fundo, escala, efeitos), gerenciar usuários/papéis e gerar a URL de embed
-  - **Auth & RBAC**: login por senha ou GitHub OAuth, com papéis admin/user/viewer; cada usuário guarda suas próprias credenciais do Spotify, sem API key global compartilhada
-  - Instalação em contêiner com configuração inicial automática
+  </Step>
+  <Step title="O servidor descobre a música">
 
-  ![Widget ao vivo, mostrando o que eu tô ouvindo agora no Spotify](https://spotify.kadukessler.com/widget?user=KaduKessler)
+  Chamar o Spotify a cada pedido seria desperdício. A música atual fica guardada por 3 segundos, e uma faixa fixa, por 1 hora. Pedidos simultâneos da música atual esperam a mesma consulta, em vez de abrir outra. [Teste automático](https://github.com/KaduKessler/Spotify-Widget/blob/20947d088bafaa069f04a87a7de6a0f596916675/backend/test/widget-cover.test.ts)
 
-  ## Foco
+  </Step>
+  <Step title="A capa entra no arquivo">
 
-  Self-hosting sem configuração e isolamento por usuário. Cada dono de instância controla seu próprio link do Spotify e a aparência do widget sem mexer numa config compartilhada.
+  Como a imagem não busca nada de fora, a capa vai dentro dela. Antes, a de 640 pixels ia duas vezes no arquivo. Agora ela vai uma vez só, na menor versão que continua nítida. [Código](https://github.com/KaduKessler/Spotify-Widget/blob/20947d088bafaa069f04a87a7de6a0f596916675/backend/src/routes/widget.ts)
+
+  <Change from="279 KB" to="53 KB">no meu widget, com a mesma faixa, em 24/12/2026</Change>
+
+  </Step>
+  <Step title="O movimento também vai junto">
+
+  Sem JavaScript, as barras se movem com `<animate>`, a animação do próprio SVG. O movimento é decorativo: não acompanha o som.
+
+  </Step>
+  </Path>
 ---

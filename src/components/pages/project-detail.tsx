@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { CaseStudy } from "@/components/portfolio/case-study";
 import { cases } from "@/components/portfolio/cases";
+import { useCopy } from "@/components/portfolio/copy";
 import { NotFoundPage } from "@/components/ui/not-found-context";
 import { PageMetadata } from "@/components/ui/page-metadata";
 import { localePath, SITE } from "@/lib/locale";
@@ -16,14 +17,15 @@ import "highlight.js/styles/github-dark.css";
 
 function ProjectHead({ project }: { project: ProjectMeta }) {
 	const { i18n } = useTranslation();
+	const l = useCopy();
 	return (
 		<>
 			<PageMetadata
 				title={`${project.title} | Kadu Kessler`}
 				description={project.summary}
 				pathname={`/projects/${project.slug}`}
-				image={`/images/og/${project.slug}.jpg`}
-				imageAlt={project.coverAlt ?? project.title}
+				image={`/images/og/${project.slug}${l("-pt", "")}.jpg`}
+				imageAlt={`${project.title}: ${l(...cases[project.slug].headline)}`}
 			/>
 			<script type="application/ld+json">
 				{JSON.stringify({

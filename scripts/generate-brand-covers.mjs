@@ -3,7 +3,7 @@
 // glow in the project's accent colour and the logo centred, so they read as a
 // set next to the real screenshots.
 //
-// Run `pnpm brand-covers`, then `pnpm og` so the share images follow.
+// Run `pnpm brand-covers`.
 import sharp from "sharp";
 
 const W = 1280;

@@ -28,6 +28,11 @@ try {
 		assert.ok(html.includes(`<link rel="canonical" href="https://kadukessler.com${route}">`), `${route} canonical`);
 		assert.ok(html.includes(`property="og:url" content="https://kadukessler.com${route}"`), `${route} og:url`);
 		assert.ok(html.includes(`property="og:locale" content="${lang === "pt" ? "pt_BR" : "en_US"}"`), `${route} og:locale`);
+		// The share image: in the page's language, of the page's project, and in the build.
+		const shared = `/images/og/${page.startsWith("/projects/") ? page.slice(10) : "home"}${lang === "pt" ? "-pt" : ""}.jpg`;
+		for (const name of ["og:image", "twitter:image"])
+			assert.ok(html.includes(`property="${name}" content="https://kadukessler.com${shared}"`), `${route} ${name}`);
+		assert.equal((await fetch(`${base}${shared}`)).headers.get("content-type"), "image/jpeg", `${route} ${shared}`);
 		for (const [code, target] of [["pt-BR", page], ["en", inEnglish(page)], ["x-default", inEnglish(page)]])
 			assert.equal(html.split(`<link rel="alternate" hreflang="${code}" href="https://kadukessler.com${target}">`).length, 2, `${route} ${code}`);
 		if (page.startsWith("/projects/")) {

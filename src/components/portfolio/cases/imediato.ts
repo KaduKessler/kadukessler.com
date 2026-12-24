@@ -47,13 +47,13 @@ export const imediato: Case = {
 		},
 	],
 	care: {
-		title: ["Só lê, nunca altera", "It reads, never changes"],
+		title: ["Olhar não altera nada", "Looking changes nothing"],
 		items: [
 			{
 				title: ["Sem botão perigoso", "No dangerous button"],
 				body: [
-					"O painel não reinicia, apaga nem edita nada.",
-					"The console does not restart, delete or edit anything.",
+					"O painel não reinicia nem apaga os serviços que acompanha.",
+					"The console does not restart or delete the services it watches.",
 				],
 			},
 			{

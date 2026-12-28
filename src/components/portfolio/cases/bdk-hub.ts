@@ -11,8 +11,8 @@ export const bdkHub: Case = {
 	],
 	problemLabel: ["Contexto", "Context"],
 	problem: [
-		"Eu mantenho um servidor de Discord de amigos. Faltava um site que reunisse o que a comunidade usa: salas para assistir junto, perfis e moderação. Só entra quem é membro do servidor.",
-		"I run a Discord server for friends. It lacked one site with everything the community uses: watch-together rooms, profiles and moderation. Only server members can get in.",
+		"Eu mantenho um servidor de Discord de amigos. Faltava um site que reunisse o que a comunidade usa: salas para assistir junto, perfis e moderação. O acesso é dos membros, e quem é de fora só entra com o convite de uma sala ou mesa.",
+		"I run a Discord server for friends. It lacked one site with everything the community uses: watch-together rooms, profiles and moderation. It is for members, and outsiders only get in with an invite to a room or table.",
 	],
 	chapters: [
 		{
@@ -81,8 +81,8 @@ export const bdkHub: Case = {
 		{
 			title: ["Um perfil com história", "A profile with history"],
 			body: [
-				"Mensagens, horas em call, recordes e medalhas que sobem de nível. Um bot somente leitura registra a atividade, e as medalhas são recalculadas a partir desse histórico.",
-				"Messages, call hours, records and badges that level up. A read-only bot records the activity, and badges are recalculated from that history.",
+				"Mensagens, horas em call, recordes e medalhas que sobem de nível. Um bot registra a atividade, e as medalhas são recalculadas a partir desse histórico.",
+				"Messages, call hours, records and badges that level up. A bot records the activity, and badges are recalculated from that history.",
 			],
 			media: {
 				src: "/images/projects/bdk-hub-perfil.webp",

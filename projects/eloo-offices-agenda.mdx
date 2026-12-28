@@ -53,12 +53,12 @@ contentEn: |
   </Step>
   <Step title="Checking and saving are one step">
 
-  If two requests arrived together, both could find the slot free. The search and the save share one PostgreSQL transaction, at the `Serializable` isolation level: the database accepts one, and the other has to be sent again.
+  If two requests arrived together, both could find the slot free. The search and the save share one PostgreSQL transaction, at the `Serializable` isolation level: the database accepts one. The other is tried again automatically, now seeing what the first one saved.
 
   </Step>
   <Step title="One day changes, the series doesn’t">
 
-  Canceling a single date is stored separately. Its slot is freed, and the rule still applies to the others.
+  Canceling a single date, or skipping one already taken, is stored separately. The rule still applies to the others.
 
   </Step>
   </Path>
@@ -88,12 +88,12 @@ contentPt: |
   </Step>
   <Step title="Conferir e gravar é um passo só">
 
-  Se dois pedidos chegassem juntos, os dois poderiam encontrar o horário livre. A busca e a gravação ficam na mesma transação do PostgreSQL, no isolamento `Serializable`: o banco aceita um, e o outro precisa ser reenviado.
+  Se dois pedidos chegassem juntos, os dois poderiam encontrar o horário livre. A busca e a gravação ficam na mesma transação do PostgreSQL, no isolamento `Serializable`: o banco aceita um. O outro é tentado de novo automaticamente, já enxergando o que o primeiro gravou.
 
   </Step>
   <Step title="Um dia muda, a série não">
 
-  O cancelamento de uma data fica guardado à parte. O horário dela é liberado, e a regra continua valendo para as outras.
+  Cancelar uma data, ou pular uma já ocupada, fica guardado à parte. A regra continua valendo para as outras.
 
   </Step>
   </Path>

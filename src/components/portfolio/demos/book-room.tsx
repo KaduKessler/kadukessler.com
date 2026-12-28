@@ -26,6 +26,7 @@ export function BookRoom() {
 	}));
 	const wanted = weekly ? dates : dates.slice(0, 1);
 	const clashes = wanted.filter(({ client }) => client).length;
+	const free = wanted.length - clashes;
 	const change = (apply: () => void) => {
 		apply();
 		setBooked(false);
@@ -92,7 +93,12 @@ export function BookRoom() {
 			<div className="room-foot">
 				<output aria-live="polite">
 					{booked
-						? l("Tudo reservado, sem choque.", "All booked, no clashes.")
+						? clashes
+							? l(
+									`${free} datas reservadas, 1 pulada.`,
+									`${free} dates booked, 1 skipped.`,
+								)
+							: l("Tudo reservado, sem choque.", "All booked, no clashes.")
 						: clashes
 							? l("Uma data já tem dono.", "One date is taken.")
 							: weekly
@@ -102,10 +108,14 @@ export function BookRoom() {
 				<button
 					type="button"
 					className="sim-action"
-					aria-disabled={clashes > 0}
-					onClick={() => !clashes && setBooked(!booked)}
+					aria-disabled={free === 0}
+					onClick={() => free > 0 && setBooked(!booked)}
 				>
-					{booked ? l("Cancelar", "Cancel") : l("Reservar", "Book")}
+					{booked
+						? l("Cancelar", "Cancel")
+						: clashes && free
+							? l("Pular e reservar", "Skip and book")
+							: l("Reservar", "Book")}
 				</button>
 			</div>
 		</div>

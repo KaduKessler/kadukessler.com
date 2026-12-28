@@ -6,20 +6,20 @@ export const agenda: Case = {
 		"Two clients never end up in the same room.",
 	],
 	problem: [
-		"A equipe da Eloo Offices, coworking em Santa Maria, precisava cuidar das reservas e das mensalidades num lugar só. O difícil são as reservas que se repetem toda semana: basta uma data ocupada para a série inteira falhar.",
-		"The team at Eloo Offices, a coworking space in Santa Maria, Brazil, needed one place for bookings and monthly plans. The hard part is bookings that repeat every week: a single taken date breaks the whole series.",
+		"A equipe da Eloo Offices, coworking em Santa Maria, precisava cuidar das reservas e das mensalidades num lugar só. O difícil são as reservas que se repetem toda semana: uma única data ocupada, meses à frente, já é um choque.",
+		"The team at Eloo Offices, a coworking space in Santa Maria, Brazil, needed one place for bookings and monthly plans. The hard part is bookings that repeat every week: a single taken date, months ahead, is already a clash.",
 	],
 	chapters: [
 		{
 			title: ["O choque aparece antes", "Clashes show up first"],
 			body: [
-				"Ao reservar, o sistema confere o espaço em todas as datas da série. A checagem acontece junto com a gravação, então nem dois pedidos simultâneos ocupam o mesmo horário.",
-				"When someone books, the system checks the room on every date of the series. The check happens together with the save, so not even two simultaneous requests can take the same slot.",
+				"Ao reservar, o sistema confere o espaço em todas as datas da série e deixa pular as ocupadas. A checagem acontece junto com a gravação, então nem dois pedidos simultâneos ocupam o mesmo horário.",
+				"When someone books, the system checks the room on every date of the series and lets you skip the taken ones. The check happens together with the save, so not even two simultaneous requests can take the same slot.",
 			],
 			media: {
 				demo: [
-					"Simulação: repita a reserva e veja se alguma semana já está ocupada.",
-					"Demo: repeat the booking and see if any week is already taken.",
+					"Simulação: repita a reserva e veja o que fazer com a semana ocupada.",
+					"Demo: repeat the booking and see what to do about a taken week.",
 				],
 			},
 		},

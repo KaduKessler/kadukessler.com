@@ -20,6 +20,12 @@ const mimeTypes = {
 	".xml": "application/xml; charset=utf-8",
 };
 
+// Pages that were replaced: old path -> current path.
+const redirects = {
+	"/projects/payroll-extractor": "/projects/eloo-contracheques",
+	"/en/projects/payroll-extractor": "/en/projects/eloo-contracheques",
+};
+
 export function createStaticServer(rootDirectory) {
 	const root = path.resolve(rootDirectory);
 	return createServer(async (request, response) => {
@@ -29,6 +35,11 @@ export function createStaticServer(rootDirectory) {
 		}
 		try {
 			const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+			const moved = redirects[pathname.replace(/\/$/, "")];
+			if (moved) {
+				response.writeHead(301, { Location: moved, "Cache-Control": "no-cache" }).end();
+				return;
+			}
 			const segments = pathname.split(/[\\/]/);
 			if (segments.some((segment) => segment.startsWith(".")) || pathname.includes("\0")) {
 				response.writeHead(404).end();

@@ -21,6 +21,11 @@ assert.equal((await fetch(`${base}/projects`, { method: "HEAD" })).status, 200);
 assert.equal((await fetch(base)).headers.get("x-frame-options"), "SAMEORIGIN");
 for (const missing of ["/missing", "/en/missing"]) assert.equal((await fetch(`${base}${missing}`)).status, 404);
 assert.equal((await fetch(`${base}/.server/server.mjs`)).status, 404);
+for (const prefix of ["", "/en"]) for (const slash of ["", "/"]) {
+	const moved = await fetch(`${base}${prefix}/projects/payroll-extractor${slash}`, { redirect: "manual" });
+	assert.equal(moved.status, 301);
+	assert.equal(moved.headers.get("location"), `${prefix}/projects/eloo-contracheques`);
+}
 const asset = fs.readdirSync(path.join(root, "assets")).find((file) => file.endsWith(".js"));
 const response = await fetch(`${base}/assets/${asset}`);
 assert.equal(response.status, 200);

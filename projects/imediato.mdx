@@ -1,27 +1,27 @@
 ---
 title:
-  en: "imediato"
-  pt: "imediato"
+  en: "Imediato"
+  pt: "Imediato"
 type:
   en: "Personal project"
   pt: "Projeto pessoal"
 summary:
-  en: "Read-only web console to keep an eye on a server from a phone: containers, memory, disk, backups, logs and uptime in one dark, minimal interface."
-  pt: "Console web somente leitura para acompanhar um servidor pelo celular: contêineres, memória, disco, backups, logs e disponibilidade numa interface escura e minimalista."
+  en: "Web console to keep an eye on a server from a phone. A cat captain points out what is wrong with services, memory, disk, backups, network and sites, and warnings arrive as notifications."
+  pt: "Console web para acompanhar um servidor pelo celular. Um gato capitão mostra o que há de errado em serviços, memória, disco, backups, rede e sites, e os avisos chegam por notificação."
 cardSummary:
-  en: "Read-only server console: containers, memory, logs and uptime."
-  pt: "Console somente leitura do servidor: contêineres, memória, logs e disponibilidade."
+  en: "Server console in comic panels, with warnings on the phone."
+  pt: "Console do servidor em quadrinhos, com avisos no celular."
 periodStart: "12.2026"
 status: "private"
 stack: ["Go", "React", "TypeScript", "Vite", "Docker"]
 cover: "/images/projects/imediato-cover.webp"
 coverAlt:
-  en: "imediato charts screen with memory, CPU and availability graphs, using sample data"
-  pt: "Tela de gráficos do imediato com memória, CPU e disponibilidade, com dados de exemplo"
+  en: "Imediato overview with the cat captain warning that a site is down, using sample data"
+  pt: "Visão geral do Imediato com o gato capitão avisando que um site está fora do ar, com dados de exemplo"
 logo: "/images/projects/imediato-logo.webp"
 logoAlt:
-  en: "imediato logo, a ship captain cat"
-  pt: "Logo do imediato, um gato capitão de navio"
+  en: "Imediato logo, a ship captain cat in front of the moon"
+  pt: "Logo do Imediato, um gato capitão de navio na frente da lua"
 inProduction: true
 outcome:
   en: "Shows in seconds, from a phone, whether the server is healthy."
@@ -30,11 +30,11 @@ delivers:
   en:
     - "Answers \"is everything OK?\" in seconds, from the phone"
     - "Warns when a service's memory grows like a leak"
-    - "Read-only: no way to change anything by mistake"
+    - "Monitoring only reads; changing the server is optional and takes a PIN"
   pt:
     - "Responde \"está tudo bem?\" em segundos, pelo celular"
     - "Avisa quando a memória de um serviço cresce como vazamento"
-    - "Somente leitura: não tem como alterar nada por engano"
+    - "O monitoramento só lê; alterar o servidor é opcional e pede PIN"
 draft: false
 contentEn: |
   The dashboard shows a server’s health on a phone. It can’t weigh on either of them.
@@ -55,6 +55,16 @@ contentEn: |
   <Step title="Live view depends on someone watching">
 
   In Live mode, with the tab visible, the page asks only for new events, every 3 seconds. After 15 seconds with no requests, the tracking stops. What happens while the screen is closed doesn’t show up in this view.
+
+  </Step>
+  <Step title="Warnings don’t need the screen">
+
+  A separate process compares the readings with the rules every minute and sends a Web Push. A failed container is only reported after three readings in a row, so a quick update doesn’t raise a false alarm.
+
+  </Step>
+  <Step title="Whoever reads can’t change">
+
+  The collector reaches Docker through a proxy that only accepts reads. Actions run in separate, optional processes. Before acting, each one asks a vault that has no network access whether the PIN or passkey was accepted in the last 10 minutes. With no answer, it refuses.
 
   </Step>
   </Path>
@@ -78,6 +88,16 @@ contentPt: |
   <Step title="O ao vivo depende de alguém na tela">
 
   No modo Ao vivo, com a aba visível, a página pede só os eventos novos, a cada 3 segundos. Sem pedidos por 15 segundos, o acompanhamento para. O que acontece com a tela fechada não aparece nessa visão.
+
+  </Step>
+  <Step title="O aviso não depende da tela">
+
+  Um processo à parte compara as leituras com as regras a cada minuto e envia um Web Push. Um contêiner com falha só vira aviso depois de três leituras seguidas, para uma atualização rápida não causar alarme falso.
+
+  </Step>
+  <Step title="Quem lê não consegue alterar">
+
+  O coletor chega ao Docker por um proxy que só aceita leitura. As ações ficam em processos separados e opcionais. Antes de agir, cada um pergunta a um cofre sem acesso à rede se o PIN ou a passkey foi aceito nos últimos 10 minutos. Sem resposta, recusa.
 
   </Step>
   </Path>

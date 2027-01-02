@@ -599,34 +599,93 @@
 
 /* imediato: the answer first, the curves that explain it below. */
 .watch {
+	padding: 0 0 18px;
+	overflow: hidden;
+	border-color: #56618f;
+	background: #141a2e;
+	color: #f6e9cd;
+	--foreground: #f6e9cd;
+	--card: #141a2e;
+	--border: #56618f;
+}
+.watch > :not(.watch-answer) {
+	margin-inline: 18px;
+}
+.watch-answer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 176px;
 	padding: 18px;
-	border-color: #ffffff1a;
-	background: #141416;
-	color: #f3f3f3;
-	--foreground: #f3f3f3;
-	--card: #141416;
-	--border: #ffffff26;
+	border-bottom: 3px solid #f6e9cd;
+	background: #06102b;
+}
+/* Calm captain below, worried one on top: only the top one fades. */
+.watch-scene {
+	position: absolute;
+	inset: 0;
+	background:
+		url("/images/projects/imediato-vigia.webp") right center / auto 100%
+		no-repeat;
+}
+.watch-scene + .watch-scene {
+	background-color: #06102b;
+	background-image: url("/images/projects/imediato-alerta.webp");
+	opacity: 0;
+	transition: opacity 0.15s ease-out;
+}
+.watch-answer[data-alert="true"] .watch-scene + .watch-scene {
+	opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+	.watch-scene + .watch-scene {
+		transition-duration: 0s;
+	}
+}
+.watch-balloon {
+	position: relative;
+	align-content: center;
+	width: min(52%, 240px);
+	min-height: 90px;
+	padding: 12px 14px;
+	border-radius: 16px;
+	background: #fff5df;
 }
 .watch-answer small {
-	color: #b3b3b8;
+	color: #4d5470;
 	font-size: 13px;
 }
 .watch-answer output {
 	display: block;
-	min-height: 2.5em;
-	font-size: 19px;
-	font-weight: 620;
+	font-size: 18px;
+	font-weight: 700;
 	letter-spacing: -0.025em;
 	line-height: 1.25;
-	color: #7fdc9d;
+	color: #0b1020;
 }
 .watch-answer[data-alert="true"] output {
-	color: #ffb35c;
+	color: #a8210d;
+}
+/* On phones the captain stands above what he says. */
+@media (max-width: 560px) {
+	.watch-answer {
+		padding-top: 166px;
+	}
+	.watch-scene {
+		bottom: auto;
+		height: 180px;
+	}
+	.watch-balloon {
+		width: 100%;
+	}
 }
 .watch-row {
 	margin-top: 14px;
 	padding-top: 12px;
-	border-top: 1px solid #ffffff1f;
+	border-top: 1px solid #56618f80;
+}
+.watch-answer + .watch-row {
+	border-top: 0;
 }
 .watch-row p,
 .watch-row span {
@@ -640,12 +699,12 @@
 }
 .watch-row em {
 	min-width: 3.4em;
-	color: #b3b3b8;
+	color: #aab3d6;
 	font-style: normal;
 	text-align: right;
 }
 .watch-row[data-leak="true"] em {
-	color: #ffb35c;
+	color: #ffc73c;
 }
 .watch-row svg {
 	display: block;
@@ -654,16 +713,44 @@
 }
 .watch-row polyline {
 	fill: none;
-	stroke: #7fdc9d;
+	stroke: #7c9cff;
 	stroke-width: 2;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
 .watch-row[data-leak="true"] polyline {
-	stroke: #ffb35c;
+	stroke: #ffc73c;
 }
 .watch .sim-range {
 	margin-top: 10px;
+}
+/* With room to spare, the two services stand side by side. */
+@media (min-width: 1024px) {
+	.sim.watch {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 32px;
+		max-width: none;
+	}
+	.watch .watch-scene {
+		background-position: right 30%;
+		background-size: cover;
+	}
+	.watch .watch-balloon {
+		width: 212px;
+	}
+	.watch > :is(.watch-answer, .sim-range) {
+		grid-column: 1 / -1;
+	}
+	.watch-answer + .watch-row {
+		margin-right: 0;
+	}
+	.watch-row + .watch-row {
+		margin-left: 0;
+	}
+	.watch-answer ~ .watch-row {
+		border-top: 0;
+	}
 }
 
 /* Transcritor: listen, settle, export. */

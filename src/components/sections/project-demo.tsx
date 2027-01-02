@@ -155,13 +155,13 @@ export function ProjectDemo({
 					</>
 				);
 			case "imediato": {
-				// Thirty days of uptime fill in day by day; one late dip on the
-				// store shows the console flagging a bad day, not just green.
+				// The captain breaks the news, and the store's days fill in below
+				// with the bad ones marked.
 				const uptime = (name: string, value: string, dips: number[] = []) => (
 					<div className="demo-row uptime">
 						{name}
 						<span className="days">
-							{Array.from({ length: 14 }, (_, day) => (
+							{Array.from({ length: 30 }, (_, day) => (
 								<i
 									// biome-ignore lint/suspicious/noArrayIndexKey: fixed-length strip
 									key={day}
@@ -175,10 +175,12 @@ export function ProjectDemo({
 				);
 				return (
 					<>
-						{head("vps-exemplo", l("operacional", "operational"))}
-						{uptime(l("Loja", "Store"), l("99,46%", "99.46%"), [10, 11])}
-						{uptime("API", l("99,97%", "99.97%"), [6])}
-						{uptime("Blog", "100%")}
+						<span className="night" />
+						<span className="tag">Site</span>
+						<div className="balloon">
+							<strong>{l("Loja está fora do ar", "Store is down")}</strong>
+						</div>
+						{uptime(l("Loja", "Store"), l("99,48%", "99.48%"), [20, 21])}
 					</>
 				);
 			}

@@ -32,7 +32,7 @@ What each project solves, what I did and how it works inside.
   <tr>
     <td width="33%" valign="top">
       <a href="https://kadukessler.com/en/projects/imediato"><img src=".github/images/imediato.webp" alt="" width="270"></a>
-      <br><b><a href="https://kadukessler.com/en/projects/imediato">imediato</a></b><br>Is the server fine? The answer fits on a phone.
+      <br><b><a href="https://kadukessler.com/en/projects/imediato">Imediato</a></b><br>Is the server fine? The answer fits on a phone.
     </td>
     <td width="33%" valign="top">
       <a href="https://kadukessler.com/en/projects/eloo-pericias-site"><img src=".github/images/eloo-pericias-site.webp" alt="" width="270"></a>

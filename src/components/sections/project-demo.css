@@ -255,8 +255,62 @@
 	justify-self: end;
 }
 .demo.imediato {
-	--tone: #4ade80;
-	--base: #0f1113;
+	--tone: #52ad80;
+	--base: #0b1020;
+	grid-template-rows: 1fr 9.5cqw;
+	padding: 0 4cqw 3cqw;
+	background: var(--base);
+}
+/* The scene is 2.27 times as wide as it is tall: the captain fills the right. */
+.imediato .night {
+	position: absolute;
+	inset: 0 0 14cqw;
+	border-bottom: 0.7cqw solid #f6e9cd;
+	background: url("/images/projects/imediato-farol.webp") right top / cover;
+}
+.imediato .tag {
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1.4cqw 3cqw;
+	background: #cf2e16;
+	font-weight: 750;
+}
+.imediato .balloon {
+	position: relative;
+	align-self: center;
+	width: 45cqw;
+	margin-top: 4cqw;
+	padding: 3cqw 3.4cqw;
+	border-radius: 3.4cqw;
+	background: #fff5df;
+	color: #0b1020;
+	font-size: 3.6cqw;
+}
+.imediato .balloon::after {
+	content: "";
+	position: absolute;
+	top: calc(50% - 1.8cqw);
+	left: 99%;
+	border: 1.8cqw solid transparent;
+	border-left: 5cqw solid #fff5df;
+	border-right: 0;
+}
+.imediato .balloon strong {
+	display: block;
+	font-size: 6cqw;
+	font-weight: 780;
+	letter-spacing: -0.03em;
+	line-height: 1.08;
+}
+.demo.imediato .demo-row {
+	grid-row: 2;
+	background: none;
+	border: 0;
+	padding: 0;
+}
+.demo.imediato .demo-row b {
+	color: #f6e9cd;
 }
 .demo .uptime {
 	gap: 3cqw;
@@ -264,8 +318,8 @@
 .demo .days {
 	display: grid;
 	flex: 1;
-	grid-template-columns: repeat(14, 1fr);
-	gap: 0.6cqw;
+	grid-template-columns: repeat(30, 1fr);
+	gap: 0.4cqw;
 	height: 4.4cqw;
 }
 .demo .days i {
@@ -273,7 +327,7 @@
 	border-radius: 0.5cqw;
 }
 .demo .days i.dip {
-	background: #fb923c;
+	background: #ffc73c;
 }
 .demo .uptime b {
 	min-width: 13cqw;
@@ -283,13 +337,10 @@
 	/* Each day lands in order, so the strip reads as a month filling in. */
 	.playing .days i {
 		animation: demo-room 0.3s ease-out backwards;
-		animation-delay: calc(0.35s + var(--day) * 45ms);
+		animation-delay: calc(0.35s + var(--day) * 21ms);
 	}
-	.playing .uptime:nth-child(3) .days i {
-		animation-delay: calc(0.5s + var(--day) * 45ms);
-	}
-	.playing .uptime:nth-child(4) .days i {
-		animation-delay: calc(0.65s + var(--day) * 45ms);
+	.playing .balloon {
+		animation: demo-show 0.4s ease-out 0.15s backwards;
 	}
 }
 @media (prefers-reduced-motion: no-preference) {

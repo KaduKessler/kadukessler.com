@@ -19,7 +19,7 @@ const services = [
 	},
 ];
 const W = 300;
-const H = 64;
+const H = 44;
 
 /** Growth that never gives anything back, hour after hour. */
 function leaking(use: number[]) {
@@ -51,15 +51,19 @@ export function MemoryWatch() {
 	return (
 		<div className="sim watch">
 			<div className="watch-answer" data-alert={!!alert}>
-				<small>{l("Está tudo bem?", "Is everything OK?")}</small>
-				<output aria-live="polite">
-					{alert
-						? l(
-								`Não: ${alert.name} cresce como vazamento.`,
-								`No: ${alert.name} grows like a leak.`,
-							)
-						: l("Sim, nada pede atenção.", "Yes, nothing needs attention.")}
-				</output>
+				<i className="watch-scene" />
+				<i className="watch-scene" />
+				<div className="watch-balloon">
+					<small>{l("Está tudo bem?", "Is everything OK?")}</small>
+					<output aria-live="polite">
+						{alert
+							? l(
+									`Não: ${alert.name} cresce como vazamento.`,
+									`No: ${alert.name} grows like a leak.`,
+								)
+							: l("Sim, nada pede atenção.", "Yes, nothing needs attention.")}
+					</output>
+				</div>
 			</div>
 			{list.map(({ name, now, change, leak, line }) => (
 				<div key={name} className="watch-row" data-leak={leak}>

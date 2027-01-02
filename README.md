@@ -32,7 +32,7 @@ O que cada projeto resolve, o que eu fiz e como funciona por dentro.
   <tr>
     <td width="33%" valign="top">
       <a href="https://kadukessler.com/projects/imediato"><img src=".github/images/imediato-pt.webp" alt="" width="270"></a>
-      <br><b><a href="https://kadukessler.com/projects/imediato">imediato</a></b><br>O servidor está bem? A resposta cabe no celular.
+      <br><b><a href="https://kadukessler.com/projects/imediato">Imediato</a></b><br>O servidor está bem? A resposta cabe no celular.
     </td>
     <td width="33%" valign="top">
       <a href="https://kadukessler.com/projects/eloo-pericias-site"><img src=".github/images/eloo-pericias-site-pt.webp" alt="" width="270"></a>

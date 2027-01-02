@@ -7,7 +7,7 @@ const result = (label, value) => `<div class="result"><small>${label}</small><st
 const item = (picture, label, value) => `<div class="demo-row"><span><i class="item ${picture}"></i>${label}</span><b>${value}</b></div>`;
 const meter = (label, value, strip) => `<div class="demo-row meter"><span>${label}</span><b>${value}</b>${strip}</div>`;
 const bar = (done) => `<span class="bar"><i style="--done:${done}"></i></span>`;
-const days = (...dips) => `<span class="days">${Array.from({ length: 14 }, (_, day) => `<i class="${dips.includes(day) ? "dip" : ""}"></i>`).join("")}</span>`;
+const days = (...dips) => `<span class="days">${Array.from({ length: 30 }, (_, day) => `<i class="${dips.includes(day) ? "dip" : ""}"></i>`).join("")}</span>`;
 const field = (label, value) => `<div class="term-line field"><span>${label}</span><i></i>${value}</div>`;
 
 /** The scenes drawn again for the images. The others only change in the CSS. */
@@ -50,10 +50,10 @@ export const scenes = {
 		${meter("5004567-88.2023", "62%", bar(0.62))}
 		${meter("5007890-01.2025", l("Na fila", "Queued"), bar(0))}`,
 	imediato: (l) => `
-		${head("vps-exemplo", l("operacional", "operational"))}
-		${meter(l("Loja", "Store"), l("99,46%", "99.46%"), days(10, 11))}
-		${meter("API", l("99,97%", "99.97%"), days(6))}
-		${meter("Blog", "100%", days())}`,
+		<span class="night"></span>
+		<span class="tag">Site</span>
+		<div class="balloon"><strong>${l("Loja está fora do ar", "Store is down")}</strong></div>
+		${meter(l("Loja", "Store"), l("99,48%", "99.48%"), days(20, 21))}`,
 	profiletty: (l) => `
 		<div class="term-line"><span>[dev@github ~]$</span> whoami</div>
 		<div class="ascii"></div>
@@ -105,6 +105,13 @@ export const sceneCss = `
 .saldin .reply small { color: var(--tone); font-size: 5cqw; font-weight: 600; }
 .saldin .reply strong { font-size: 13cqw; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .saldin .reply span { font-size: 5cqw; color: #c4c9c6; }
+
+.demo.imediato { padding: 0 6cqw 6cqw !important; grid-template-rows: 1fr 19cqw !important; }
+.imediato .night { bottom: 29cqw !important; background-position: 88% top !important; }
+.imediato .tag { font-size: 5.4cqw; }
+.imediato .balloon { align-self: end !important; width: 66cqw !important; margin: 0 0 7cqw !important; }
+.imediato .balloon::after { top: auto !important; bottom: 99%; left: 44cqw !important; border: 2.6cqw solid transparent !important; border-bottom: 6cqw solid #fff5df !important; border-top: 0 !important; }
+.imediato .balloon strong { margin: 0 !important; font-size: 7.6cqw !important; }
 
 .bazarz .demo-row > span { display: flex; align-items: center; gap: 3cqw; }
 .bazarz .item { filter: brightness(1.45) contrast(1.05); width: 15cqw; height: 15cqw; border-radius: 1.4cqw; background: url("${IMG}/bazarz-cover.webp") 0 0 / 109cqw auto; }

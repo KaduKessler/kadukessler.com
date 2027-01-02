@@ -20,8 +20,8 @@ export const stories: Record<string, [string, string]> = {
 		"Criei um cadastro único e um código que o cliente compartilha com a loja para receber uma sugestão de tamanho.",
 	],
 	imediato: [
-		"Fora de casa, eu precisava conferir rapidamente se os serviços do servidor estavam funcionando.",
-		"Montei um painel para celular que reúne alertas, uso de recursos e backups em uma tela de consulta.",
+		"Ver quanto um servidor está usando é só o começo. Falta saber para onde vão os recursos, o que está perto do limite e se serviços, backups e segurança estão em dia, e cada resposta fica em um lugar.",
+		"Criei um painel que cabe no celular, reúne tudo e mostra primeiro o que precisa de atenção.",
 	],
 	transcritor: [
 		"Revisar gravações longas exige localizar trechos e manter o áudio no computador.",
@@ -71,8 +71,8 @@ export const englishStories: typeof stories = {
 		"I created a single profile with a code shoppers can share with a store for sizing advice.",
 	],
 	imediato: [
-		"I needed to check my server quickly while away from home.",
-		"I built a read-only mobile dashboard for alerts, resource use and backups.",
+		"Seeing how much a server is using is only the start. You still need to know where the resources go, what is close to its limit and whether services, backups and security are in order, and each answer lives in a different place.",
+		"I created a dashboard that fits on a phone, brings it all together and shows first what needs attention.",
 	],
 	transcritor: [
 		"Reviewing long recordings means finding specific moments while keeping the audio private.",

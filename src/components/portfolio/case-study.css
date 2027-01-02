@@ -5,10 +5,12 @@
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: clamp(56px, 8vw, 104px);
+	--section-gap: clamp(44px, 5.5vw, 72px);
+	--chapter-gap: clamp(40px, 4.6vw, 60px);
+	gap: var(--section-gap);
 	max-width: 1080px;
 	margin-inline: auto;
-	padding: 24px 24px 60px;
+	padding: 24px 24px 40px;
 }
 .dark .case {
 	--tint-text: color-mix(in srgb, var(--tint) 72%, var(--foreground));
@@ -77,7 +79,7 @@ html[data-portfolio-motion] .case-sections button {
 /* The home card, opened up: same split, same tint, same demo. */
 .case-hero {
 	display: grid;
-	margin-top: calc(24px - clamp(56px, 8vw, 104px));
+	margin-top: calc(24px - var(--section-gap));
 	grid-template-columns: 1fr 1fr;
 	align-items: center;
 	overflow: hidden;
@@ -128,6 +130,7 @@ html[data-portfolio-motion] .case-sections button {
 	display: inline-block;
 }
 .case-intro p {
+	text-wrap: balance;
 	font-size: clamp(18px, 2vw, 23px);
 	letter-spacing: -0.025em;
 	line-height: 1.35;
@@ -136,7 +139,7 @@ html[data-portfolio-motion] .case-sections button {
 .case-facts {
 	display: flex;
 	gap: 14px 48px;
-	margin-top: calc(24px - clamp(56px, 8vw, 104px));
+	margin-top: calc(24px - var(--section-gap));
 	padding-inline: 4px;
 	font-size: 14px;
 	line-height: 1.5;
@@ -192,9 +195,9 @@ html[data-portfolio-motion] .case-sections button {
 	color: var(--tint-text);
 }
 .case-statement p {
-	max-width: 780px;
+	max-width: 940px;
 	margin-top: 12px;
-	font-size: clamp(20px, 2.5vw, 28px);
+	font-size: clamp(20px, 2.4vw, 26px);
 	line-height: 1.42;
 	letter-spacing: -0.028em;
 	text-wrap: pretty;
@@ -202,7 +205,7 @@ html[data-portfolio-motion] .case-sections button {
 .case-work {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: clamp(48px, 7vw, 88px);
+	gap: var(--chapter-gap);
 }
 .case-chapter {
 	display: grid;
@@ -218,8 +221,16 @@ html[data-portfolio-motion] .case-sections button {
 	line-height: 1.14;
 	text-wrap: balance;
 }
-.case-chapter h2 {
-	margin-bottom: 12px;
+/* The label heads the text of the first chapter, level with its picture. */
+.case-work > h2 {
+	line-height: 26px;
+}
+.case-work > h2 + .case-chapter {
+	margin-top: calc(-26px - var(--chapter-gap));
+}
+.case-work > h2 + .case-chapter > div:first-child {
+	align-self: start;
+	padding-top: 38px;
 }
 .case-chapter > div p {
 	margin-top: 12px;
@@ -318,6 +329,7 @@ html[data-portfolio-motion] .case-sections button {
 	font-weight: 600;
 }
 .case-care p {
+	text-wrap: pretty;
 	margin-top: 5px;
 	font-size: 14.5px;
 	line-height: 1.55;
@@ -677,10 +689,16 @@ html[data-portfolio-motion] .case-sections button {
 	.case-chapter {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	.case-work > h2 + .case-chapter {
+		margin-top: calc(12px - var(--chapter-gap));
+	}
+	.case-work > h2 + .case-chapter > div:first-child {
+		padding-top: 0;
+	}
 }
 @media (max-width: 760px) {
 	.case {
-		padding: 16px 16px 40px;
+		padding: 16px 16px 28px;
 	}
 	.case-navigation {
 		top: 14px;
@@ -757,7 +775,13 @@ html[data-portfolio-motion] .case-sections button {
 		left: -8px;
 	}
 	.case-sections button {
-		padding-inline: 2px;
+		padding-inline: 3.5px;
 		font-size: 11px;
+	}
+	.case-sections button:first-child {
+		padding-left: 0;
+	}
+	.case-sections button:last-child {
+		padding-right: 0;
 	}
 }

@@ -19,7 +19,7 @@ const ACCENT_HUE: Record<string, number> = {
 	"spotify-widget": 150,
 	"eloo-contracheques": 105,
 	"extrator-autos": 250,
-	imediato: 150,
+	imediato: 268,
 	transcritor: 165,
 	profiletty: 250,
 	"bdk-paddock": 30,
